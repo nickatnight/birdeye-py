@@ -1,10 +1,11 @@
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
 
 from birdeyepy.birdeye import BirdEye, __version__
 from birdeyepy.resources import RESOURCE_MAP
-from birdeyepy.utils import BASE_BIRD_EYE_API_URL, BirdEyeClientError
+from birdeyepy.utils import BASE_BIRD_EYE_API_URL, BirdEyeApiUrls, BirdEyeClientError
 
 
 def test_client_http_called_with_correct_args(mocker: MagicMock) -> None:
@@ -63,3 +64,15 @@ def test_package_exports_client() -> None:
     from birdeyepy import BirdEye as PackageBirdEye
 
     assert PackageBirdEye is BirdEye
+
+
+def test_client_wallet_sends_through_client_http(mocker: MagicMock) -> None:
+    mock_requests_client = mocker.patch("birdeyepy.birdeye.RequestsClient")
+
+    client: Any = BirdEye(api_key="test")  # resources are set with setattr
+    client.wallet.token_balance(wallet="w", token_address="t")
+
+    mock_requests_client.return_value.send.assert_called_once_with(
+        path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE,
+        params={"wallet": "w", "token_address": "t"},
+    )
