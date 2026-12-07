@@ -1,4 +1,10 @@
 from birdeyepy.resources import RESOURCE_MAP
+from birdeyepy.resources.defi import DeFi
+from birdeyepy.resources.pair import Pair
+from birdeyepy.resources.search import Search
+from birdeyepy.resources.token import Token
+from birdeyepy.resources.trader import Trader
+from birdeyepy.resources.wallet import Wallet
 from birdeyepy.utils import (
     BASE_BIRD_EYE_API_URL,
     BirdEyeChainEnum,
@@ -16,6 +22,13 @@ class BirdEye:
     :param api_key:         Your Birdeye API key. See https://data.birdeye.so/docs/authentication
     :param chain:           The chain to use. Defaults to 'solana'
     """
+
+    defi: DeFi
+    token: Token
+    trader: Trader
+    wallet: Wallet
+    pair: Pair
+    search: Search
 
     def __init__(self, api_key: str, chain: str = BirdEyeChainEnum.SOLANA) -> None:
         if chain not in BirdEyeChainEnum.all():
