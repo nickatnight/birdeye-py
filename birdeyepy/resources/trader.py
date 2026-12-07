@@ -51,6 +51,7 @@ class Trader:
         limit: Optional[int] = 100,
         before_time: Optional[int] = 0,
         after_time: Optional[int] = 0,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get list of trades of a trader with time bound option.
 
@@ -60,6 +61,7 @@ class Trader:
         :param limit:               The limit.
         :param before_time:         Specify the time seeked before using Unix timestamps in seconds
         :param after_time:          Specify the time seeked after using Unix timestamps in seconds
+        :param ui_amount_mode:      Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {
             "address": address,
@@ -70,6 +72,9 @@ class Trader:
             "before_time": before_time,
             "after_time": after_time,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TRADER_SEEK_BY_TIME, **request)

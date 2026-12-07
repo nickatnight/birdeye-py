@@ -26,10 +26,18 @@ class Search:
         chain: Optional[str] = "all",
         offset: Optional[int] = 0,
         limit: Optional[int] = 20,
+        target: Optional[str] = None,
+        search_mode: Optional[str] = None,
+        search_by: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Search for token and market data by matching a pattern or a specific token, market address.
 
         :param list_address:        A list of addresses
+        :param target:              ``all``, ``token`` or ``market``. The server default applies when omitted.
+        :param search_mode:         ``exact`` or ``fuzzy``. The server default applies when omitted.
+        :param search_by:           ``combination``, ``address``, ``name`` or ``symbol``. The server default applies when omitted.
+        :param ui_amount_mode:      Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {
             "offset": offset,
@@ -44,6 +52,14 @@ class Search:
 
         if verify_token is not None:
             params["verify_token"] = verify_token
+
+        optional = {
+            "target": target,
+            "search_mode": search_mode,
+            "search_by": search_by,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(

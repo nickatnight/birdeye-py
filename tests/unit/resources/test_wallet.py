@@ -109,3 +109,39 @@ def test_wallet_transaction_simulation_api_called_with_expected_args() -> None:
         path=BirdEyeApiUrls.WALLET_TRANSACTION_SIMULATION,
         params={"from": "test", "to": "test", "value": "test", "data": "test"},
     )
+
+
+def test_wallet_portfolio_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.portfolio(wallet="test", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.WALLET_PORTFOLIO,
+        params={"wallet": "test", "ui_amount_mode": "raw"},
+    )
+
+
+def test_wallet_token_balance_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.token_balance(wallet="w", token_address="t", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE,
+        params={"wallet": "w", "token_address": "t", "ui_amount_mode": "raw"},
+    )
+
+
+def test_wallet_transaction_history_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.transaction_history(wallet="test", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.WALLET_TRANSACTION_HISTORY,
+        params={"wallet": "test", "limit": 100, "ui_amount_mode": "raw"},
+    )

@@ -15,15 +15,19 @@ class Wallet:
 
         return cast(dict, response)
 
-    def portfolio(self, wallet: str) -> dict:
+    def portfolio(self, wallet: str, *, ui_amount_mode: Optional[str] = None) -> dict:
         """Get portfolio of a wallet.
 
         .. deprecated:: 0.0.10
             Birdeye deprecated this endpoint and replaced it with ``wallet/v2/current-net-worth``. This client doesn't wrap the replacement yet.
 
-        :param wallet:      The address of the wallet.
+        :param wallet:          The address of the wallet.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {"wallet": wallet}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.WALLET_PORTFOLIO, **request)
@@ -47,13 +51,19 @@ class Wallet:
 
         return cast(dict, response)
 
-    def token_balance(self, wallet: str, token_address: str) -> dict:
+    def token_balance(
+        self, wallet: str, token_address: str, *, ui_amount_mode: Optional[str] = None
+    ) -> dict:
         """Get token balance of a wallet.
 
         :param wallet:          The address of the wallet.
         :param token_address:   The address of the token.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {"wallet": wallet, "token_address": token_address}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE, **request)
@@ -61,18 +71,27 @@ class Wallet:
         return cast(dict, response)
 
     def transaction_history(
-        self, wallet: str, limit: Optional[int] = 100, before: Optional[str] = None
+        self,
+        wallet: str,
+        limit: Optional[int] = 100,
+        before: Optional[str] = None,
+        *,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get transaction history of a wallet.
 
         :param wallet:      The address of the wallet.
         :param limit:       The number of results to return.
         :param before:      A transaction hash to traverse starting from. Only works with Solana
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {"wallet": wallet, "limit": limit}
 
         if before is not None:
             params["before"] = before
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
