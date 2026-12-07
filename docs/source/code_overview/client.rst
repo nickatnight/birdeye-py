@@ -67,12 +67,12 @@ APIs
 
     # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token
     client.defi.trades_token(
-        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ
+        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"
     )
 
     # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-pair
     client.defi.trades_pair(
-        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT"
     )
 
     # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token-seek-by-time
@@ -181,6 +181,6 @@ APIs
 
     # https://data.birdeye.so/docs/data-api/search-utils/get-defi-v3-search
     client.search.token_market_data(
-        keyword="rizz"
+        keyword="rizz",
         markets="Raydium"
     )
