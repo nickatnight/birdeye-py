@@ -289,3 +289,227 @@ def test_token_holder_api_called_with_expected_args() -> None:
         path=BirdEyeApiUrls.TOKEN_HOLDER,
         params={"address": "test", "offset": 0, "limit": 100},
     )
+
+
+def test_token_list_all_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_all(max_liquidity=1_000_000.5, ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_TOKEN_LIST,
+        params={
+            "sort_by": "v24hUSD",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": 50,
+            "min_liquidity": 50,
+            "max_liquidity": 1_000_000.5,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_security_sends_include_comma_joined() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.security(address="test", include=["holder", "risk_score_history"])
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_SECURITY,
+        params={"address": "test", "include": "holder,risk_score_history"},
+    )
+
+
+@pytest.mark.parametrize("frames", [["1m", "90m"], "1m,90m"])
+def test_token_overview_sends_every_optional_param(frames: str | list[str]) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.overview(
+        address="test", frames=frames, includes="money_flow", ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_OVERVIEW,
+        params={
+            "address": "test",
+            "frames": "1m,90m",
+            "includes": "money_flow",
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_overview_joins_includes_list() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.overview(address="test", includes=["money_flow"])
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_OVERVIEW,
+        params={"address": "test", "includes": "money_flow"},
+    )
+
+
+def test_token_trending_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.trending(
+        mode="selective",
+        interval="5m",
+        includes=["holder_stats", "trade_data"],
+        frames=["30m", "1h"],
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_TRENDING,
+        params={
+            "sort_by": "rank",
+            "sort_type": "asc",
+            "offset": 0,
+            "limit": 10,
+            "mode": "selective",
+            "interval": "5m",
+            "includes": "holder_stats,trade_data",
+            "frames": "30m,1h",
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_top_traders_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.top_traders(
+        address="test",
+        ui_amount_mode="raw",
+        wallet_tags=["sniper", "smart_trader"],
+        get_holders_networth=True,
+        min_volume=1.5,
+        max_volume=2.5,
+        min_volume_usd=10,
+        max_volume_usd=20,
+        min_trade=0,
+        max_trade=50,
+        min_realized_pnl=-100,
+        max_realized_pnl=100,
+        min_unrealized_pnl=-200,
+        max_unrealized_pnl=200,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_TOP_TRADERS,
+        params={
+            "address": "test",
+            "time_frame": "24h",
+            "sort_type": "desc",
+            "sort_by": "volume",
+            "offset": 0,
+            "limit": 10,
+            "ui_amount_mode": "raw",
+            "wallet_tags": "sniper,smart_trader",
+            "get_holders_networth": "true",
+            "min_volume": 1.5,
+            "max_volume": 2.5,
+            "min_volume_usd": 10,
+            "max_volume_usd": 20,
+            "min_trade": 0,
+            "max_trade": 50,
+            "min_realized_pnl": -100,
+            "max_realized_pnl": 100,
+            "min_unrealized_pnl": -200,
+            "max_unrealized_pnl": 200,
+        },
+    )
+
+
+def test_token_market_data_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.market_data(address="test", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_MARKET_DATA,
+        params={"address": "test", "ui_amount_mode": "raw"},
+    )
+
+
+@pytest.mark.parametrize("frames", [["1m", "90m"], "1m,90m"])
+def test_token_trade_data_single_sends_every_optional_param(
+    frames: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.trade_data_single(
+        address="test", frames=frames, includes=["money_flow"], ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_TRADE_DATA_SINGLE,
+        params={
+            "address": "test",
+            "frames": "1m,90m",
+            "includes": "money_flow",
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+@pytest.mark.parametrize("frames", [["1m", "90m"], "1m,90m"])
+def test_token_trade_data_multiple_sends_every_optional_param(
+    frames: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.trade_data_multiple(
+        addresses=["a", "b"],
+        frames=frames,
+        includes="money_flow",
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_TRADE_DATA_MULTIPLE,
+        params={
+            "list_address": "a,b",
+            "frames": "1m,90m",
+            "includes": "money_flow",
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_holder_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder(
+        address="test",
+        token_id="42",
+        mode="wallet",
+        get_holder_infos=False,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.TOKEN_HOLDER,
+        params={
+            "address": "test",
+            "offset": 0,
+            "limit": 100,
+            "token_id": "42",
+            "mode": "wallet",
+            "get_holder_infos": "false",
+            "ui_amount_mode": "raw",
+        },
+    )
