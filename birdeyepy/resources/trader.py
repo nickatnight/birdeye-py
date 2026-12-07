@@ -23,7 +23,8 @@ class Trader:
                            ``type`` query parameter.
         :param sort_by:    The field to rank by: ``PnL``, ``realized_pnl``,
                            ``unrealized_pnl`` or ``trader_score``.
-        :param sort_type:  The sort order. Birdeye no longer documents this parameter.
+        :param sort_type:  ``asc`` or ``desc``. Birdeye no longer documents this parameter,
+                           so the server may ignore it.
         :param offset:     The number of results to skip.
         :param limit:      The number of results to return.
         """

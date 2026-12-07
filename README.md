@@ -49,7 +49,7 @@ client.defi.price(
 ```
 
 ## Documentation
-See ful documentation [here](https://birdeye-py.readthedocs.io/en/stable/), or API [docs](https://data.birdeye.so/docs/getting-started)
+See the [full documentation](https://birdeye-py.readthedocs.io/en/stable/) or the [Birdeye API docs](https://data.birdeye.so/docs/getting-started).
 
 ---
 

@@ -13,7 +13,7 @@ __version__ = "0.0.10"
 class BirdEye:
     """API Client for BirdEye
 
-    :param api_key:         The API key for the BirdEye. See here https://data.birdeye.so/docs/authentication
+    :param api_key:         Your Birdeye API key. See https://data.birdeye.so/docs/authentication
     :param chain:           The chain to use. Defaults to 'solana'
     """
 
