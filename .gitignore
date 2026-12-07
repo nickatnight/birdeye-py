@@ -105,5 +105,4 @@ cookiecutter-pypackage-env/
 
 .env
 
-# Architecture decision records, kept local
 docs/decisions/
