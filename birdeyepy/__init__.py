@@ -1,4 +1,4 @@
-from birdeyepy.birdeye import __version__
+from birdeyepy.birdeye import BirdEye, __version__
 
 
-__all__ = ["__version__"]
+__all__ = ["BirdEye", "__version__"]

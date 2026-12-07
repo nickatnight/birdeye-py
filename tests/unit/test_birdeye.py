@@ -57,3 +57,9 @@ def test_client_properties(
     # Assert
     for resource_name, _ in RESOURCE_MAP.items():
         assert hasattr(client, resource_name)
+
+
+def test_package_exports_client() -> None:
+    from birdeyepy import BirdEye as PackageBirdEye
+
+    assert PackageBirdEye is BirdEye
