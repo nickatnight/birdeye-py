@@ -16,17 +16,17 @@ Read this file before writing code. Do not weaken it to make a change pass.
 
 | Dimension | Rule | Checked by | Runs at |
 |---|---|---|---|
-| Types | Zero mypy errors | `uv run mypy .` | every commit, CI |
-| Lint/format | Zero errors | `make lint-all` (black, isort, ruff, mypy) | every commit, CI |
-| Tests | All pass | `uv run pytest tests/` | every commit, CI |
-| Coverage | CI fails the build below 75% coverage, the `fail_under` value in `pyproject.toml`. | `uv run pytest --cov=birdeyepy/ tests/` | before each PR, CI |
+| Types | Zero mypy errors | `uv run mypy .` | before each PR, CI |
+| Lint/format | Zero errors | `make lint-all` (black, isort, ruff, mypy) | before each PR, CI |
+| Tests | All pass | `uv run pytest tests/` | before each PR, CI |
+| Coverage | 75% or more, the `fail_under` value in `pyproject.toml` | `uv run pytest --cov=birdeyepy/ tests/` | before each PR, CI |
 | Docs | Sphinx build succeeds | `make sphinx` | before each PR, CI |
 
 ## Measured, not yet enforced
 
 | Metric | Today | Direction |
 |---|---|---|
-| Project coverage | 100% (415 statements) | must not fall |
+| Coverage | 100% (415 statements) | must not fall |
 
 ## Exceptions
 
