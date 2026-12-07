@@ -18,6 +18,9 @@ class Wallet:
     def portfolio(self, wallet: str) -> dict:
         """Get portfolio of a wallet.
 
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint. Use the wallet current net worth endpoint (wallet/v2/current-net-worth).
+
         :param address:     The address of the wallet.
         """
         params = {"wallet": wallet}
@@ -29,6 +32,9 @@ class Wallet:
 
     def portfolio_multichain(self, wallet: str) -> dict:
         """Get portfolio of a wallet across multiple chains.
+
+        .. note::
+            No longer documented by Birdeye; may stop working.
 
         :param address:     The address of the wallet.
         """
@@ -78,6 +84,9 @@ class Wallet:
     def transaction_history_multichain(self, wallet: str) -> dict:
         """Get transaction history of a wallet across multiple chains.
 
+        .. note::
+            No longer documented by Birdeye; may stop working.
+
         :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
@@ -93,6 +102,9 @@ class Wallet:
         self, from_address: str, to_address: str, value: str, data: str
     ) -> dict:
         """Simulate a transaction.
+
+        .. note::
+            No longer documented by Birdeye; may stop working.
 
         :param from_address:    The address of the sender.
         :param to_address:      The address of the receiver.

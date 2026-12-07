@@ -238,6 +238,9 @@ class DeFi:
     ) -> dict:
         """Get OHLCV price of a token.
 
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint. Use the V3 OHLCV endpoint (defi/v3/ohlcv).
+
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
         :param time_to:         Specify the end time using Unix timestamps in seconds
@@ -264,6 +267,9 @@ class DeFi:
         type_in_time: Optional[str] = "15m",
     ) -> dict:
         """Get OHLCV price of a pair.
+
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint. Use the V3 OHLCV pair endpoint (defi/v3/ohlcv/pair).
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
