@@ -33,6 +33,21 @@ def test_client_invalid_chain() -> None:
     assert str(e.value) == "Invalid chain: invalid"
 
 
+@pytest.mark.parametrize(
+    "chain",
+    ["robinhood", "arc", "mantle", "hyperevm", "monad", "aptos", "fogo", "megaeth"],
+)
+def test_client_accepts_documented_chain(chain: str, mocker: MagicMock) -> None:
+    # Arrange
+    mock_requests_client = mocker.patch("birdeyepy.birdeye.RequestsClient")
+
+    # Act
+    _ = BirdEye(api_key="k", chain=chain)
+
+    # Assert
+    assert mock_requests_client.call_args.kwargs["headers"]["x-chain"] == chain
+
+
 def test_client_properties(
     mocker: MagicMock,
 ) -> None:
