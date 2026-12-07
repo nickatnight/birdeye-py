@@ -37,7 +37,6 @@ def test_trader_gainers_losers_sends_time_frame_as_type() -> None:
 
     assert len(record) == 1
     assert "0.1.0" in str(record[0].message)
-    # stacklevel points the warning at the caller, not at birdeyepy
     assert record[0].filename == __file__
 
     mock_http.send.assert_called_once_with(
