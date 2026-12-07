@@ -9,7 +9,7 @@ Setting Up Your Development Environment
 
 .. note::
 
-    This section assumes you have Python 3.9+ installed on your system, and `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ Python package manager.
+    This section assumes you have Python 3.11+ installed on your system, and `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ Python package manager.
 
 To get started, fork the `birdeye-py` repository on GitHub and clone your fork locally. Then, create a virtual environment and install the project dependencies:
 
