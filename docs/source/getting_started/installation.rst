@@ -33,4 +33,4 @@ Updating BirdEye Python
 
 .. code-block:: bash
 
-    pip install --upgrade add birdeye-py
+    pip install --upgrade birdeye-py

@@ -1,7 +1,7 @@
 Contributing to BirdEye Python
 ==============================
 
-BirdEye Python is an open-source project and contributions are always welcome. The project has strict linting rules, so please be sure to following existing patterns and conventions.
+BirdEye Python is an open-source project and contributions are always welcome. The project has strict linting rules, so please be sure to follow existing patterns and conventions.
 
 
 Setting Up Your Development Environment
@@ -9,7 +9,7 @@ Setting Up Your Development Environment
 
 .. note::
 
-    This section assumes you have Python 3.11+ installed on your system, and `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ Python package manager.
+    This section assumes you have Python 3.11 or newer and the `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ package manager installed.
 
 To get started, fork the `birdeye-py` repository on GitHub and clone your fork locally. Then, create a virtual environment and install the project dependencies:
 

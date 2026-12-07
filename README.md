@@ -28,7 +28,7 @@
 - ⚒️ **Modern tooling** using [uv](https://docs.astral.sh/uv/), [ruff](https://docs.astral.sh/ruff/), and [pre-commit](https://pre-commit.com/)
 - 📥 **GitHub Actions** CI/CD to automate [everything](.github/workflows/main.yml)
 - ↩️ **Code Coverage** Fully tested using tools like [Codecov](https://about.codecov.io/)
-- 🐍 **Python Support** All minor [versions](https://www.python.org/downloads/) from 3.11 are supported
+- 🐍 **Python Support** Supports every minor [version](https://www.python.org/downloads/) from 3.11 on
 
 ## Installation
 ```sh
