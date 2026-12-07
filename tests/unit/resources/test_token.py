@@ -443,14 +443,15 @@ def test_token_market_data_sends_ui_amount_mode() -> None:
 
 
 @pytest.mark.parametrize("frames", [["1m", "90m"], "1m,90m"])
+@pytest.mark.parametrize("includes", [["money_flow"], "money_flow"])
 def test_token_trade_data_single_sends_every_optional_param(
-    frames: str | list[str],
+    frames: str | list[str], includes: str | list[str]
 ) -> None:
     mock_http = MagicMock()
 
     client = Token(http=mock_http)
     client.trade_data_single(
-        address="test", frames=frames, includes=["money_flow"], ui_amount_mode="raw"
+        address="test", frames=frames, includes=includes, ui_amount_mode="raw"
     )
 
     mock_http.send.assert_called_once_with(
@@ -465,8 +466,9 @@ def test_token_trade_data_single_sends_every_optional_param(
 
 
 @pytest.mark.parametrize("frames", [["1m", "90m"], "1m,90m"])
+@pytest.mark.parametrize("includes", [["money_flow"], "money_flow"])
 def test_token_trade_data_multiple_sends_every_optional_param(
-    frames: str | list[str],
+    frames: str | list[str], includes: str | list[str]
 ) -> None:
     mock_http = MagicMock()
 
@@ -474,7 +476,7 @@ def test_token_trade_data_multiple_sends_every_optional_param(
     client.trade_data_multiple(
         addresses=["a", "b"],
         frames=frames,
-        includes="money_flow",
+        includes=includes,
         ui_amount_mode="raw",
     )
 

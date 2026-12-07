@@ -134,11 +134,21 @@ def test_trader_gainers_losers_sends_type_in_time_as_type() -> None:
     )
 
 
+def test_trader_gainers_losers_sends_empty_type_in_time_unchanged() -> None:
+    mock_http = MagicMock()
+
+    client = Trader(http=mock_http)
+    client.gainers_losers(type_in_time="")
+
+    assert mock_http.send.call_args.kwargs["params"]["type"] == ""
+
+
 def test_trader_gainers_losers_rejects_both_type_names() -> None:
     mock_http = MagicMock()
 
     client = Trader(http=mock_http)
-    with pytest.raises(TypeError, match="time_frame"):
+    with pytest.raises(TypeError, match="time_frame"), warnings.catch_warnings():
+        warnings.simplefilter("error")
         client.gainers_losers(type_in_time="today", time_frame="today")
 
     mock_http.send.assert_not_called()
