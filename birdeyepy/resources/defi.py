@@ -103,7 +103,7 @@ class DeFi:
         :param address:     The address of the token.
         :param unixtime:    The Unix time.
         """
-        params = {"address": address, "time": unixtime}
+        params = {"address": address, "unixtime": unixtime}
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
