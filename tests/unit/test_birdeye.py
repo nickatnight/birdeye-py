@@ -69,7 +69,7 @@ def test_package_exports_client() -> None:
 def test_client_wallet_sends_through_client_http(mocker: MagicMock) -> None:
     mock_requests_client = mocker.patch("birdeyepy.birdeye.RequestsClient")
 
-    client: Any = BirdEye(api_key="test")  # resources are set with setattr
+    client: Any = BirdEye(api_key="test")
     client.wallet.token_balance(wallet="w", token_address="t")
 
     mock_requests_client.return_value.send.assert_called_once_with(

@@ -165,7 +165,7 @@ APIs
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
-    client.trader.gainers_losers(time_frame="30d")  # the API receives this as 'type'; defaults to '1W'
+    client.trader.gainers_losers(time_frame="30d")
 
     # WALLET
 
