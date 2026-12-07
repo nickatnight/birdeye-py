@@ -167,14 +167,6 @@ APIs
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
     client.trader.gainers_losers(time_frame="30d")  # sent as 'type'; defaults to '1W'
 
-    # WALLET
-
-    # https://data.birdeye.so/docs/data-api/balance-transfer/get-v1-wallet-token-balance
-    client.wallet.token_balance(
-        wallet="your-wallet-address",
-        token_address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
-    )
-
     # PAIR
 
     # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-multiple

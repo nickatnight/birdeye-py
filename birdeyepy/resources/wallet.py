@@ -21,7 +21,7 @@ class Wallet:
         .. deprecated:: 0.0.10
             Birdeye deprecated this endpoint. Use the wallet current net worth endpoint (wallet/v2/current-net-worth).
 
-        :param address:     The address of the wallet.
+        :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
 
@@ -36,7 +36,7 @@ class Wallet:
         .. note::
             No longer documented by Birdeye; may stop working.
 
-        :param address:     The address of the wallet.
+        :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
 
