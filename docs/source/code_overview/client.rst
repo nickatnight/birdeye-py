@@ -38,6 +38,7 @@ APIs
     client.defi.price(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
         include_liquidity=True,  # can also use strings 'true' or 'false'
+        ui_amount_mode="scaled",  # 'raw', 'scaled' or 'both'; omit it for the server default
     )
 
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price
@@ -165,7 +166,7 @@ APIs
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
-    client.trader.gainers_losers(time_frame="30d")
+    client.trader.gainers_losers(type_in_time="30d")  # time_frame= still works until 0.1.0, with a DeprecationWarning
 
     # WALLET
 
