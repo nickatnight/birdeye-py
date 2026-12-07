@@ -19,7 +19,7 @@ class Pair:
         :param list_address:        A list of addresses
         :param ui_amount_mode:      Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params: dict[str, str | list[str]] = {"list_address": list_address}
+        params: dict[str, object] = {"list_address": list_address}
 
         if ui_amount_mode is not None:
             params["ui_amount_mode"] = ui_amount_mode
