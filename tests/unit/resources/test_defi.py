@@ -246,3 +246,181 @@ def test_defi_volume_price_single_api_called_with_expected_args() -> None:
         path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE,
         params={"address": "test", "type": "24h"},
     )
+
+
+def test_defi_price_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.price(address="test", ui_amount_mode="both")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_PRICE,
+        params={"address": "test", "check_liquidity": 100, "ui_amount_mode": "both"},
+    )
+
+
+def test_defi_history_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.history(time_from=1, time_to=2, ui_amount_mode="scaled")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_HISTORY_PRICE,
+        params={
+            "time_from": 1,
+            "time_to": 2,
+            "address": DEFAULT_SOL_ADDRESS,
+            "address_type": "token",
+            "type": "15m",
+            "ui_amount_mode": "scaled",
+        },
+    )
+
+
+def test_defi_price_multiple_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.price_multiple(addresses=["a", "b"], ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_PRICE_MULTIPLE,
+        params={"list_address": "a,b", "check_liquidity": 100, "ui_amount_mode": "raw"},
+    )
+
+
+def test_defi_history_by_unix_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.history_by_unix(address="test", unixtime=1, ui_amount_mode="both")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
+        params={"address": "test", "unixtime": 1, "ui_amount_mode": "both"},
+    )
+
+
+def test_defi_trades_token_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token(address="test", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_TRADES_TOKEN,
+        params={
+            "address": "test",
+            "tx_type": "swap",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_defi_trades_pair_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_pair(address="test", ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_TRADES_PAIR,
+        params={
+            "address": "test",
+            "tx_type": "swap",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_defi_trades_token_by_time_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token_by_time(
+        address="test", before_time=1, after_time=2, ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_TRADES_TOKEN_BY_TIME,
+        params={
+            "address": "test",
+            "before_time": 1,
+            "after_time": 2,
+            "tx_type": "swap",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_defi_trades_pair_by_time_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_pair_by_time(
+        address="test", before_time=1, after_time=2, ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_TRADES_PAIR_BY_TIME,
+        params={
+            "address": "test",
+            "before_time": 1,
+            "after_time": 2,
+            "tx_type": "swap",
+            "sort_type": "desc",
+            "offset": 0,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_defi_ohlcv_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv(
+        address="test",
+        time_from=1,
+        time_to=2,
+        currency="native",
+        chart_type="mcap",
+        ui_amount_mode="both",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_OHLCV,
+        params={
+            "address": "test",
+            "time_from": 1,
+            "time_to": 2,
+            "type": "15m",
+            "currency": "native",
+            "chart_type": "mcap",
+            "ui_amount_mode": "both",
+        },
+    )
+
+
+def test_defi_volume_price_single_sends_ui_amount_mode() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.volume_price_single(address="test", ui_amount_mode="both")
+
+    mock_http.send.assert_called_once_with(
+        path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE,
+        params={"address": "test", "type": "24h", "ui_amount_mode": "both"},
+    )

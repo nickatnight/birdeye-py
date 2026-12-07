@@ -20,17 +20,22 @@ class DeFi:
         address: Optional[str] = DEFAULT_SOL_ADDRESS,
         check_liquidity: Optional[int] = 100,
         include_liquidity: Optional[bool] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get price update of a token.
 
         :param address:             The address of the token.
         :param check_liquidity:     The minimum liquidity to check.
         :param include_liquidity:   Include liquidity in the response.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {"address": address, "check_liquidity": check_liquidity}
 
         if include_liquidity is not None:
             params["include_liquidity"] = include_liquidity
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_PRICE, **request)
@@ -45,6 +50,7 @@ class DeFi:
         address: Optional[str] = DEFAULT_SOL_ADDRESS,
         address_type: Optional[str] = "token",
         type_in_time: Optional[str] = "15m",
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get historical price line chart of a token.
 
@@ -53,6 +59,7 @@ class DeFi:
         :param address:         The address of the token.
         :param address_type:    The type of the address...defaults to 'token'
         :param type_in_time:    The type of time...defaults to '15m'
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {
             "address": address,
@@ -61,6 +68,9 @@ class DeFi:
             "time_from": time_from,
             "time_to": time_to,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_HISTORY_PRICE, **request)
@@ -80,30 +90,41 @@ class DeFi:
         addresses: list | str,
         check_liquidity: Optional[int] = 100,
         include_liquidity: Optional[bool] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get price updates of multiple tokens in a single API call. Maximum 100 tokens
 
         :param addresses:           The addresses of the tokens.
         :param check_liquidity:     The minimum liquidity to check.
         :param include_liquidity:   Include liquidity in the response.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {"list_address": addresses, "check_liquidity": check_liquidity}
 
         if include_liquidity is not None:
             params["include_liquidity"] = include_liquidity
 
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_PRICE_MULTIPLE, **request)
 
         return cast(dict, response)
 
-    def history_by_unix(self, *, address: str, unixtime: int) -> dict:
+    def history_by_unix(
+        self, *, address: str, unixtime: int, ui_amount_mode: Optional[str] = None
+    ) -> dict:
         """Get historical price of a token at a specific Unix time.
 
-        :param address:     The address of the token.
-        :param unixtime:    The Unix time.
+        :param address:         The address of the token.
+        :param unixtime:        The Unix time.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {"address": address, "unixtime": unixtime}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -120,6 +141,7 @@ class DeFi:
         sort_type: Optional[str] = "desc",
         offset: Optional[int] = 0,
         limit: Optional[int] = 50,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get trades of a token.
 
@@ -127,6 +149,7 @@ class DeFi:
         :param tx_type:     The type of transaction.
         :param sort_type:   The type of sorting.
         :param limit:       The limit.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {
             "address": address,
@@ -135,6 +158,9 @@ class DeFi:
             "offset": offset,
             "limit": limit,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_TRADES_TOKEN, **request)
@@ -149,6 +175,7 @@ class DeFi:
         sort_type: Optional[str] = "desc",
         offset: Optional[int] = 0,
         limit: Optional[int] = 50,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get list of trades of a certain pair or market.
 
@@ -156,6 +183,7 @@ class DeFi:
         :param tx_type:     The type of transaction.
         :param sort_type:   The type of sorting.
         :param limit:       The limit.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {
             "address": address,
@@ -164,6 +192,9 @@ class DeFi:
             "offset": offset,
             "limit": limit,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_TRADES_PAIR, **request)
@@ -180,8 +211,12 @@ class DeFi:
         limit: Optional[int] = 50,
         before_time: Optional[int] = 0,
         after_time: Optional[int] = 0,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
-        """Get list of trades of a token with time bound option."""
+        """Get list of trades of a token with time bound option.
+
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
+        """
         params = {
             "address": address,
             "tx_type": tx_type,
@@ -191,6 +226,9 @@ class DeFi:
             "before_time": before_time,
             "after_time": after_time,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -209,8 +247,12 @@ class DeFi:
         limit: Optional[int] = 50,
         before_time: Optional[int] = 0,
         after_time: Optional[int] = 0,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
-        """Get list of trades of a certain pair or market with time bound option."""
+        """Get list of trades of a certain pair or market with time bound option.
+
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
+        """
         params = {
             "address": address,
             "tx_type": tx_type,
@@ -220,6 +262,9 @@ class DeFi:
             "before_time": before_time,
             "after_time": after_time,
         }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -235,6 +280,9 @@ class DeFi:
         time_from: int,
         time_to: int,
         type_in_time: Optional[str] = "15m",
+        currency: Optional[str] = None,
+        chart_type: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get OHLCV price of a token.
 
@@ -245,6 +293,9 @@ class DeFi:
         :param time_from:       Specify the start time using Unix timestamps in seconds
         :param time_to:         Specify the end time using Unix timestamps in seconds
         :param type_in_time:    The type of time...defaults to '15m'
+        :param currency:        ``usd`` or ``native`` (Solana only). The server default applies when omitted.
+        :param chart_type:      ``price`` or ``mcap``. The server default applies when omitted.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {
             "address": address,
@@ -252,6 +303,12 @@ class DeFi:
             "time_to": time_to,
             "type": type_in_time,
         }
+        optional = {
+            "currency": currency,
+            "chart_type": chart_type,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV, **request)
@@ -289,14 +346,22 @@ class DeFi:
         return cast(dict, response)
 
     def volume_price_single(
-        self, *, address: str, type_in_time: Optional[str] = "24h"
+        self,
+        *,
+        address: str,
+        type_in_time: Optional[str] = "24h",
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get volume and price of a token.
 
         :param address:         The address of the token.
         :param type_in_time:    The type of time...defaults to '24h'
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
         """
         params = {"address": address, "type": type_in_time}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE, **request)
