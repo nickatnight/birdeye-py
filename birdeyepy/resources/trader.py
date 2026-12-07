@@ -18,11 +18,12 @@ class Trader:
     ) -> list:
         """The API provides detailed information top gainers/losers
 
-        :param time_frame: The time frame for the data (e.g., '24h', '7d').
+        :param time_frame: The time frame, sent as the API's ``type`` param. One of
+                           yesterday, today, 1W, 30d, 90d.
         :param limit:      The number of results to return.
         """
         params = {
-            "time_frame": time_frame,
+            "type": time_frame,
             "sort_by": sort_by,
             "sort_type": sort_type,
             "offset": offset,
