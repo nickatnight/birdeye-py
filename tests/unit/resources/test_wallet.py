@@ -54,12 +54,12 @@ def test_wallet_token_balance_api_called_with_expected_args() -> None:
 
     # Act
     client = Wallet(http=mock_http)
-    client.token_balance(wallet="test", token_address="test")
+    client.token_balance(wallet="w", token_address="t")
 
     # Assert
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE,
-        params={"wallet": "test", "address": "test"},
+        params={"wallet": "w", "token_address": "t"},
     )
 
 

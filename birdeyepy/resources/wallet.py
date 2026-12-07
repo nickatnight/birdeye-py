@@ -47,7 +47,7 @@ class Wallet:
         :param wallet:          The address of the wallet.
         :param token_address:   The address of the token.
         """
-        params = {"wallet": wallet, "address": token_address}
+        params = {"wallet": wallet, "token_address": token_address}
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE, **request)
