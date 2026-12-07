@@ -26,14 +26,11 @@ def test_trader_gainers_losers_api_called_with_expected_args() -> None:
 
 
 def test_trader_gainers_losers_sends_time_frame_as_type() -> None:
-    # Arrange
     mock_http = MagicMock()
 
-    # Act
     client = Trader(http=mock_http)
     client.gainers_losers(time_frame="30d")
 
-    # Assert
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.TRADER_GAINERS_LOSERS,
         params={
