@@ -9,7 +9,9 @@ Setting Up Your Development Environment
 
 .. note::
 
-    This section assumes you have Python 3.11 or newer and the `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ package manager installed.
+    This section assumes you have Python 3.11 or newer and the `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ package manager installed, version 0.12.23 or newer. Check with ``uv --version``. To upgrade, run ``uv self update``, or use the package manager you installed uv with (for example ``brew upgrade uv``).
+
+    uv 0.6.0 and later stop with an error if they are older than 0.12.23. uv 0.5.x doesn't know the ``required-version`` setting, so it prints a parse warning and carries on without checking.
 
 To get started, fork the `birdeye-py` repository on GitHub and clone your fork locally. Then, create a virtual environment and install the project dependencies:
 
