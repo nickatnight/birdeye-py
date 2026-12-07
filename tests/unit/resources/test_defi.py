@@ -85,7 +85,7 @@ def test_defi_history_by_unix_api_called_with_expected_args() -> None:
     # Assert
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
-        params={"address": "test", "time": 1},
+        params={"address": "test", "unixtime": 1},
     )
 
 

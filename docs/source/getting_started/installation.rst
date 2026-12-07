@@ -1,7 +1,7 @@
 Installing BirdEye Python
 =========================
 
-BirdEye Python supports Python 3.9+. The recommended way to install is via
+BirdEye Python supports Python 3.11+. The recommended way to install is via
 ``pip``.
 
 .. code-block:: bash
@@ -33,4 +33,4 @@ Updating BirdEye Python
 
 .. code-block:: bash
 
-    pip install --upgrade add birdeye-py
+    pip install --upgrade birdeye-py

@@ -32,7 +32,7 @@ APIs
 
     # DEFI
 
-    # https://docs.birdeye.so/reference/get_defi-price
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price
     client.defi.price()  # defaults to So11111111111111111111111111111111111111112
 
     client.defi.price(
@@ -40,7 +40,7 @@ APIs
         include_liquidity=True,  # can also use strings 'true' or 'false'
     )
 
-    # https://docs.birdeye.so/reference/get_defi-history-price
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price
     client.defi.history(time_from=1732398942, time_to=1732398961)  # defaults to So11111111111111111111111111111111111111112
 
     client.defi.history(
@@ -51,131 +51,144 @@ APIs
         type_in_time="15m"  # default
     )
 
-    # https://docs.birdeye.so/reference/get_defi-networks
+    # https://data.birdeye.so/docs/data-api/blockchain/get-defi-networks
     client.defi.supported_networks()
 
-    # https://docs.birdeye.so/reference/get_defi-multi-price
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-multi-price
     client.defi.price_multiple(
         addresses=["Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ", "AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump"],
     )  # can also use comma separated strings 'Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ,AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump'
 
-    # https://docs.birdeye.so/reference/get_defi-historical-price-unix
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-historical-price-unix
     client.defi.history_by_unix(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
         unixtime=1732398942
     )
 
-    # https://docs.birdeye.so/reference/get_defi-txs-token
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token
     client.defi.trades_token(
-        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ
+        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"
     )
 
-    # https://docs.birdeye.so/reference/get_defi-txs-pair
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-pair
     client.defi.trades_pair(
-        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT"
     )
 
-    # https://docs.birdeye.so/reference/get_defi-txs-token-seek-by-time
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token-seek-by-time
     client.defi.trades_token_by_time(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
         before_time=1732398942,
         after_time=1732398961
     )
 
-    # https://docs.birdeye.so/reference/get_defi-txs-pair-seek-by-time
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-pair-seek-by-time
     client.defi.trades_pair_by_time(
         address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
         before_time=1732398942,
         after_time=1732398961
     )
 
-    # https://docs.birdeye.so/reference/get_defi-ohlcv
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv
     client.defi.ohlcv(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
         time_from=1732398942,
         time_to=1732398961
     )
 
-    # https://docs.birdeye.so/reference/get_defi-ohlcv-pair
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-pair
     client.defi.ohlcv_pair(
         address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
         time_from=1732398942,
         time_to=1732398961
     )
 
-    # https://docs.birdeye.so/reference/get_defi-price-volume-single
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price-volume-single
     client.defi.volume_price_single(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"
     )
 
     # TOKEN
 
-    # https://docs.birdeye.so/reference/get_defi-tokenlist
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-tokenlist
     client.token.list_all()
 
-    # https://docs.birdeye.so/reference/get_defi-token-security
+    # https://data.birdeye.so/docs/data-api/security/get-defi-token-security
     client.token.security(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-token-overview
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-token-overview
     client.token.overview(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-token-creation-info
+    # https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-creation-info
     client.token.creation_info(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-token-trending
+    # https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-trending
     client.token.trending()
 
-    # https://docs.birdeye.so/reference/post_defi-v2-tokens-all
+    # Birdeye no longer documents this endpoint, so it may stop working
     client.token.list_all_v2()
 
-    # https://docs.birdeye.so/reference/get_defi-v2-tokens-new-listing
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing
     client.token.new_listing(
         time_to=1732398961,
         meme_platform_enabled=True,  # can also use strings 'true' or 'false'
     )
 
-    # https://docs.birdeye.so/reference/get_defi-v2-tokens-top-traders
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders
     client.token.top_traders(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-v2-markets
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-markets
     client.token.all_markets(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-meta-data-single
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-single
     client.token.market_metadata_single(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-meta-data-multiple
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-multiple
     client.token.market_metadata_multiple(
         addresses=["Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ", "AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump"],
     )  # can also use comma separated strings 'Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ,AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump'
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-market-data
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data
     client.token.market_data(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-trade-data-single
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-single
     client.token.trade_data_single(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-trade-data-multiple
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-multiple
     client.token.trade_data_multiple(
         addresses=["Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ", "AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump"],
     )  # can also use comma separated strings 'Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ,AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump'
 
-    # https://docs.birdeye.so/reference/get_defi-v3-token-holder
+    # https://data.birdeye.so/docs/data-api/holder/get-defi-v3-token-holder
     client.token.holder(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
+
+    # TRADER
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
+    client.trader.gainers_losers(time_frame="30d")
+
+    # WALLET
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/get-v1-wallet-token-balance
+    client.wallet.token_balance(
+        wallet="your-wallet-address",
+        token_address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
+    )
 
     # PAIR
 
-    # https://docs.birdeye.so/reference/get_defi-v3-pair-overview-multiple
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-multiple
     client.pair.overview_multiple(
         list_address=["Cv5w6oLCquS4M3WN7DcwFrFiCCJwiL31MCJu3jTXpump", "FMNB4a8TFNvo3go6tkUQmr2YJHBxhiuT39bt3j6qjGJc"]
     )
 
-    # https://docs.birdeye.so/reference/get_defi-v3-pair-overview-single
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-single
     client.pair.overview_single(address="Cv5w6oLCquS4M3WN7DcwFrFiCCJwiL31MCJu3jTXpump")
 
     # SEARCH
 
-    # https://docs.birdeye.so/reference/get_defi-v3-search
+    # https://data.birdeye.so/docs/data-api/search-utils/get-defi-v3-search
     client.search.token_market_data(
-        keyword="rizz"
+        keyword="rizz",
         markets="Raydium"
     )

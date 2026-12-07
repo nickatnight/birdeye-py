@@ -1,10 +1,11 @@
+from typing import get_type_hints
 from unittest.mock import MagicMock
 
 import pytest
 
 from birdeyepy.birdeye import BirdEye, __version__
 from birdeyepy.resources import RESOURCE_MAP
-from birdeyepy.utils import BASE_BIRD_EYE_API_URL, BirdEyeClientError
+from birdeyepy.utils import BASE_BIRD_EYE_API_URL, BirdEyeApiUrls, BirdEyeClientError
 
 
 def test_client_http_called_with_correct_args(mocker: MagicMock) -> None:
@@ -33,6 +34,18 @@ def test_client_invalid_chain() -> None:
     assert str(e.value) == "Invalid chain: invalid"
 
 
+@pytest.mark.parametrize(
+    "chain",
+    ["robinhood", "arc", "mantle", "hyperevm", "monad", "aptos", "fogo", "megaeth"],
+)
+def test_client_accepts_documented_chain(chain: str, mocker: MagicMock) -> None:
+    mock_requests_client = mocker.patch("birdeyepy.birdeye.RequestsClient")
+
+    _ = BirdEye(api_key="k", chain=chain)
+
+    assert mock_requests_client.call_args.kwargs["headers"]["x-chain"] == chain
+
+
 def test_client_properties(
     mocker: MagicMock,
 ) -> None:
@@ -45,3 +58,25 @@ def test_client_properties(
     # Assert
     for resource_name, _ in RESOURCE_MAP.items():
         assert hasattr(client, resource_name)
+
+
+def test_package_exports_client() -> None:
+    from birdeyepy import BirdEye as PackageBirdEye
+
+    assert PackageBirdEye is BirdEye
+
+
+def test_client_wallet_sends_through_client_http(mocker: MagicMock) -> None:
+    mock_requests_client = mocker.patch("birdeyepy.birdeye.RequestsClient")
+
+    client = BirdEye(api_key="test")
+    client.wallet.token_balance(wallet="w", token_address="t")
+
+    mock_requests_client.return_value.send.assert_called_once_with(
+        path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE,
+        params={"wallet": "w", "token_address": "t"},
+    )
+
+
+def test_client_annotates_every_resource() -> None:
+    assert get_type_hints(BirdEye) == RESOURCE_MAP

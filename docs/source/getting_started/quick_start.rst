@@ -11,7 +11,7 @@ Get the price of a token on the Solana blockchain
 
     # DEFI
 
-    # https://docs.birdeye.so/reference/get_defi-price
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price
     client.defi.price()  # defaults to So11111111111111111111111111111111111111112
 
     client.defi.price(
@@ -19,7 +19,7 @@ Get the price of a token on the Solana blockchain
         include_liquidity=True,  # can also use strings 'true' or 'false'
     )
 
-    # https://docs.birdeye.so/reference/get_defi-history-price
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price
     client.defi.history(time_from=1732398942, time_to=1732398961)  # defaults to So11111111111111111111111111111111111111112
 
     client.defi.history(
@@ -32,7 +32,7 @@ Get the price of a token on the Solana blockchain
 
     # TOKEN
 
-    # https://docs.birdeye.so/reference/get_defi-tokenlist
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-tokenlist
     client.token.list_all()
 
 Get the price of a token on the Ethereum blockchain

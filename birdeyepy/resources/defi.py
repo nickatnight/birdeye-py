@@ -103,7 +103,7 @@ class DeFi:
         :param address:     The address of the token.
         :param unixtime:    The Unix time.
         """
-        params = {"address": address, "time": unixtime}
+        params = {"address": address, "unixtime": unixtime}
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -238,6 +238,9 @@ class DeFi:
     ) -> dict:
         """Get OHLCV price of a token.
 
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv``. This client doesn't wrap the replacement yet.
+
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
         :param time_to:         Specify the end time using Unix timestamps in seconds
@@ -264,6 +267,9 @@ class DeFi:
         type_in_time: Optional[str] = "15m",
     ) -> dict:
         """Get OHLCV price of a pair.
+
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv/pair``. This client doesn't wrap the replacement yet.
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds

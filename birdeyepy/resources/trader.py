@@ -18,11 +18,18 @@ class Trader:
     ) -> list:
         """The API provides detailed information top gainers/losers
 
-        :param time_frame: The time frame for the data (e.g., '24h', '7d').
+        :param time_frame: The period to report on: ``yesterday``, ``today``, ``1W``,
+                           ``30d`` or ``90d``. The client sends it as the API's
+                           ``type`` query parameter.
+        :param sort_by:    The field to rank by: ``PnL``, ``realized_pnl``,
+                           ``unrealized_pnl`` or ``trader_score``.
+        :param sort_type:  ``asc`` or ``desc``. Birdeye no longer documents this parameter,
+                           so the server may ignore it.
+        :param offset:     The number of results to skip.
         :param limit:      The number of results to return.
         """
         params = {
-            "time_frame": time_frame,
+            "type": time_frame,
             "sort_by": sort_by,
             "sort_type": sort_type,
             "offset": offset,

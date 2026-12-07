@@ -10,7 +10,7 @@
         <img alt="PyPi Shield" src="https://img.shields.io/pypi/v/birdeye-py">
     </a>
     <a href="https://www.python.org/downloads/">
-        <img alt="Python Versions Shield" src="https://img.shields.io/badge/Python-3.9+-blue?logo=python&logoColor=white">
+        <img alt="Python Versions Shield" src="https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white">
     </a>
     <a href="https://birdeye-py.readthedocs.io/en/stable/"><img alt="Read The Docs Badge" src="https://img.shields.io/readthedocs/birdeye-py"></a>
     <a href="https://pypistats.org/packages/birdeye-py">
@@ -22,13 +22,13 @@
 </p>
 
 ## Features
-- 🪙 **BirdEye** Supports all BirdEye data services [apis](https://docs.birdeye.so/docs/overview).
+- 🪙 **BirdEye** Supports all BirdEye data services [apis](https://data.birdeye.so/docs/getting-started).
 - ♻️ **Retry Strategy** Sensible defaults to reliably retry/back-off fetching data from the api
 - ✏️ **Code Formatting** Fully typed with [mypy](https://mypy-lang.org/) and code formatters [black](https://github.com/psf/black) / [isort](https://pycqa.github.io/isort/)
 - ⚒️ **Modern tooling** using [uv](https://docs.astral.sh/uv/), [ruff](https://docs.astral.sh/ruff/), and [pre-commit](https://pre-commit.com/)
 - 📥 **GitHub Actions** CI/CD to automate [everything](.github/workflows/main.yml)
 - ↩️ **Code Coverage** Fully tested using tools like [Codecov](https://about.codecov.io/)
-- 🐍 **Python Support** All minor [versions](https://www.python.org/downloads/) from 3.9 are supported
+- 🐍 **Python Support** Supports every minor [version](https://www.python.org/downloads/) from 3.11 on
 
 ## Installation
 ```sh
@@ -49,7 +49,7 @@ client.defi.price(
 ```
 
 ## Documentation
-See ful documentation [here](https://birdeye-py.readthedocs.io/en/stable/), or API [docs](https://docs.birdeye.so/docs/overview)
+See the [full documentation](https://birdeye-py.readthedocs.io/en/stable/) or the [Birdeye API docs](https://data.birdeye.so/docs/getting-started).
 
 ---
 

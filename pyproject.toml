@@ -1,22 +1,20 @@
 [project]
 name = "birdeye-py"
-version = "0.0.9"
+version = "0.0.10"
 description = "Python wrapper for birdeye.so api"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 maintainers = [
   {name = "Nick Kelly", email = "nialexanderke@proton.me"}
 ]
 dependencies = [
-    "requests==2.32.3",
+    "requests==2.34.2",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",

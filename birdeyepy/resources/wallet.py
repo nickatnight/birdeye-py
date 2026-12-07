@@ -18,7 +18,10 @@ class Wallet:
     def portfolio(self, wallet: str) -> dict:
         """Get portfolio of a wallet.
 
-        :param address:     The address of the wallet.
+        .. deprecated:: 0.0.10
+            Birdeye deprecated this endpoint and replaced it with ``wallet/v2/current-net-worth``. This client doesn't wrap the replacement yet.
+
+        :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
 
@@ -30,7 +33,10 @@ class Wallet:
     def portfolio_multichain(self, wallet: str) -> dict:
         """Get portfolio of a wallet across multiple chains.
 
-        :param address:     The address of the wallet.
+        .. note::
+            Birdeye no longer documents this endpoint, so it may stop working.
+
+        :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
 
@@ -47,7 +53,7 @@ class Wallet:
         :param wallet:          The address of the wallet.
         :param token_address:   The address of the token.
         """
-        params = {"wallet": wallet, "address": token_address}
+        params = {"wallet": wallet, "token_address": token_address}
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE, **request)
@@ -78,6 +84,9 @@ class Wallet:
     def transaction_history_multichain(self, wallet: str) -> dict:
         """Get transaction history of a wallet across multiple chains.
 
+        .. note::
+            Birdeye no longer documents this endpoint, so it may stop working.
+
         :param wallet:      The address of the wallet.
         """
         params = {"wallet": wallet}
@@ -93,6 +102,9 @@ class Wallet:
         self, from_address: str, to_address: str, value: str, data: str
     ) -> dict:
         """Simulate a transaction.
+
+        .. note::
+            Birdeye no longer documents this endpoint, so it may stop working.
 
         :param from_address:    The address of the sender.
         :param to_address:      The address of the receiver.

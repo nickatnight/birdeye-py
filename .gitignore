@@ -104,3 +104,5 @@ cookiecutter-pypackage-env/
 .venv
 
 .env
+
+docs/decisions/

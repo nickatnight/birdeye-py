@@ -70,3 +70,12 @@ def test_client_success_response(mocker: MagicMock) -> None:
     assert response == {"data": "test"}
     mock_response.json.assert_called_once()
     mock_response.raise_for_status.assert_called_once()
+
+
+def test_client_post_forwards_json_body_and_params(mocker: MagicMock) -> None:
+    mock_post = mocker.patch.object(requests.Session, "post")
+
+    client = RequestsClient()
+    client.send("p", method="POST", json={"a": [1]}, params={"q": 1})
+
+    mock_post.assert_called_once_with("p", json={"a": [1]}, params={"q": 1})
