@@ -125,7 +125,7 @@ APIs
     # https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-trending
     client.token.trending()
 
-    # No longer documented by Birdeye; may stop working
+    # Birdeye no longer documents this endpoint, so it may stop working
     client.token.list_all_v2()
 
     # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing
@@ -165,7 +165,7 @@ APIs
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
-    client.trader.gainers_losers(time_frame="30d")  # sent as 'type'; defaults to '1W'
+    client.trader.gainers_losers(time_frame="30d")  # the API receives this as 'type'; default '1W'
 
     # PAIR
 

@@ -239,7 +239,7 @@ class DeFi:
         """Get OHLCV price of a token.
 
         .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint. Use the V3 OHLCV endpoint (defi/v3/ohlcv).
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv``. This client doesn't wrap the replacement yet.
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
@@ -269,7 +269,7 @@ class DeFi:
         """Get OHLCV price of a pair.
 
         .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint. Use the V3 OHLCV pair endpoint (defi/v3/ohlcv/pair).
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv/pair``. This client doesn't wrap the replacement yet.
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds

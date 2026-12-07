@@ -19,7 +19,7 @@ class Wallet:
         """Get portfolio of a wallet.
 
         .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint. Use the wallet current net worth endpoint (wallet/v2/current-net-worth).
+            Birdeye deprecated this endpoint and replaced it with ``wallet/v2/current-net-worth``. This client doesn't wrap the replacement yet.
 
         :param wallet:      The address of the wallet.
         """
@@ -34,7 +34,7 @@ class Wallet:
         """Get portfolio of a wallet across multiple chains.
 
         .. note::
-            No longer documented by Birdeye; may stop working.
+            Birdeye no longer documents this endpoint, so it may stop working.
 
         :param wallet:      The address of the wallet.
         """
@@ -85,7 +85,7 @@ class Wallet:
         """Get transaction history of a wallet across multiple chains.
 
         .. note::
-            No longer documented by Birdeye; may stop working.
+            Birdeye no longer documents this endpoint, so it may stop working.
 
         :param wallet:      The address of the wallet.
         """
@@ -104,7 +104,7 @@ class Wallet:
         """Simulate a transaction.
 
         .. note::
-            No longer documented by Birdeye; may stop working.
+            Birdeye no longer documents this endpoint, so it may stop working.
 
         :param from_address:    The address of the sender.
         :param to_address:      The address of the receiver.
