@@ -8,7 +8,7 @@ maintainers = [
   {name = "Nick Kelly", email = "nialexanderke@proton.me"}
 ]
 dependencies = [
-    "requests==2.32.3",
+    "requests==2.34.2",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
