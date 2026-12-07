@@ -27,6 +27,7 @@ Homepage = "https://github.com/nickatnight/birdeye-py"
 Issues = "https://github.com/nickatnight/birdeye-py/issues"
 
 [tool.uv]
+required-version = ">=0.12.23"
 dev-dependencies = [
     "black==24.10.0",
     "isort==5.13.2",
