@@ -67,7 +67,7 @@ Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/mai
    ```
 3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job waits for `publish`, so the GitHub Release appears only after the upload succeeds.
 
-If the tag does not match the version in `pyproject.toml`, the `build` job fails before it builds anything, and nothing is uploaded. If `publish` fails partway, re-run it. It skips files that are already on PyPI.
+If the tag does not match the version in `pyproject.toml`, the `build` job fails before it builds anything, and nothing is uploaded. If `publish` fails partway, re-run it. It skips files that are already on PyPI. Don't move or re-push a released tag. Bump the version instead.
 
 One-time setup:
 - On pypi.org, open the `birdeye-py` project, go to Publishing, and add a GitHub trusted publisher with owner `nickatnight`, repository `birdeye-py`, workflow `main.yml`, and environment `pypi`.
