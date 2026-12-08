@@ -500,3 +500,33 @@ class DeFi:
         response = self.http.send(path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE, **request)
 
         return cast(dict, response)
+
+    @as_api_args
+    def volume_price_multiple(
+        self,
+        *,
+        addresses: list | str,
+        type_in_time: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get volume and price of multiple tokens in a single API call.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param type_in_time:    The time frame: ``1h``, ``2h``, ``4h``, ``8h`` or ``24h``. The server default applies when omitted.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
+        """
+        body = {"list_address": addresses}
+        params = {}
+
+        if type_in_time is not None:
+            body["type"] = type_in_time
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"json": body, "params": params}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.DEFI_VOLUME_MULTIPLE, **request
+        )
+
+        return cast(dict, response)

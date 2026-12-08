@@ -566,3 +566,47 @@ def test_defi_ohlcv_base_quote_sends_every_optional_param() -> None:
             "ui_amount_mode": "scaled",
         },
     )
+
+
+def test_defi_volume_price_multiple_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.volume_price_multiple(addresses=["a", "b"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/price_volume/multi",
+        json={"list_address": "a,b"},
+        params={},
+    )
+
+
+def test_defi_volume_price_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.volume_price_multiple(
+        addresses=["a", "b"], type_in_time="1h", ui_amount_mode="both"
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/price_volume/multi",
+        json={"list_address": "a,b", "type": "1h"},
+        params={"ui_amount_mode": "both"},
+    )
+
+
+def test_defi_volume_price_multiple_passes_string_addresses_through() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.volume_price_multiple(addresses="a,b")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/price_volume/multi",
+        json={"list_address": "a,b"},
+        params={},
+    )
