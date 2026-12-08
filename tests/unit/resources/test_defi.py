@@ -768,3 +768,35 @@ def test_defi_liquidity_ohlc_token_sends_every_optional_param() -> None:
             "count": 10,
         },
     )
+
+
+def test_defi_liquidity_history_token_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_token(address="token")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/token",
+        params={"address": "token"},
+    )
+
+
+def test_defi_liquidity_history_token_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_token(
+        address="token", resolution="1D", time=1, direction="forward", count=10
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/token",
+        params={
+            "address": "token",
+            "resolution": "1D",
+            "time": 1,
+            "direction": "forward",
+            "count": 10,
+        },
+    )

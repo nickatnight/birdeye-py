@@ -589,3 +589,36 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def liquidity_history_token(
+        self,
+        *,
+        address: str,
+        resolution: Optional[str] = None,
+        time: Optional[int] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get liquidity snapshots of a token, taken from the open of each liquidity candle.
+
+        :param address:     The address of the token.
+        :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
+        :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
+        :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "resolution": resolution,
+            "time": time,
+            "direction": direction,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_TOKEN, **request
+        )
+
+        return cast(dict, response)
