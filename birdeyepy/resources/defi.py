@@ -351,8 +351,8 @@ class DeFi:
         *,
         address: str,
         type_in_time: str,
-        time_from: int,
-        time_to: int,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
         currency: Optional[str] = None,
         chart_type: Optional[str] = None,
         ui_amount_mode: Optional[str] = None,
@@ -365,23 +365,23 @@ class DeFi:
 
         :param address:         The address of the token.
         :param type_in_time:    The candle time frame: ``1s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
-        :param time_from:       Specify the start time using Unix timestamps in seconds
-        :param time_to:         Specify the end time using Unix timestamps in seconds
+        :param time_from:       Start time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param time_to:         End time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
         :param currency:        ``usd`` or ``native`` (Solana only). The server default applies when omitted.
         :param chart_type:      ``price`` or ``mcap``. The server default applies when omitted.
         :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
-        :param mode:            ``range`` (time range) or ``count`` (number of candles). The server default applies when omitted.
+        :param mode:            ``range`` (candles between ``time_from`` and ``time_to``) or ``count`` (up to ``count_limit`` candles from one time bound). The server default applies when omitted.
         :param count_limit:     Maximum number of candles, used with ``mode="count"``. The server default applies when omitted.
         :param padding:         Pad empty candles. The server default applies when omitted.
-        :param outlier:         Allow outliers in the results. The server default applies when omitted.
+        :param outlier:         ``True`` applies Birdeye outlier filtering; ``False`` returns raw candles. The server default applies when omitted.
         """
-        params = {
+        params: dict[str, object] = {
             "address": address,
             "type": type_in_time,
-            "time_from": time_from,
-            "time_to": time_to,
         }
         optional = {
+            "time_from": time_from,
+            "time_to": time_to,
             "currency": currency,
             "chart_type": chart_type,
             "ui_amount_mode": ui_amount_mode,
@@ -403,8 +403,8 @@ class DeFi:
         *,
         address: str,
         type_in_time: str,
-        time_from: int,
-        time_to: int,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
         mode: Optional[str] = None,
         count_limit: Optional[int] = None,
         padding: Optional[bool] = None,
@@ -415,21 +415,21 @@ class DeFi:
 
         :param address:         The address of the pair.
         :param type_in_time:    The candle time frame: ``1s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
-        :param time_from:       Specify the start time using Unix timestamps in seconds
-        :param time_to:         Specify the end time using Unix timestamps in seconds
-        :param mode:            ``range`` (time range) or ``count`` (number of candles). The server default applies when omitted.
+        :param time_from:       Start time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param time_to:         End time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param mode:            ``range`` (candles between ``time_from`` and ``time_to``) or ``count`` (up to ``count_limit`` candles from one time bound). The server default applies when omitted.
         :param count_limit:     Maximum number of candles, used with ``mode="count"``. The server default applies when omitted.
         :param padding:         Pad empty candles. The server default applies when omitted.
-        :param outlier:         Allow outliers in the results. The server default applies when omitted.
+        :param outlier:         ``True`` applies Birdeye outlier filtering; ``False`` returns raw candles. The server default applies when omitted.
         :param inversion:       Invert base and quote of the pair. The server default applies when omitted.
         """
-        params = {
+        params: dict[str, object] = {
             "address": address,
             "type": type_in_time,
-            "time_from": time_from,
-            "time_to": time_to,
         }
         optional = {
+            "time_from": time_from,
+            "time_to": time_to,
             "mode": mode,
             "count_limit": count_limit,
             "padding": padding,

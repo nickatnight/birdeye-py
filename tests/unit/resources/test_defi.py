@@ -610,3 +610,43 @@ def test_defi_volume_price_multiple_passes_string_addresses_through() -> None:
         json={"list_address": "a,b"},
         params={},
     )
+
+
+def test_defi_ohlcv_v3_count_mode_sends_only_the_given_time_bound() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_v3(
+        address="test", type_in_time="1m", mode="count", count_limit=100, time_to=2
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv",
+        params={
+            "address": "test",
+            "type": "1m",
+            "time_to": 2,
+            "mode": "count",
+            "count_limit": 100,
+        },
+    )
+
+
+def test_defi_ohlcv_pair_v3_count_mode_sends_only_the_given_time_bound() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_pair_v3(
+        address="pair", type_in_time="1m", mode="count", count_limit=100, time_from=1
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv/pair",
+        params={
+            "address": "pair",
+            "type": "1m",
+            "time_from": 1,
+            "mode": "count",
+            "count_limit": 100,
+        },
+    )
