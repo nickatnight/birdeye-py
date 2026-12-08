@@ -430,6 +430,18 @@ def test_defi_ohlcv_v3_sends_required_params_only() -> None:
     mock_http = MagicMock()
 
     client = DeFi(http=mock_http)
+    client.ohlcv_v3(address="test", type_in_time="1m")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv",
+        params={"address": "test", "type": "1m"},
+    )
+
+
+def test_defi_ohlcv_v3_range_mode_sends_both_time_bounds() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
     client.ohlcv_v3(address="test", type_in_time="1m", time_from=1, time_to=2)
 
     mock_http.send.assert_called_once_with(
@@ -450,7 +462,7 @@ def test_defi_ohlcv_v3_sends_every_optional_param() -> None:
         currency="native",
         chart_type="mcap",
         ui_amount_mode="both",
-        mode="count",
+        mode="range",
         count_limit=10,
         padding=True,
         outlier=False,
@@ -466,7 +478,7 @@ def test_defi_ohlcv_v3_sends_every_optional_param() -> None:
             "currency": "native",
             "chart_type": "mcap",
             "ui_amount_mode": "both",
-            "mode": "count",
+            "mode": "range",
             "count_limit": 10,
             "padding": "true",
             "outlier": "false",
@@ -475,6 +487,18 @@ def test_defi_ohlcv_v3_sends_every_optional_param() -> None:
 
 
 def test_defi_ohlcv_pair_v3_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_pair_v3(address="pair", type_in_time="1m")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv/pair",
+        params={"address": "pair", "type": "1m"},
+    )
+
+
+def test_defi_ohlcv_pair_v3_range_mode_sends_both_time_bounds() -> None:
     mock_http = MagicMock()
 
     client = DeFi(http=mock_http)
@@ -495,7 +519,7 @@ def test_defi_ohlcv_pair_v3_sends_every_optional_param() -> None:
         type_in_time="15s",
         time_from=1,
         time_to=2,
-        mode="count",
+        mode="range",
         count_limit=10,
         padding=False,
         outlier=True,
@@ -509,7 +533,7 @@ def test_defi_ohlcv_pair_v3_sends_every_optional_param() -> None:
             "type": "15s",
             "time_from": 1,
             "time_to": 2,
-            "mode": "count",
+            "mode": "range",
             "count_limit": 10,
             "padding": "false",
             "outlier": "true",
@@ -649,4 +673,42 @@ def test_defi_ohlcv_pair_v3_count_mode_sends_only_the_given_time_bound() -> None
             "mode": "count",
             "count_limit": 100,
         },
+    )
+
+
+def test_defi_ohlcv_v3_sends_count_limit_zero() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_v3(address="test", type_in_time="1m", count_limit=0)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv",
+        params={"address": "test", "type": "1m", "count_limit": 0},
+    )
+
+
+def test_defi_ohlcv_pair_v3_sends_count_limit_zero() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_pair_v3(address="pair", type_in_time="1m", count_limit=0)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv/pair",
+        params={"address": "pair", "type": "1m", "count_limit": 0},
+    )
+
+
+def test_defi_volume_price_multiple_sends_ui_amount_mode_without_type() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.volume_price_multiple(addresses=["a"], ui_amount_mode="raw")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/price_volume/multi",
+        json={"list_address": "a"},
+        params={"ui_amount_mode": "raw"},
     )
