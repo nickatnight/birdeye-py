@@ -66,7 +66,7 @@ jobs:
     permissions:
       contents: write
     needs: [publish]
-    uses: nickatnight/gha-workflows/.github/workflows/create-release.yml@main
+    uses: nickatnight/gha-workflows/.github/workflows/create-release.yml@5d759dc0de73c4c8827dc059f07af22321f0818c  # main as of 2026-12-07
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
 
