@@ -276,6 +276,43 @@ APIs
     # https://data.birdeye.so/docs/data-api/holder/get-defi-v3-token-holder
     client.token.holder(address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ")
 
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-price-stats-single
+    client.token.price_stats_single(
+        address="So11111111111111111111111111111111111111112",
+        list_timeframe=["1h", "24h"]
+    )
+
+    # https://data.birdeye.so/docs/data-api/stats/post-defi-v3-price-stats-multiple
+    client.token.price_stats_multiple(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"],
+        list_timeframe="24h"
+    )
+
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple
+    client.token.market_data_multiple(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"]
+    )
+
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity
+    client.token.exit_liquidity(address="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913")
+
+    # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity-multiple
+    client.token.exit_liquidity_multiple(
+        addresses=["0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "0x4200000000000000000000000000000000000006"]
+    )
+
+    # https://data.birdeye.so/docs/data-api/alltime-history/get-defi-v3-all-time-trades-single
+    client.token.all_time_trades_single(
+        address="So11111111111111111111111111111111111111112",
+        time_frame="alltime"
+    )
+
+    # https://data.birdeye.so/docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple
+    client.token.all_time_trades_multiple(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"],
+        time_frame="7d"
+    )
+
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
