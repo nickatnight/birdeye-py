@@ -15,7 +15,9 @@ BirdEye Client
 
 .. note::
 
-    The BirdEye api requires an ``x-chain`` or ``x-chains`` header to be set in each request. The client will initialize with ``solana`` by default. See :class:`birdeyepy.utils.BirdEyeChainEnum`:
+    The Birdeye API requires an ``x-chain`` or ``x-chains`` header on every request. The client sends ``x-chain: solana`` unless you pass another chain. See :class:`birdeyepy.utils.BirdEyeChainEnum`.
+
+    Methods whose docs start with "Solana only" always send ``x-chain: solana``, even if you built the client with another chain.
 
 
 .. autoclass:: birdeyepy.birdeye.BirdEye

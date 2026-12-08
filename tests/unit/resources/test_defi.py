@@ -1,7 +1,10 @@
 from unittest.mock import MagicMock
 
+import requests
+from requests.adapters import HTTPAdapter
+
 from birdeyepy.resources.defi import DeFi
-from birdeyepy.utils import DEFAULT_SOL_ADDRESS, BirdEyeApiUrls
+from birdeyepy.utils import DEFAULT_SOL_ADDRESS, BirdEyeApiUrls, RequestsClient
 
 
 def test_defi_price_api_called_with_expected_args() -> None:
@@ -86,6 +89,7 @@ def test_defi_history_by_unix_api_called_with_expected_args() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
         params={"address": "test", "unixtime": 1},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -300,6 +304,7 @@ def test_defi_history_by_unix_sends_ui_amount_mode() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
         params={"address": "test", "unixtime": 1, "ui_amount_mode": "both"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -723,6 +728,7 @@ def test_defi_liquidity_ohlc_pair_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/pair",
         params={"address": "pair"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -735,6 +741,7 @@ def test_defi_liquidity_ohlc_pair_sends_every_optional_param() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/pair",
         params={"address": "pair", "time": 1, "direction": "forward", "count": 10},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -747,6 +754,7 @@ def test_defi_liquidity_ohlc_token_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/token",
         params={"address": "token"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -767,6 +775,7 @@ def test_defi_liquidity_ohlc_token_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -779,6 +788,7 @@ def test_defi_liquidity_history_token_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/history/token",
         params={"address": "token"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -799,6 +809,7 @@ def test_defi_liquidity_history_token_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -811,6 +822,7 @@ def test_defi_liquidity_history_pair_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/history/pair",
         params={"address": "pair"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -839,6 +851,7 @@ def test_defi_liquidity_history_pair_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -852,4 +865,32 @@ def test_defi_liquidity_latest_token_sends_addresses_as_json_list() -> None:
         method="POST",
         path="defi/v3/liquidity/latest/token",
         json={"addresses": ["a", "b"]},
+        headers={"x-chain": "solana"},
     )
+
+
+def test_defi_solana_only_call_overrides_client_chain_for_that_request_only(
+    mocker: MagicMock,
+) -> None:
+    sent: list[requests.PreparedRequest] = []
+
+    def fake_adapter_send(
+        request: requests.PreparedRequest, **kwargs: object
+    ) -> requests.Response:
+        sent.append(request)
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b'{"data": "ok"}'
+        return response
+
+    mocker.patch.object(HTTPAdapter, "send", side_effect=fake_adapter_send)
+    http = RequestsClient(base_url="https://x/", headers={"x-chain": "ethereum"})
+    client = DeFi(http=http)
+
+    client.liquidity_ohlc_pair(address="pair")
+    client.price(address="token")
+
+    solana_only, multi_chain = sent
+    assert solana_only.headers["x-chain"] == "solana"
+    assert multi_chain.headers["x-chain"] == "ethereum"
+    assert http.s.headers["x-chain"] == "ethereum"

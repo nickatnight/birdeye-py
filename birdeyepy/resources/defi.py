@@ -3,6 +3,7 @@ from typing import Optional, cast
 from birdeyepy.utils import (
     DEFAULT_SOL_ADDRESS,
     BirdEyeApiUrls,
+    BirdEyeChainEnum,
     BirdEyeRequestParams,
     IHttp,
     as_api_args,
@@ -115,7 +116,9 @@ class DeFi:
     def history_by_unix(
         self, *, address: str, unixtime: int, ui_amount_mode: Optional[str] = None
     ) -> dict:
-        """Get historical price of a token at a specific Unix time.
+        """Solana only. Get historical price of a token at a specific Unix time.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
 
         :param address:         The address of the token.
         :param unixtime:        The Unix time.
@@ -126,7 +129,10 @@ class DeFi:
         if ui_amount_mode is not None:
             params["ui_amount_mode"] = ui_amount_mode
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX, **request
         )
@@ -541,6 +547,8 @@ class DeFi:
     ) -> dict:
         """Solana only. Get liquidity OHLC candles of a pair.
 
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
         :param address:     The address of the pair.
         :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
         :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
@@ -550,7 +558,10 @@ class DeFi:
         optional = {"time": time, "direction": direction, "count": count}
         params.update({k: v for k, v in optional.items() if v is not None})
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.DEFI_LIQUIDITY_OHLC_PAIR, **request
         )
@@ -568,6 +579,8 @@ class DeFi:
     ) -> dict:
         """Solana only. Get OHLC candles of a token's total, exit and stable liquidity.
 
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
         :param address:     The address of the token.
         :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
         :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
@@ -583,7 +596,10 @@ class DeFi:
         }
         params.update({k: v for k, v in optional.items() if v is not None})
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.DEFI_LIQUIDITY_OHLC_TOKEN, **request
         )
@@ -601,6 +617,8 @@ class DeFi:
     ) -> dict:
         """Solana only. Get liquidity snapshots of a token, one per liquidity candle.
 
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
         :param address:     The address of the token.
         :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
         :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
@@ -616,7 +634,10 @@ class DeFi:
         }
         params.update({k: v for k, v in optional.items() if v is not None})
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_TOKEN, **request
         )
@@ -636,6 +657,8 @@ class DeFi:
         count: Optional[int] = None,
     ) -> dict:
         """Solana only. Get point-in-time liquidity snapshots of a pair.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
 
         ``unix_time`` and ``block_number`` are mutually exclusive; pass at most one.
 
@@ -658,7 +681,10 @@ class DeFi:
         }
         params.update({k: v for k, v in optional.items() if v is not None})
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_PAIR, **request
         )
@@ -668,9 +694,14 @@ class DeFi:
     def liquidity_latest_token(self, *, addresses: list[str]) -> dict:
         """Solana only. Get the latest total, exit and stable liquidity and price of tokens.
 
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
         :param addresses:   The addresses of the tokens, sent as a JSON list. Lite plans accept 1 address; Starter and higher accept up to 100.
         """
-        request: BirdEyeRequestParams = {"json": {"addresses": addresses}}
+        request: BirdEyeRequestParams = {
+            "json": {"addresses": addresses},
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             method="POST", path=BirdEyeApiUrls.DEFI_LIQUIDITY_LATEST_TOKEN, **request
         )
