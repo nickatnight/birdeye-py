@@ -943,3 +943,56 @@ def test_defi_trades_v3_sends_every_optional_param() -> None:
             "ui_amount_mode": "raw",
         },
     )
+
+
+def test_defi_trades_token_v3_sends_only_address_by_default() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token_v3(address="token")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/txs", params={"address": "token"}
+    )
+
+
+def test_defi_trades_token_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token_v3(
+        address="token",
+        offset=10,
+        limit=20,
+        sort_by="block_number",
+        sort_type="desc",
+        tx_type="buy",
+        source="orca",
+        owner="wallet",
+        pool_id="pool",
+        before_time=200,
+        after_time=100,
+        before_block_number=2000,
+        after_block_number=1000,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/txs",
+        params={
+            "address": "token",
+            "offset": 10,
+            "limit": 20,
+            "sort_by": "block_number",
+            "sort_type": "desc",
+            "tx_type": "buy",
+            "source": "orca",
+            "owner": "wallet",
+            "pool_id": "pool",
+            "before_time": 200,
+            "after_time": 100,
+            "before_block_number": 2000,
+            "after_block_number": 1000,
+            "ui_amount_mode": "raw",
+        },
+    )
