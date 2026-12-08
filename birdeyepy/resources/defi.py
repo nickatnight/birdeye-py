@@ -707,3 +707,273 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def trades_v3(
+        self,
+        *,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        sort_by: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        tx_type: Optional[str] = None,
+        source: Optional[str] = None,
+        owner: Optional[str] = None,
+        pool_id: Optional[str] = None,
+        before_time: Optional[int] = None,
+        after_time: Optional[int] = None,
+        before_block_number: Optional[int] = None,
+        after_block_number: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get trades across all tokens and pairs (V3).
+
+        :param offset:              Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:               Maximum number of records, 1 to 100. The server default is 100.
+        :param sort_by:             ``block_unix_time`` or ``block_number``. The server default is ``block_unix_time``.
+        :param sort_type:           Only ``desc`` is accepted, which is the server default.
+        :param tx_type:             ``swap``, ``add``, ``remove`` or ``all``. The server default is ``swap``.
+        :param source:              Solana only. The AMM that executed the trade, such as ``raydium``, ``orca``, ``meteora_dlmm`` or ``pump_amm``. See the Birdeye docs for the full list.
+        :param owner:               Only trades made by this wallet address.
+        :param pool_id:             Only trades in this pool.
+        :param before_time:         Only trades before this Unix timestamp in seconds.
+        :param after_time:          Only trades after this Unix timestamp in seconds.
+        :param before_block_number: Only trades before this block number.
+        :param after_block_number:  Only trades after this block number.
+        :param ui_amount_mode:      Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
+        """
+        optional = {
+            "offset": offset,
+            "limit": limit,
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "tx_type": tx_type,
+            "source": source,
+            "owner": owner,
+            "pool_id": pool_id,
+            "before_time": before_time,
+            "after_time": after_time,
+            "before_block_number": before_block_number,
+            "after_block_number": after_block_number,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params = {k: v for k, v in optional.items() if v is not None}
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_TRADES_V3, **request)
+
+        return cast(dict, response)
+
+    def trades_token_v3(
+        self,
+        *,
+        address: str,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        sort_by: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        tx_type: Optional[str] = None,
+        source: Optional[str] = None,
+        owner: Optional[str] = None,
+        pool_id: Optional[str] = None,
+        before_time: Optional[int] = None,
+        after_time: Optional[int] = None,
+        before_block_number: Optional[int] = None,
+        after_block_number: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get trades of a token (V3).
+
+        :param address:             The address of the token.
+        :param offset:              Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:               Maximum number of records, 1 to 100. The server default is 100.
+        :param sort_by:             ``block_unix_time`` or ``block_number``. The server default is ``block_unix_time``.
+        :param sort_type:           Only ``desc`` is accepted, which is the server default.
+        :param tx_type:             ``swap``, ``buy``, ``sell``, ``add``, ``remove`` or ``all``. The server default is ``swap``.
+        :param source:              Solana only. The AMM that executed the trade, such as ``raydium``, ``orca``, ``meteora_dlmm`` or ``pump_amm``. See the Birdeye docs for the full list.
+        :param owner:               Only trades made by this wallet address.
+        :param pool_id:             Only trades in this pool.
+        :param before_time:         Only trades before this Unix timestamp in seconds.
+        :param after_time:          Only trades after this Unix timestamp in seconds.
+        :param before_block_number: Only trades before this block number.
+        :param after_block_number:  Only trades after this block number.
+        :param ui_amount_mode:      Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "offset": offset,
+            "limit": limit,
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "tx_type": tx_type,
+            "source": source,
+            "owner": owner,
+            "pool_id": pool_id,
+            "before_time": before_time,
+            "after_time": after_time,
+            "before_block_number": before_block_number,
+            "after_block_number": after_block_number,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_TRADES_TOKEN_V3, **request)
+
+        return cast(dict, response)
+
+    def trades_recent_v3(
+        self,
+        *,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        tx_type: Optional[str] = None,
+        owner: Optional[str] = None,
+        before_time: Optional[int] = None,
+        after_time: Optional[int] = None,
+        before_block_number: Optional[int] = None,
+        after_block_number: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get the most recent trades across all tokens and pairs (V3).
+
+        :param offset:              Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:               Maximum number of records, 1 to 500. The server default is 100.
+        :param tx_type:             ``swap``, ``add``, ``remove`` or ``all``. The server default is ``swap``.
+        :param owner:               Only trades made by this wallet address.
+        :param before_time:         Only trades before this Unix timestamp in seconds.
+        :param after_time:          Only trades after this Unix timestamp in seconds.
+        :param before_block_number: Only trades before this block number.
+        :param after_block_number:  Only trades after this block number.
+        :param ui_amount_mode:      Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
+        """
+        optional = {
+            "offset": offset,
+            "limit": limit,
+            "tx_type": tx_type,
+            "owner": owner,
+            "before_time": before_time,
+            "after_time": after_time,
+            "before_block_number": before_block_number,
+            "after_block_number": after_block_number,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params = {k: v for k, v in optional.items() if v is not None}
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_TRADES_RECENT_V3, **request)
+
+        return cast(dict, response)
+
+    def trades_token_by_volume_v3(
+        self,
+        *,
+        token_address: str,
+        volume_type: str,
+        sort_type: str,
+        min_volume: Optional[float] = None,
+        max_volume: Optional[float] = None,
+        sort_by: Optional[str] = None,
+        tx_type: Optional[str] = None,
+        source: Optional[str] = None,
+        owner: Optional[str] = None,
+        before_time: Optional[int] = None,
+        after_time: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get trades of a token filtered by trade volume (V3).
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param volume_type:     Unit of ``min_volume`` and ``max_volume``: ``usd`` or ``amount``.
+        :param sort_type:       ``desc`` or ``asc``.
+        :param min_volume:      Only trades with at least this volume.
+        :param max_volume:      Only trades with at most this volume.
+        :param sort_by:         ``block_unix_time`` or ``block_number``. The server default is ``block_unix_time``.
+        :param tx_type:         ``swap``, ``buy``, ``sell``, ``add``, ``remove`` or ``all``. The server default is ``swap``.
+        :param source:          The AMM that executed the trade, such as ``raydium``, ``orca``, ``meteora_dlmm`` or ``pump_amm``. See the Birdeye docs for the full list.
+        :param owner:           Only trades made by this wallet address.
+        :param before_time:     Only trades before this Unix timestamp in seconds.
+        :param after_time:      Only trades after this Unix timestamp in seconds.
+        :param ui_amount_mode:  ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
+        :param offset:          Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:           Maximum number of records, 1 to 500. The server default is 100.
+        """
+        params: dict[str, object] = {
+            "token_address": token_address,
+            "volume_type": volume_type,
+            "sort_type": sort_type,
+        }
+        optional = {
+            "min_volume": min_volume,
+            "max_volume": max_volume,
+            "sort_by": sort_by,
+            "tx_type": tx_type,
+            "source": source,
+            "owner": owner,
+            "before_time": before_time,
+            "after_time": after_time,
+            "ui_amount_mode": ui_amount_mode,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_TRADES_TOKEN_BY_VOLUME_V3, **request
+        )
+
+        return cast(dict, response)
+
+    def mint_burn_txs(
+        self,
+        *,
+        address: str,
+        sort_type: str,
+        tx_type: str,
+        sort_by: str = "block_time",
+        after_time: Optional[int] = None,
+        before_time: Optional[int] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get mint and burn transactions of a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        :param sort_type:   ``desc`` or ``asc``.
+        :param tx_type:     ``all``, ``mint`` or ``burn``. Sent as the API's ``type``.
+        :param sort_by:     Only ``block_time`` is accepted. Always sent, because the API requires it.
+        :param after_time:  Only transactions after this Unix timestamp in seconds.
+        :param before_time: Only transactions before this Unix timestamp in seconds.
+        :param offset:      Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {
+            "address": address,
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "type": tx_type,
+        }
+        optional = {
+            "after_time": after_time,
+            "before_time": before_time,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_MINT_BURN_TXS, **request)
+
+        return cast(dict, response)

@@ -28,6 +28,11 @@ class BirdEyeApiUrls:
     DEFI_LIQUIDITY_HISTORY_TOKEN = "defi/v3/liquidity/history/token"
     DEFI_LIQUIDITY_HISTORY_PAIR = "defi/v3/liquidity/history/pair"
     DEFI_LIQUIDITY_LATEST_TOKEN = "defi/v3/liquidity/latest/token"
+    DEFI_TRADES_V3 = "defi/v3/txs"
+    DEFI_TRADES_TOKEN_V3 = "defi/v3/token/txs"
+    DEFI_TRADES_RECENT_V3 = "defi/v3/txs/recent"
+    DEFI_TRADES_TOKEN_BY_VOLUME_V3 = "defi/v3/token/txs-by-volume"
+    DEFI_MINT_BURN_TXS = "defi/v3/token/mint-burn-txs"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"
