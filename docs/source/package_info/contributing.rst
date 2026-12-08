@@ -32,7 +32,7 @@ The project uses ``pytest`` for testing. To run the test suite, use the followin
 Linting
 -------
 
-The project uses mypy for type checks and ruff for formatting, linting and import sorting. To run the same checks as the GitHub Actions workflow without changing any files, use the following command:
+The project uses mypy for type checks and ruff for formatting, linting and import sorting. To run the same lint checks as the GitHub Actions workflow without changing any files, use the following command:
 
 .. code-block:: bash
 
