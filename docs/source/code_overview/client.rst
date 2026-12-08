@@ -92,6 +92,34 @@ APIs
         after_time=1732398961
     )
 
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-txs
+    client.defi.trades_v3(tx_type="swap", limit=50)
+
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-txs
+    client.defi.trades_token_v3(
+        address="So11111111111111111111111111111111111111112",
+        tx_type="buy",
+        source="raydium"  # Solana only
+    )
+
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-txs-recent
+    client.defi.trades_recent_v3(limit=500)
+
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-txs-by-volume
+    client.defi.trades_token_by_volume_v3(
+        token_address="So11111111111111111111111111111111111111112",
+        volume_type="usd",
+        sort_type="desc",
+        min_volume=10000
+    )
+
+    # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-mint-burn-txs
+    client.defi.mint_burn_txs(
+        address="So11111111111111111111111111111111111111112",
+        sort_type="desc",
+        tx_type="mint"  # sent as the API's "type"
+    )
+
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv
     client.defi.ohlcv(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
