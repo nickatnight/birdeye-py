@@ -117,11 +117,29 @@ APIs
         time_to=1732398961
     )
 
+    # count mode: up to count_limit candles from one time bound (pass time_from or time_to, not both)
+    client.defi.ohlcv_v3(
+        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
+        type_in_time="1m",
+        mode="count",
+        count_limit=100,
+        time_to=1732398961
+    )
+
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv-pair
     client.defi.ohlcv_pair_v3(
         address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
         type_in_time="15m",
         time_from=1732398942,
+        time_to=1732398961
+    )
+
+    # count mode: up to count_limit candles from one time bound (pass time_from or time_to, not both)
+    client.defi.ohlcv_pair_v3(
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
+        type_in_time="1m",
+        mode="count",
+        count_limit=100,
         time_to=1732398961
     )
 
