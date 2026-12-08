@@ -397,6 +397,52 @@ class DeFi:
 
         return cast(dict, response)
 
+    @as_api_args
+    def ohlcv_pair_v3(
+        self,
+        *,
+        address: str,
+        type_in_time: str,
+        time_from: int,
+        time_to: int,
+        mode: Optional[str] = None,
+        count_limit: Optional[int] = None,
+        padding: Optional[bool] = None,
+        outlier: Optional[bool] = None,
+        inversion: Optional[bool] = None,
+    ) -> dict:
+        """Get OHLCV price of a pair (V3).
+
+        :param address:         The address of the pair.
+        :param type_in_time:    The candle time frame: ``1s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
+        :param time_from:       Specify the start time using Unix timestamps in seconds
+        :param time_to:         Specify the end time using Unix timestamps in seconds
+        :param mode:            ``range`` (time range) or ``count`` (number of candles). The server default applies when omitted.
+        :param count_limit:     Maximum number of candles, used with ``mode="count"``. The server default applies when omitted.
+        :param padding:         Pad empty candles. The server default applies when omitted.
+        :param outlier:         Allow outliers in the results. The server default applies when omitted.
+        :param inversion:       Invert base and quote of the pair. The server default applies when omitted.
+        """
+        params = {
+            "address": address,
+            "type": type_in_time,
+            "time_from": time_from,
+            "time_to": time_to,
+        }
+        optional = {
+            "mode": mode,
+            "count_limit": count_limit,
+            "padding": padding,
+            "outlier": outlier,
+            "inversion": inversion,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_PAIR_V3, **request)
+
+        return cast(dict, response)
+
     def volume_price_single(
         self,
         *,

@@ -472,3 +472,47 @@ def test_defi_ohlcv_v3_sends_every_optional_param() -> None:
             "outlier": "false",
         },
     )
+
+
+def test_defi_ohlcv_pair_v3_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_pair_v3(address="pair", type_in_time="1m", time_from=1, time_to=2)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv/pair",
+        params={"address": "pair", "type": "1m", "time_from": 1, "time_to": 2},
+    )
+
+
+def test_defi_ohlcv_pair_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_pair_v3(
+        address="pair",
+        type_in_time="15s",
+        time_from=1,
+        time_to=2,
+        mode="count",
+        count_limit=10,
+        padding=False,
+        outlier=True,
+        inversion=True,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv/pair",
+        params={
+            "address": "pair",
+            "type": "15s",
+            "time_from": 1,
+            "time_to": 2,
+            "mode": "count",
+            "count_limit": 10,
+            "padding": "false",
+            "outlier": "true",
+            "inversion": "true",
+        },
+    )
