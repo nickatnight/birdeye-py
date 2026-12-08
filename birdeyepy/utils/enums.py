@@ -24,6 +24,7 @@ class BirdEyeApiUrls:
     DEFI_OHLCV_BASE_QUOTE = "defi/ohlcv/base_quote"
     DEFI_VOLUME_MULTIPLE = "defi/price_volume/multi"
     DEFI_LIQUIDITY_OHLC_PAIR = "defi/v3/liquidity/ohlc/pair"
+    DEFI_LIQUIDITY_OHLC_TOKEN = "defi/v3/liquidity/ohlc/token"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"
