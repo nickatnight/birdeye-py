@@ -55,13 +55,10 @@ class RequestsClient(IHttp):
     def send(self, path: str, method: str = "get", **extra: Any) -> dict | list:
         url = f"{self.base_url}{path}"
         headers = extra.pop("headers", {})
-
-        self.s.headers.update(headers)
-
         req_to_call = getattr(self.s, method.lower())
 
         try:
-            response = req_to_call(url, **extra)
+            response = req_to_call(url, headers=headers, **extra)
             response.raise_for_status()
         except requests.exceptions.HTTPError as http_err:
             logger.error(f"HTTP error occurred: {http_err}", exc_info=True)
