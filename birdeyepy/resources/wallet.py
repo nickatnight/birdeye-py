@@ -1,6 +1,11 @@
 from typing import Optional, cast
 
-from birdeyepy.utils import BirdEyeApiUrls, BirdEyeRequestParams, IHttp
+from birdeyepy.utils import (
+    BirdEyeApiUrls,
+    BirdEyeChainEnum,
+    BirdEyeRequestParams,
+    IHttp,
+)
 
 
 class Wallet:
@@ -16,7 +21,9 @@ class Wallet:
         return cast(dict, response)
 
     def portfolio(self, wallet: str, *, ui_amount_mode: Optional[str] = None) -> dict:
-        """Get portfolio of a wallet.
+        """Solana only. Get portfolio of a wallet.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
 
         .. deprecated:: 0.0.10
             Birdeye deprecated this endpoint and replaced it with ``wallet/v2/current-net-worth``. This client doesn't wrap the replacement yet.
@@ -29,7 +36,10 @@ class Wallet:
         if ui_amount_mode is not None:
             params["ui_amount_mode"] = ui_amount_mode
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(path=BirdEyeApiUrls.WALLET_PORTFOLIO, **request)
 
         return cast(dict, response)
@@ -78,7 +88,9 @@ class Wallet:
         *,
         ui_amount_mode: Optional[str] = None,
     ) -> dict:
-        """Get transaction history of a wallet.
+        """Solana only. Get transaction history of a wallet.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
 
         :param wallet:      The address of the wallet.
         :param limit:       The number of results to return.
@@ -93,7 +105,10 @@ class Wallet:
         if ui_amount_mode is not None:
             params["ui_amount_mode"] = ui_amount_mode
 
-        request: BirdEyeRequestParams = {"params": params}
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
         response = self.http.send(
             path=BirdEyeApiUrls.WALLET_TRANSACTION_HISTORY, **request
         )

@@ -30,6 +30,7 @@ def test_wallet_portfolio_api_called_with_expected_args() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.WALLET_PORTFOLIO,
         params={"wallet": "test"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -75,6 +76,7 @@ def test_wallet_transaction_history_api_called_with_expected_args() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.WALLET_TRANSACTION_HISTORY,
         params={"wallet": "test", "before": "test", "limit": 100},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -120,6 +122,7 @@ def test_wallet_portfolio_sends_ui_amount_mode() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.WALLET_PORTFOLIO,
         params={"wallet": "test", "ui_amount_mode": "raw"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -144,4 +147,5 @@ def test_wallet_transaction_history_sends_ui_amount_mode() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.WALLET_TRANSACTION_HISTORY,
         params={"wallet": "test", "limit": 100, "ui_amount_mode": "raw"},
+        headers={"x-chain": "solana"},
     )
