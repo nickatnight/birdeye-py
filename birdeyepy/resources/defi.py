@@ -530,3 +530,29 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def liquidity_ohlc_pair(
+        self,
+        *,
+        address: str,
+        time: Optional[int] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get liquidity OHLC candles of a pair.
+
+        :param address:     The address of the pair.
+        :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
+        :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {"time": time, "direction": direction, "count": count}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_OHLC_PAIR, **request
+        )
+
+        return cast(dict, response)

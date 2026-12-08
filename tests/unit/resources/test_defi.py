@@ -712,3 +712,27 @@ def test_defi_volume_price_multiple_sends_ui_amount_mode_without_type() -> None:
         json={"list_address": "a"},
         params={"ui_amount_mode": "raw"},
     )
+
+
+def test_defi_liquidity_ohlc_pair_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_pair(address="pair")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/pair",
+        params={"address": "pair"},
+    )
+
+
+def test_defi_liquidity_ohlc_pair_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_pair(address="pair", time=1, direction="forward", count=10)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/pair",
+        params={"address": "pair", "time": 1, "direction": "forward", "count": 10},
+    )
