@@ -56,14 +56,14 @@ Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/mai
 
 1. Bump the version and merge the change to `main`. `uv version` updates both `pyproject.toml` and `uv.lock`:
    ```sh
-   $ uv version 0.0.12
+   $ uv version 0.0.13
    ```
 2. Pull `main` so you tag the merged commit. Tag it with the bare version, without a `v` prefix, and push the tag:
    ```sh
    $ git checkout main
    $ git pull
-   $ git tag 0.0.12
-   $ git push origin 0.0.12
+   $ git tag 0.0.13
+   $ git push origin 0.0.13
    ```
 3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job waits for `publish`, so the GitHub Release appears only after the upload succeeds.
 
