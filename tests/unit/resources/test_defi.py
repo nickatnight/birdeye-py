@@ -86,6 +86,7 @@ def test_defi_history_by_unix_api_called_with_expected_args() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
         params={"address": "test", "unixtime": 1},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -300,6 +301,7 @@ def test_defi_history_by_unix_sends_ui_amount_mode() -> None:
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.DEFI_HISTORY_PRICE_BY_UNIX,
         params={"address": "test", "unixtime": 1, "ui_amount_mode": "both"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -723,6 +725,7 @@ def test_defi_liquidity_ohlc_pair_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/pair",
         params={"address": "pair"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -735,6 +738,7 @@ def test_defi_liquidity_ohlc_pair_sends_every_optional_param() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/pair",
         params={"address": "pair", "time": 1, "direction": "forward", "count": 10},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -747,6 +751,7 @@ def test_defi_liquidity_ohlc_token_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/ohlc/token",
         params={"address": "token"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -767,6 +772,7 @@ def test_defi_liquidity_ohlc_token_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -779,6 +785,7 @@ def test_defi_liquidity_history_token_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/history/token",
         params={"address": "token"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -799,6 +806,7 @@ def test_defi_liquidity_history_token_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -811,6 +819,7 @@ def test_defi_liquidity_history_pair_sends_required_params_only() -> None:
     mock_http.send.assert_called_once_with(
         path="defi/v3/liquidity/history/pair",
         params={"address": "pair"},
+        headers={"x-chain": "solana"},
     )
 
 
@@ -839,6 +848,7 @@ def test_defi_liquidity_history_pair_sends_every_optional_param() -> None:
             "direction": "forward",
             "count": 10,
         },
+        headers={"x-chain": "solana"},
     )
 
 
@@ -852,4 +862,5 @@ def test_defi_liquidity_latest_token_sends_addresses_as_json_list() -> None:
         method="POST",
         path="defi/v3/liquidity/latest/token",
         json={"addresses": ["a", "b"]},
+        headers={"x-chain": "solana"},
     )
