@@ -894,3 +894,52 @@ def test_defi_solana_only_call_overrides_client_chain_for_that_request_only(
     assert solana_only.headers["x-chain"] == "solana"
     assert multi_chain.headers["x-chain"] == "ethereum"
     assert http.s.headers["x-chain"] == "ethereum"
+
+
+def test_defi_trades_v3_sends_no_params_by_default() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_v3()
+
+    mock_http.send.assert_called_once_with(path="defi/v3/txs", params={})
+
+
+def test_defi_trades_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_v3(
+        offset=10,
+        limit=20,
+        sort_by="block_number",
+        sort_type="desc",
+        tx_type="add",
+        source="raydium",
+        owner="wallet",
+        pool_id="pool",
+        before_time=200,
+        after_time=100,
+        before_block_number=2000,
+        after_block_number=1000,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/txs",
+        params={
+            "offset": 10,
+            "limit": 20,
+            "sort_by": "block_number",
+            "sort_type": "desc",
+            "tx_type": "add",
+            "source": "raydium",
+            "owner": "wallet",
+            "pool_id": "pool",
+            "before_time": 200,
+            "after_time": 100,
+            "before_block_number": 2000,
+            "after_block_number": 1000,
+            "ui_amount_mode": "raw",
+        },
+    )
