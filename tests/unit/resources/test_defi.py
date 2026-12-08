@@ -1037,3 +1037,61 @@ def test_defi_trades_recent_v3_sends_every_optional_param() -> None:
             "ui_amount_mode": "scaled",
         },
     )
+
+
+def test_defi_trades_token_by_volume_v3_sends_required_params_on_solana() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token_by_volume_v3(
+        token_address="token", volume_type="usd", sort_type="desc"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/txs-by-volume",
+        params={"token_address": "token", "volume_type": "usd", "sort_type": "desc"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_defi_trades_token_by_volume_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_token_by_volume_v3(
+        token_address="token",
+        volume_type="amount",
+        sort_type="asc",
+        min_volume=1.5,
+        max_volume=2500.25,
+        sort_by="block_number",
+        tx_type="sell",
+        source="pump_amm",
+        owner="wallet",
+        before_time=200,
+        after_time=100,
+        ui_amount_mode="raw",
+        offset=10,
+        limit=500,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/txs-by-volume",
+        params={
+            "token_address": "token",
+            "volume_type": "amount",
+            "sort_type": "asc",
+            "min_volume": 1.5,
+            "max_volume": 2500.25,
+            "sort_by": "block_number",
+            "tx_type": "sell",
+            "source": "pump_amm",
+            "owner": "wallet",
+            "before_time": 200,
+            "after_time": 100,
+            "ui_amount_mode": "raw",
+            "offset": 10,
+            "limit": 500,
+        },
+        headers={"x-chain": "solana"},
+    )
