@@ -32,10 +32,10 @@ required-version = ">=0.12.23"
 
 [dependency-groups]
 dev = [
-    "pytest==8.3.3",
-    "pytest-cov==6.0.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
     "ruff==0.17.6",
-    "pytest-mock==3.14.0",
+    "pytest-mock==3.17.0",
     "mypy==1.13.0",
     "types-requests==2.32.0.20241016",
     "codespell==2.3.0",
