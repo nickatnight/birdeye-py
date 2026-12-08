@@ -99,7 +99,7 @@ APIs
     client.defi.trades_token_v3(
         address="So11111111111111111111111111111111111111112",
         tx_type="buy",
-        source="raydium"  # Solana only
+        source="raydium"
     )
 
     # https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-txs-recent
@@ -117,7 +117,7 @@ APIs
     client.defi.mint_burn_txs(
         address="So11111111111111111111111111111111111111112",
         sort_type="desc",
-        tx_type="mint"  # sent as the API's "type"
+        tx_type="mint"
     )
 
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv
