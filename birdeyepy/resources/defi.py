@@ -637,7 +637,7 @@ class DeFi:
     ) -> dict:
         """Solana only. Get point-in-time liquidity snapshots of a pair.
 
-        ``unix_time`` and ``block_number`` are mutually exclusive; pass at most one. The client does not check this.
+        ``unix_time`` and ``block_number`` are mutually exclusive; pass at most one.
 
         :param address:         The address of the pair.
         :param unix_time:       Anchor time as a Unix timestamp in seconds. The server uses the latest data when neither ``unix_time`` nor ``block_number`` is set.

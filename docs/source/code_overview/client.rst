@@ -157,8 +157,6 @@ APIs
         addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"]
     )
 
-    # Liquidity endpoints are Solana only. The client sends its own x-chain header, so build it with chain="solana" (the default).
-
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-pair
     client.defi.liquidity_ohlc_pair(
         address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
@@ -181,7 +179,6 @@ APIs
     )
 
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair
-    # Pass unix_time or block_number, not both.
     client.defi.liquidity_history_pair(
         address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
         unix_time=1732398961,
