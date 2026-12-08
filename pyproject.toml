@@ -34,7 +34,7 @@ dev-dependencies = [
     "isort==5.13.2",
     "pytest==8.3.3",
     "pytest-cov==6.0.0",
-    "ruff==0.7.1",
+    "ruff==0.17.6",
     "pytest-mock==3.14.0",
     "mypy==1.13.0",
     "types-requests==2.32.0.20241016",
