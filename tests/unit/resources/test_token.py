@@ -635,3 +635,61 @@ def test_token_exit_liquidity_multiple_sends_base_chain_header(
         params={"list_address": "a,b"},
         headers={"x-chain": "base"},
     )
+
+
+def test_token_all_time_trades_single_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_single(address="test", time_frame="24h")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/all-time/trades/single",
+        params={"address": "test", "time_frame": "24h"},
+    )
+
+
+def test_token_all_time_trades_single_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_single(
+        address="test", time_frame="alltime", ui_amount_mode="both"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/all-time/trades/single",
+        params={"address": "test", "time_frame": "alltime", "ui_amount_mode": "both"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_all_time_trades_multiple_sends_query_only_post(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_multiple(addresses=addresses, time_frame="7d")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/all-time/trades/multiple",
+        params={"list_address": "a,b", "time_frame": "7d"},
+    )
+    assert "json" not in mock_http.send.call_args.kwargs
+
+
+def test_token_all_time_trades_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_multiple(
+        addresses=["a", "b"], time_frame="1y", ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/all-time/trades/multiple",
+        params={"list_address": "a,b", "time_frame": "1y", "ui_amount_mode": "raw"},
+    )

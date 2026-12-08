@@ -562,3 +562,51 @@ class Token:
         )
 
         return cast(dict, response)
+
+    def all_time_trades_single(
+        self, *, address: str, time_frame: str, ui_amount_mode: Optional[str] = None
+    ) -> dict:
+        """Get trade statistics of a token over a time frame, up to its whole history.
+
+        :param address:         The address of the token.
+        :param time_frame:      ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``3d``, ``7d``, ``14d``, ``30d``, ``90d``, ``180d``, ``1y`` or ``alltime``.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"address": address, "time_frame": time_frame}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_ALL_TIME_TRADES_SINGLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def all_time_trades_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        time_frame: str,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get trade statistics of multiple tokens over a time frame, up to their whole history.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param time_frame:      ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``3d``, ``7d``, ``14d``, ``30d``, ``90d``, ``180d``, ``1y`` or ``alltime``.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"list_address": addresses, "time_frame": time_frame}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        # The API documents every param of this POST in the query and defines no body.
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_ALL_TIME_TRADES_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
