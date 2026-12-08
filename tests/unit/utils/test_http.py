@@ -79,7 +79,7 @@ def test_client_post_forwards_json_body_and_params(mocker: MagicMock) -> None:
     client = RequestsClient()
     client.send("p", method="POST", json={"a": [1]}, params={"q": 1})
 
-    mock_post.assert_called_once_with("p", headers={}, json={"a": [1]}, params={"q": 1})
+    mock_post.assert_called_once_with("p", json={"a": [1]}, params={"q": 1})
 
 
 def test_client_per_call_headers_apply_to_that_request_only(
