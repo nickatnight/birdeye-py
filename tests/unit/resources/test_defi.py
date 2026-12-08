@@ -840,3 +840,16 @@ def test_defi_liquidity_history_pair_sends_every_optional_param() -> None:
             "count": 10,
         },
     )
+
+
+def test_defi_liquidity_latest_token_sends_addresses_as_json_list() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_latest_token(addresses=["a", "b"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/liquidity/latest/token",
+        json={"addresses": ["a", "b"]},
+    )

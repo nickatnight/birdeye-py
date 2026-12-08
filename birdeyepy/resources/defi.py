@@ -664,3 +664,15 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def liquidity_latest_token(self, *, addresses: list[str]) -> dict:
+        """Solana only. Get the latest total, exit and stable liquidity and price of tokens.
+
+        :param addresses:   The addresses of the tokens, sent as a JSON list. Lite plans accept 1 address; Starter and higher accept up to 100.
+        """
+        request: BirdEyeRequestParams = {"json": {"addresses": addresses}}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.DEFI_LIQUIDITY_LATEST_TOKEN, **request
+        )
+
+        return cast(dict, response)
