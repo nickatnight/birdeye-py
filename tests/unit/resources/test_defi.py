@@ -996,3 +996,44 @@ def test_defi_trades_token_v3_sends_every_optional_param() -> None:
             "ui_amount_mode": "raw",
         },
     )
+
+
+def test_defi_trades_recent_v3_sends_no_params_by_default() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_recent_v3()
+
+    mock_http.send.assert_called_once_with(path="defi/v3/txs/recent", params={})
+
+
+def test_defi_trades_recent_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.trades_recent_v3(
+        offset=10,
+        limit=500,
+        tx_type="all",
+        owner="wallet",
+        before_time=200,
+        after_time=100,
+        before_block_number=2000,
+        after_block_number=1000,
+        ui_amount_mode="scaled",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/txs/recent",
+        params={
+            "offset": 10,
+            "limit": 500,
+            "tx_type": "all",
+            "owner": "wallet",
+            "before_time": 200,
+            "after_time": 100,
+            "before_block_number": 2000,
+            "after_block_number": 1000,
+            "ui_amount_mode": "scaled",
+        },
+    )
