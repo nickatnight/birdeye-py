@@ -930,3 +930,50 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def mint_burn_txs(
+        self,
+        *,
+        address: str,
+        sort_type: str,
+        tx_type: str,
+        sort_by: str = "block_time",
+        after_time: Optional[int] = None,
+        before_time: Optional[int] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get mint and burn transactions of a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        :param sort_type:   ``desc`` or ``asc``.
+        :param tx_type:     ``all``, ``mint`` or ``burn``. Sent as the API's ``type``.
+        :param sort_by:     Only ``block_time`` is accepted. Always sent, because the API requires it.
+        :param after_time:  Only transactions after this Unix timestamp in seconds.
+        :param before_time: Only transactions before this Unix timestamp in seconds.
+        :param offset:      Number of records to skip. The server default is 0; ``offset`` + ``limit`` must be 10000 or less.
+        :param limit:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {
+            "address": address,
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "type": tx_type,
+        }
+        optional = {
+            "after_time": after_time,
+            "before_time": before_time,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_MINT_BURN_TXS, **request)
+
+        return cast(dict, response)

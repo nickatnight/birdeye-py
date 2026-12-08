@@ -32,6 +32,7 @@ class BirdEyeApiUrls:
     DEFI_TRADES_TOKEN_V3 = "defi/v3/token/txs"
     DEFI_TRADES_RECENT_V3 = "defi/v3/txs/recent"
     DEFI_TRADES_TOKEN_BY_VOLUME_V3 = "defi/v3/token/txs-by-volume"
+    DEFI_MINT_BURN_TXS = "defi/v3/token/mint-burn-txs"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"

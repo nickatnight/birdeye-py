@@ -1095,3 +1095,52 @@ def test_defi_trades_token_by_volume_v3_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_defi_mint_burn_txs_sends_tx_type_as_type_and_default_sort_by() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.mint_burn_txs(address="token", sort_type="desc", tx_type="mint")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/mint-burn-txs",
+        params={
+            "address": "token",
+            "sort_by": "block_time",
+            "sort_type": "desc",
+            "type": "mint",
+        },
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_defi_mint_burn_txs_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.mint_burn_txs(
+        address="token",
+        sort_type="asc",
+        tx_type="burn",
+        sort_by="block_time",
+        after_time=100,
+        before_time=200,
+        offset=10,
+        limit=20,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/mint-burn-txs",
+        params={
+            "address": "token",
+            "sort_by": "block_time",
+            "sort_type": "asc",
+            "type": "burn",
+            "after_time": 100,
+            "before_time": 200,
+            "offset": 10,
+            "limit": 20,
+        },
+        headers={"x-chain": "solana"},
+    )
