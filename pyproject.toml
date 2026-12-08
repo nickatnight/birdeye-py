@@ -1,6 +1,6 @@
 [project]
 name = "birdeye-py"
-version = "0.0.10"
+version = "0.0.11"
 description = "Python wrapper for birdeye.so api"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -8,7 +8,7 @@ maintainers = [
   {name = "Nick Kelly", email = "nialexanderke@proton.me"}
 ]
 dependencies = [
-    "requests==2.34.2",
+    "requests>=2.34.2,<3",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -27,6 +27,7 @@ Homepage = "https://github.com/nickatnight/birdeye-py"
 Issues = "https://github.com/nickatnight/birdeye-py/issues"
 
 [tool.uv]
+required-version = ">=0.12.23"
 dev-dependencies = [
     "black==24.10.0",
     "isort==5.13.2",

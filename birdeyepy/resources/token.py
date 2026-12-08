@@ -15,6 +15,8 @@ class Token:
         offset: Optional[int] = 0,
         limit: Optional[int] = 50,
         min_liquidity: Optional[int] = 50,
+        max_liquidity: Optional[float] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Get token list of any supported chains.
 
@@ -23,38 +25,65 @@ class Token:
         :param offset:          The offset
         :param limit:           The limit
         :param min_liquidity:   The minimum liquidity to check.
+        :param max_liquidity:   Only tokens with liquidity below this value.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params = {
+        params: dict[str, object] = {
             "sort_by": sort_by,
             "sort_type": sort_type,
             "offset": offset,
             "limit": limit,
             "min_liquidity": min_liquidity,
         }
+        optional = {"max_liquidity": max_liquidity, "ui_amount_mode": ui_amount_mode}
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_TOKEN_LIST, **request)
 
         return cast(dict, response)
 
-    def security(self, address: str) -> dict:
+    @as_api_args
+    def security(self, address: str, *, include: Optional[list[str]] = None) -> dict:
         """Get token security of any supported chains.
 
         :param address:     The address of the token.
+        :param include:     Extra security components (Solana only): ``holder``, ``market``,
+                            ``liquidity``, ``risk_score_history``, ``top_holder_list``.
         """
-        params = {"address": address}
+        params: dict[str, object] = {"address": address}
+
+        if include is not None:
+            params["include"] = include
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_SECURITY, **request)
 
         return cast(dict, response)
 
-    def overview(self, address: str) -> dict:
+    @as_api_args
+    def overview(
+        self,
+        address: str,
+        *,
+        frames: Optional[str | list[str]] = None,
+        includes: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
         """Get overview of a token.
 
-        :param address:     The address of the token.
+        :param address:         The address of the token.
+        :param frames:          Up to 8 custom time intervals, e.g. ``1m``, ``90m``, ``1440m``. A list or a comma-separated string.
+        :param includes:        Extra data to include: ``money_flow`` (Solana only). A list or a comma-separated string.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params = {"address": address}
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "frames": frames,
+            "includes": includes,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_OVERVIEW, **request)
@@ -73,19 +102,33 @@ class Token:
 
         return cast(dict, response)
 
+    @as_api_args
     def trending(
         self,
         sort_by: str = "rank",
         sort_type: str = "asc",
         offset: int = 0,
         limit: int = 10,
+        *,
+        mode: Optional[str] = None,
+        interval: Optional[str] = None,
+        includes: Optional[list[str]] = None,
+        frames: Optional[list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
     ) -> dict:
         """Retrieve a dynamic and up-to-date list of trending tokens based on specified sorting criteria.
 
-        :param sort_by:     The field to sort by.
-        :param sort_type:   The type of sorting.
-        :param offset:      The offset.
-        :param limit:       The limit.
+        :param sort_by:         The field to sort by.
+        :param sort_type:       The type of sorting.
+        :param offset:          The offset.
+        :param limit:           The limit.
+        :param mode:            ``classic`` or ``selective``. The server default applies when omitted.
+        :param interval:        ``5m``, ``30m``, ``1h``, ``4h`` or ``24h``. ``5m`` and ``30m`` need
+                                ``mode="selective"``. The server default applies when omitted.
+        :param includes:        Solana enrichment groups: ``holder_stats``, ``trade_data``.
+        :param frames:          Extra trade-data intervals (``5m``, ``30m``, ``1h``, ``4h``, ``24h``).
+                                Needs ``includes=["trade_data"]``.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {
             "sort_by": sort_by,
@@ -93,6 +136,14 @@ class Token:
             "offset": offset,
             "limit": limit,
         }
+        optional = {
+            "mode": mode,
+            "interval": interval,
+            "includes": includes,
+            "frames": frames,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_TRENDING, **request)
@@ -137,6 +188,7 @@ class Token:
 
         return cast(dict, response)
 
+    @as_api_args
     def top_traders(
         self,
         address: str,
@@ -145,17 +197,49 @@ class Token:
         sort_by: Optional[str] = "volume",
         offset: Optional[int] = 0,
         limit: Optional[int] = 10,
+        *,
+        ui_amount_mode: Optional[str] = None,
+        wallet_tags: Optional[list[str]] = None,
+        get_holders_networth: Optional[bool] = None,
+        min_volume: Optional[float] = None,
+        max_volume: Optional[float] = None,
+        min_volume_usd: Optional[float] = None,
+        max_volume_usd: Optional[float] = None,
+        min_trade: Optional[float] = None,
+        max_trade: Optional[float] = None,
+        min_realized_pnl: Optional[float] = None,
+        max_realized_pnl: Optional[float] = None,
+        min_unrealized_pnl: Optional[float] = None,
+        max_unrealized_pnl: Optional[float] = None,
     ) -> dict:
         """Get top traders of given token.
 
-        :param address:     The address of the token.
-        :param time_frame:  The time frame for the data (e.g., '24h', '7d').
-        :param sort_type:   The type of sorting.
-        :param sort_by:     The field to sort by.
-        :param offset:      The offset.
-        :param limit:       The limit.
+        The ``min_*``/``max_*`` filters are inclusive bounds and are not supported
+        when ``sort_by="hold_volume"``.
+
+        :param address:                 The address of the token.
+        :param time_frame:              The time frame for the data (e.g., '24h', '7d').
+        :param sort_type:               The type of sorting.
+        :param sort_by:                 The field to sort by.
+        :param offset:                  The offset.
+        :param limit:                   The limit.
+        :param ui_amount_mode:          Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
+        :param wallet_tags:             Solana wallet tags to filter by: ``dev``, ``bundler``,
+                                        ``sniper``, ``insider``, ``smart_trader``.
+        :param get_holders_networth:    Solana only. Include net worth, SOL balance and funding
+                                        for each trader.
+        :param min_volume:              Minimum token volume.
+        :param max_volume:              Maximum token volume.
+        :param min_volume_usd:          Minimum USD volume.
+        :param max_volume_usd:          Maximum USD volume.
+        :param min_trade:               Minimum trade count.
+        :param max_trade:               Maximum trade count.
+        :param min_realized_pnl:        Minimum realized PnL.
+        :param max_realized_pnl:        Maximum realized PnL.
+        :param min_unrealized_pnl:      Minimum unrealized PnL.
+        :param max_unrealized_pnl:      Maximum unrealized PnL.
         """
-        params = {
+        params: dict[str, object] = {
             "address": address,
             "time_frame": time_frame,
             "sort_type": sort_type,
@@ -163,6 +247,22 @@ class Token:
             "offset": offset,
             "limit": limit,
         }
+        optional = {
+            "ui_amount_mode": ui_amount_mode,
+            "wallet_tags": wallet_tags,
+            "get_holders_networth": get_holders_networth,
+            "min_volume": min_volume,
+            "max_volume": max_volume,
+            "min_volume_usd": min_volume_usd,
+            "max_volume_usd": max_volume_usd,
+            "min_trade": min_trade,
+            "max_trade": max_trade,
+            "min_realized_pnl": min_realized_pnl,
+            "max_realized_pnl": max_realized_pnl,
+            "min_unrealized_pnl": min_unrealized_pnl,
+            "max_unrealized_pnl": max_unrealized_pnl,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_TOP_TRADERS, **request)
@@ -228,24 +328,47 @@ class Token:
 
         return cast(dict, response)
 
-    def market_data(self, address: str) -> dict:
+    def market_data(
+        self, address: str, *, ui_amount_mode: Optional[str] = None
+    ) -> dict:
         """Get market data of single token.
 
-        :param address:       The address of the token.
+        :param address:         The address of the token.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
         params = {"address": address}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_MARKET_DATA, **request)
 
         return cast(dict, response)
 
-    def trade_data_single(self, address: str) -> dict:
+    @as_api_args
+    def trade_data_single(
+        self,
+        address: str,
+        *,
+        frames: Optional[str | list[str]] = None,
+        includes: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
         """Get trade data of single token
 
         :param addresses:       The address of the token.
+        :param frames:          Up to 8 custom time intervals, e.g. ``1m``, ``90m``, ``1440m``. A list or a comma-separated string.
+        :param includes:        Extra data to include: ``money_flow`` (Solana only). A list or a comma-separated string.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params = {"address": address}
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "frames": frames,
+            "includes": includes,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -255,12 +378,28 @@ class Token:
         return cast(dict, response)
 
     @as_api_args
-    def trade_data_multiple(self, addresses: str | list[str]) -> dict:
+    def trade_data_multiple(
+        self,
+        addresses: str | list[str],
+        *,
+        frames: Optional[str | list[str]] = None,
+        includes: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
         """Get trade data of multiple tokens.
 
         :param addresses:       The address of the token...can be comma separated string or list of strings.
+        :param frames:          Up to 8 custom time intervals, e.g. ``1m``, ``90m``, ``1440m``. A list or a comma-separated string.
+        :param includes:        Extra data to include: ``money_flow`` (Solana only). A list or a comma-separated string.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params = {"list_address": addresses}
+        params: dict[str, object] = {"list_address": addresses}
+        optional = {
+            "frames": frames,
+            "includes": includes,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
@@ -269,14 +408,43 @@ class Token:
 
         return cast(dict, response)
 
-    def holder(self, address: str, offset: int = 0, limit: int = 100) -> dict:
+    @as_api_args
+    def holder(
+        self,
+        address: str,
+        offset: int = 0,
+        limit: int = 100,
+        *,
+        token_id: Optional[str] = None,
+        mode: Optional[str] = None,
+        get_holder_infos: Optional[bool] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
         """Get top holder list of the given token.
 
-        :param address:     The address of the token.
-        :param offset:      The offset.
-        :param limit:       The limit.
+        :param address:             The address of the token.
+        :param offset:              The offset.
+        :param limit:               The limit.
+        :param token_id:            Robinhood only. Token ID within a multi-token contract,
+                                    as a decimal string.
+        :param mode:                Solana only. ``token_account`` or ``wallet``. The server
+                                    default applies when omitted.
+        :param get_holder_infos:    Solana only, needs ``mode="wallet"``. Include net worth,
+                                    SOL balance and funding for each holder.
+        :param ui_amount_mode:      Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
         """
-        params = {"address": address, "offset": offset, "limit": limit}
+        params: dict[str, object] = {
+            "address": address,
+            "offset": offset,
+            "limit": limit,
+        }
+        optional = {
+            "token_id": token_id,
+            "mode": mode,
+            "get_holder_infos": get_holder_infos,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER, **request)
