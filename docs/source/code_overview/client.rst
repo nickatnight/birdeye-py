@@ -109,6 +109,36 @@ APIs
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"
     )
 
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv
+    client.defi.ohlcv_v3(
+        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
+        type_in_time="15m",
+        time_from=1732398942,
+        time_to=1732398961
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv-pair
+    client.defi.ohlcv_pair_v3(
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
+        type_in_time="15m",
+        time_from=1732398942,
+        time_to=1732398961
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-base-quote
+    client.defi.ohlcv_base_quote(
+        base_address="So11111111111111111111111111111111111111112",
+        quote_address="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        type_in_time="15m",
+        time_from=1732398942,
+        time_to=1732398961
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-price-volume-multi
+    client.defi.volume_price_multiple(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"]
+    )
+
     # TOKEN
 
     # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-tokenlist
