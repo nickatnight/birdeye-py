@@ -24,7 +24,7 @@
 ## Features
 - 🪙 **BirdEye** Supports all BirdEye data services [apis](https://data.birdeye.so/docs/getting-started).
 - ♻️ **Retry Strategy** Sensible defaults to reliably retry/back-off fetching data from the api
-- ✏️ **Code Formatting** Fully typed with [mypy](https://mypy-lang.org/) and code formatters [black](https://github.com/psf/black) / [isort](https://pycqa.github.io/isort/)
+- ✏️ **Code Formatting** Fully typed with [mypy](https://mypy-lang.org/) and formatted with [ruff](https://docs.astral.sh/ruff/formatter/)
 - ⚒️ **Modern tooling** using [uv](https://docs.astral.sh/uv/), [ruff](https://docs.astral.sh/ruff/), and [pre-commit](https://pre-commit.com/)
 - 📥 **GitHub Actions** CI/CD to automate [everything](.github/workflows/main.yml)
 - ↩️ **Code Coverage** Fully tested using tools like [Codecov](https://about.codecov.io/)

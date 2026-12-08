@@ -32,8 +32,14 @@ The project uses ``pytest`` for testing. To run the test suite, use the followin
 Linting
 -------
 
-The project uses a combination of modern tooling for linting. To run the linter, use the following command:
+The project uses ruff for formatting, linting and import sorting, and mypy for type checks. To run the same checks as CI, use the following command. It reports problems without changing any files:
 
 .. code-block:: bash
 
-    $ make lint-all  # runs black, isort, ruff, mypy
+    $ make lint-all  # ruff format --check, ruff check, mypy
+
+To fix what ruff can fix and reformat the code, run:
+
+.. code-block:: bash
+
+    $ make format
