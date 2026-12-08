@@ -1,7 +1,10 @@
 from unittest.mock import MagicMock
 
+import requests
+from requests.adapters import HTTPAdapter
+
 from birdeyepy.resources.defi import DeFi
-from birdeyepy.utils import DEFAULT_SOL_ADDRESS, BirdEyeApiUrls
+from birdeyepy.utils import DEFAULT_SOL_ADDRESS, BirdEyeApiUrls, RequestsClient
 
 
 def test_defi_price_api_called_with_expected_args() -> None:
@@ -864,3 +867,30 @@ def test_defi_liquidity_latest_token_sends_addresses_as_json_list() -> None:
         json={"addresses": ["a", "b"]},
         headers={"x-chain": "solana"},
     )
+
+
+def test_defi_solana_only_call_overrides_client_chain_for_that_request_only(
+    mocker: MagicMock,
+) -> None:
+    sent: list[requests.PreparedRequest] = []
+
+    def fake_adapter_send(
+        request: requests.PreparedRequest, **kwargs: object
+    ) -> requests.Response:
+        sent.append(request)
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b'{"data": "ok"}'
+        return response
+
+    mocker.patch.object(HTTPAdapter, "send", side_effect=fake_adapter_send)
+    http = RequestsClient(base_url="https://x/", headers={"x-chain": "ethereum"})
+    client = DeFi(http=http)
+
+    client.liquidity_ohlc_pair(address="pair")
+    client.price(address="token")
+
+    solana_only, multi_chain = sent
+    assert solana_only.headers["x-chain"] == "solana"
+    assert multi_chain.headers["x-chain"] == "ethereum"
+    assert http.s.headers["x-chain"] == "ethereum"
