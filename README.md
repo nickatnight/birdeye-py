@@ -63,13 +63,13 @@ Pushing a tag publishes the package to PyPI. The `publish` job in [main.yml](.gi
    $ git tag 0.0.12
    $ git push origin 0.0.12
    ```
-3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job runs on its own, so a GitHub Release can appear even when the upload failed.
+3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job does not wait for `publish`, so a GitHub Release can appear even when the upload failed.
 
-If the tag does not match `project.version`, the `publish` job fails before it builds or uploads anything.
+If the tag does not match the version in `pyproject.toml`, the `publish` job fails before it builds or uploads anything.
 
 One-time setup:
 - On pypi.org, open the `birdeye-py` project, go to Publishing, and add a GitHub trusted publisher with owner `nickatnight`, repository `birdeye-py`, workflow `main.yml`, and environment `pypi`.
-- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. Without the rule, anyone with write access can publish from a branch by editing the workflow. Required reviewers are optional.
+- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. Without the rule, anyone with write access can publish from a branch by editing the workflow. The "Required reviewers" setting is optional.
 
 ---
 
