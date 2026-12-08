@@ -2,7 +2,7 @@ all:
 
 format:
 	@echo "Fixing lint and formatting with ruff"
-	uv run ruff check --fix
+	uv run ruff check --fix --exit-zero
 	uv run ruff format
 
 ruff:
