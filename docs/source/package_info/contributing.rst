@@ -20,6 +20,8 @@ To get started, fork the `birdeye-py` repository on GitHub and clone your fork l
     $ uv venv
     $ uv sync
 
+CI installs dependencies with ``uv sync --locked``, which fails when ``uv.lock`` doesn't match ``pyproject.toml``. If you change ``pyproject.toml``, run ``uv lock`` and commit the updated ``uv.lock``.
+
 Running Tests
 -------------
 

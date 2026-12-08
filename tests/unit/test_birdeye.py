@@ -1,3 +1,5 @@
+import tomllib
+from pathlib import Path
 from typing import get_type_hints
 from unittest.mock import MagicMock
 
@@ -80,3 +82,12 @@ def test_client_wallet_sends_through_client_http(mocker: MagicMock) -> None:
 
 def test_client_annotates_every_resource() -> None:
     assert get_type_hints(BirdEye) == RESOURCE_MAP
+
+
+def test_version_matches_pyproject() -> None:
+    pyproject = Path(__file__).parents[2] / "pyproject.toml"
+
+    with pyproject.open("rb") as f:
+        project_version = tomllib.load(f)["project"]["version"]
+
+    assert project_version == __version__
