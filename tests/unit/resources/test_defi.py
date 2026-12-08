@@ -424,3 +424,51 @@ def test_defi_volume_price_single_sends_ui_amount_mode() -> None:
         path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE,
         params={"address": "test", "type": "24h", "ui_amount_mode": "both"},
     )
+
+
+def test_defi_ohlcv_v3_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_v3(address="test", type_in_time="1m", time_from=1, time_to=2)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv",
+        params={"address": "test", "type": "1m", "time_from": 1, "time_to": 2},
+    )
+
+
+def test_defi_ohlcv_v3_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_v3(
+        address="test",
+        type_in_time="1s",
+        time_from=1,
+        time_to=2,
+        currency="native",
+        chart_type="mcap",
+        ui_amount_mode="both",
+        mode="count",
+        count_limit=10,
+        padding=True,
+        outlier=False,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/ohlcv",
+        params={
+            "address": "test",
+            "type": "1s",
+            "time_from": 1,
+            "time_to": 2,
+            "currency": "native",
+            "chart_type": "mcap",
+            "ui_amount_mode": "both",
+            "mode": "count",
+            "count_limit": 10,
+            "padding": "true",
+            "outlier": "false",
+        },
+    )
