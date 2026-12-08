@@ -1,6 +1,7 @@
 from unittest.mock import MagicMock
 
 import pytest
+from requests.adapters import HTTPAdapter
 
 from birdeyepy.utils.exceptions import BirdEyeRequestError
 from birdeyepy.utils.http import (  # type: ignore
@@ -79,3 +80,34 @@ def test_client_post_forwards_json_body_and_params(mocker: MagicMock) -> None:
     client.send("p", method="POST", json={"a": [1]}, params={"q": 1})
 
     mock_post.assert_called_once_with("p", json={"a": [1]}, params={"q": 1})
+
+
+def test_client_per_call_headers_apply_to_that_request_only(
+    mocker: MagicMock,
+) -> None:
+    sent: list[requests.PreparedRequest] = []
+
+    def fake_adapter_send(
+        request: requests.PreparedRequest, **kwargs: object
+    ) -> requests.Response:
+        sent.append(request)
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b'{"data": "ok"}'
+        return response
+
+    mocker.patch.object(HTTPAdapter, "send", side_effect=fake_adapter_send)
+    client = RequestsClient(
+        base_url="https://x", headers={"x-chain": "solana", "X-API-KEY": "k"}
+    )
+
+    client.send("/a", headers={"x-test": "1"})
+    client.send("/b")
+
+    first, second = sent
+    assert first.headers["x-test"] == "1"
+    assert first.headers["Content-Type"] == "application/json"
+    assert first.headers["X-API-KEY"] == "k"
+    assert first.headers["x-chain"] == "solana"
+    assert "x-test" not in second.headers
+    assert "x-test" not in client.s.headers

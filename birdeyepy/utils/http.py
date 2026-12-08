@@ -54,10 +54,6 @@ class RequestsClient(IHttp):
 
     def send(self, path: str, method: str = "get", **extra: Any) -> dict | list:
         url = f"{self.base_url}{path}"
-        headers = extra.pop("headers", {})
-
-        self.s.headers.update(headers)
-
         req_to_call = getattr(self.s, method.lower())
 
         try:
