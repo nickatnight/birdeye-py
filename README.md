@@ -69,10 +69,6 @@ Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/mai
 
 If the tag does not match the version in `pyproject.toml`, the `build` job fails before it builds anything, and nothing is uploaded. If `publish` fails partway, re-run it. It skips files that are already on PyPI. Don't move or re-push a released tag. Bump the version instead.
 
-One-time setup:
-- On pypi.org, open the `birdeye-py` project, go to Publishing, and add a GitHub trusted publisher with owner `nickatnight`, repository `birdeye-py`, workflow `main.yml`, and environment `pypi`.
-- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. The rule blocks publishing from branches. Anyone who can push a tag can still publish, so if others have write access, turn on "Required reviewers" for the environment or add a tag ruleset that limits who can create tags.
-
 ---
 
 If you would like to support development efforts, tips are greatly appreciated. SOL wallet address: HKmUpKBCcZGVX8RqLRcKyjYuY23hQHwnFSHXzdon4pCH
