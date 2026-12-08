@@ -84,7 +84,6 @@ def test_client_post_forwards_json_body_and_params(mocker: MagicMock) -> None:
 
 @pytest.fixture
 def sent_requests(mocker: MagicMock) -> list[requests.PreparedRequest]:
-    """Capture every request at the transport layer and answer 200 OK."""
     sent: list[requests.PreparedRequest] = []
 
     def fake_adapter_send(
