@@ -26,7 +26,7 @@ Read this file before writing code. Do not weaken it to make a change pass.
 
 | Metric | Today | Direction |
 |---|---|---|
-| Coverage | 100% (428 statements) | must not fall |
+| Coverage | 100% (532 statements) | must not fall |
 
 ## Exceptions
 
