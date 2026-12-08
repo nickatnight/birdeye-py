@@ -622,3 +622,45 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def liquidity_history_pair(
+        self,
+        *,
+        address: str,
+        unix_time: Optional[int] = None,
+        block_number: Optional[int] = None,
+        step: Optional[int] = None,
+        skip_empty: Optional[bool] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get point-in-time liquidity snapshots of a pair.
+
+        ``unix_time`` and ``block_number`` are mutually exclusive; pass at most one. The client does not check this.
+
+        :param address:         The address of the pair.
+        :param unix_time:       Anchor time as a Unix timestamp in seconds. The server uses the latest data when neither ``unix_time`` nor ``block_number`` is set.
+        :param block_number:    Anchor Solana slot. Pagination cursors use slots when this is set.
+        :param step:            Sampling interval, in slots with ``block_number`` or in seconds with ``unix_time``. The server returns raw snapshots when omitted.
+        :param skip_empty:      With ``step``: ``True`` skips repeated snapshots; ``False`` fills each point with the latest snapshot at or before it. The server default is ``False``.
+        :param direction:       ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:           Maximum number of records, 1 to 100. The server default is 1.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "unix_time": unix_time,
+            "block_number": block_number,
+            "step": step,
+            "skip_empty": skip_empty,
+            "direction": direction,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_PAIR, **request
+        )
+
+        return cast(dict, response)

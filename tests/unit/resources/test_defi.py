@@ -800,3 +800,43 @@ def test_defi_liquidity_history_token_sends_every_optional_param() -> None:
             "count": 10,
         },
     )
+
+
+def test_defi_liquidity_history_pair_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_pair(address="pair")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/pair",
+        params={"address": "pair"},
+    )
+
+
+def test_defi_liquidity_history_pair_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_pair(
+        address="pair",
+        unix_time=1,
+        block_number=2,
+        step=60,
+        skip_empty=True,
+        direction="forward",
+        count=10,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/pair",
+        params={
+            "address": "pair",
+            "unix_time": 1,
+            "block_number": 2,
+            "step": 60,
+            "skip_empty": "true",
+            "direction": "forward",
+            "count": 10,
+        },
+    )

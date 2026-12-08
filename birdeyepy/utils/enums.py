@@ -26,6 +26,7 @@ class BirdEyeApiUrls:
     DEFI_LIQUIDITY_OHLC_PAIR = "defi/v3/liquidity/ohlc/pair"
     DEFI_LIQUIDITY_OHLC_TOKEN = "defi/v3/liquidity/ohlc/token"
     DEFI_LIQUIDITY_HISTORY_TOKEN = "defi/v3/liquidity/history/token"
+    DEFI_LIQUIDITY_HISTORY_PAIR = "defi/v3/liquidity/history/pair"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"
