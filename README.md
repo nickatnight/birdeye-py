@@ -56,7 +56,7 @@ Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/mai
 
 In the commands below, replace `<version>` with the new version, such as `1.2.3`.
 
-1. Bump the version and merge the change to `main`. Set `__version__` in `birdeyepy/birdeye.py` to the new version by hand. `uv version` updates `pyproject.toml` and `uv.lock`:
+1. Bump the version and merge the change to `main`. Set `__version__` in `birdeyepy/birdeye.py` to the new version by hand. `uv version` updates `pyproject.toml` and `uv.lock`. A unit test fails if `__version__` and `pyproject.toml` disagree:
    ```sh
    $ uv version <version>
    ```
