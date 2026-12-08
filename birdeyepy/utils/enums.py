@@ -23,6 +23,11 @@ class BirdEyeApiUrls:
     DEFI_OHLCV_PAIR_V3 = "defi/v3/ohlcv/pair"
     DEFI_OHLCV_BASE_QUOTE = "defi/ohlcv/base_quote"
     DEFI_VOLUME_MULTIPLE = "defi/price_volume/multi"
+    DEFI_LIQUIDITY_OHLC_PAIR = "defi/v3/liquidity/ohlc/pair"
+    DEFI_LIQUIDITY_OHLC_TOKEN = "defi/v3/liquidity/ohlc/token"
+    DEFI_LIQUIDITY_HISTORY_TOKEN = "defi/v3/liquidity/history/token"
+    DEFI_LIQUIDITY_HISTORY_PAIR = "defi/v3/liquidity/history/pair"
+    DEFI_LIQUIDITY_LATEST_TOKEN = "defi/v3/liquidity/latest/token"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"

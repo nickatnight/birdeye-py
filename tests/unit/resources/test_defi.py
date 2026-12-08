@@ -712,3 +712,144 @@ def test_defi_volume_price_multiple_sends_ui_amount_mode_without_type() -> None:
         json={"list_address": "a"},
         params={"ui_amount_mode": "raw"},
     )
+
+
+def test_defi_liquidity_ohlc_pair_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_pair(address="pair")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/pair",
+        params={"address": "pair"},
+    )
+
+
+def test_defi_liquidity_ohlc_pair_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_pair(address="pair", time=1, direction="forward", count=10)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/pair",
+        params={"address": "pair", "time": 1, "direction": "forward", "count": 10},
+    )
+
+
+def test_defi_liquidity_ohlc_token_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_token(address="token")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/token",
+        params={"address": "token"},
+    )
+
+
+def test_defi_liquidity_ohlc_token_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_ohlc_token(
+        address="token", resolution="1h", time=1, direction="forward", count=10
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/ohlc/token",
+        params={
+            "address": "token",
+            "resolution": "1h",
+            "time": 1,
+            "direction": "forward",
+            "count": 10,
+        },
+    )
+
+
+def test_defi_liquidity_history_token_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_token(address="token")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/token",
+        params={"address": "token"},
+    )
+
+
+def test_defi_liquidity_history_token_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_token(
+        address="token", resolution="1D", time=1, direction="forward", count=10
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/token",
+        params={
+            "address": "token",
+            "resolution": "1D",
+            "time": 1,
+            "direction": "forward",
+            "count": 10,
+        },
+    )
+
+
+def test_defi_liquidity_history_pair_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_pair(address="pair")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/pair",
+        params={"address": "pair"},
+    )
+
+
+def test_defi_liquidity_history_pair_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_history_pair(
+        address="pair",
+        unix_time=1,
+        block_number=2,
+        step=60,
+        skip_empty=True,
+        direction="forward",
+        count=10,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/liquidity/history/pair",
+        params={
+            "address": "pair",
+            "unix_time": 1,
+            "block_number": 2,
+            "step": 60,
+            "skip_empty": "true",
+            "direction": "forward",
+            "count": 10,
+        },
+    )
+
+
+def test_defi_liquidity_latest_token_sends_addresses_as_json_list() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.liquidity_latest_token(addresses=["a", "b"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/liquidity/latest/token",
+        json={"addresses": ["a", "b"]},
+    )

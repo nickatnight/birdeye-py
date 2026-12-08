@@ -530,3 +530,149 @@ class DeFi:
         )
 
         return cast(dict, response)
+
+    def liquidity_ohlc_pair(
+        self,
+        *,
+        address: str,
+        time: Optional[int] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get liquidity OHLC candles of a pair.
+
+        :param address:     The address of the pair.
+        :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
+        :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {"time": time, "direction": direction, "count": count}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_OHLC_PAIR, **request
+        )
+
+        return cast(dict, response)
+
+    def liquidity_ohlc_token(
+        self,
+        *,
+        address: str,
+        resolution: Optional[str] = None,
+        time: Optional[int] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get OHLC candles of a token's total, exit and stable liquidity.
+
+        :param address:     The address of the token.
+        :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
+        :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
+        :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "resolution": resolution,
+            "time": time,
+            "direction": direction,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_OHLC_TOKEN, **request
+        )
+
+        return cast(dict, response)
+
+    def liquidity_history_token(
+        self,
+        *,
+        address: str,
+        resolution: Optional[str] = None,
+        time: Optional[int] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get liquidity snapshots of a token, one per liquidity candle.
+
+        :param address:     The address of the token.
+        :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
+        :param time:        Anchor time as a Unix timestamp in seconds. The server uses the latest data point when omitted.
+        :param direction:   ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:       Maximum number of records, 1 to 100. The server default is 100.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "resolution": resolution,
+            "time": time,
+            "direction": direction,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_TOKEN, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def liquidity_history_pair(
+        self,
+        *,
+        address: str,
+        unix_time: Optional[int] = None,
+        block_number: Optional[int] = None,
+        step: Optional[int] = None,
+        skip_empty: Optional[bool] = None,
+        direction: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get point-in-time liquidity snapshots of a pair.
+
+        ``unix_time`` and ``block_number`` are mutually exclusive; pass at most one.
+
+        :param address:         The address of the pair.
+        :param unix_time:       Anchor time as a Unix timestamp in seconds. The server uses the latest data when neither ``unix_time`` nor ``block_number`` is set.
+        :param block_number:    Anchor Solana slot. Pagination cursors use slots when this is set.
+        :param step:            Sampling interval, in slots with ``block_number`` or in seconds with ``unix_time``. The server returns raw snapshots when omitted.
+        :param skip_empty:      With ``step``: ``True`` skips repeated snapshots; ``False`` fills each point with the latest snapshot at or before it. The server default is ``False``.
+        :param direction:       ``back`` (older records) or ``forward`` (newer records). The server default is ``back``.
+        :param count:           Maximum number of records, 1 to 100. The server default is 1.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "unix_time": unix_time,
+            "block_number": block_number,
+            "step": step,
+            "skip_empty": skip_empty,
+            "direction": direction,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.DEFI_LIQUIDITY_HISTORY_PAIR, **request
+        )
+
+        return cast(dict, response)
+
+    def liquidity_latest_token(self, *, addresses: list[str]) -> dict:
+        """Solana only. Get the latest total, exit and stable liquidity and price of tokens.
+
+        :param addresses:   The addresses of the tokens, sent as a JSON list. Lite plans accept 1 address; Starter and higher accept up to 100.
+        """
+        request: BirdEyeRequestParams = {"json": {"addresses": addresses}}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.DEFI_LIQUIDITY_LATEST_TOKEN, **request
+        )
+
+        return cast(dict, response)
