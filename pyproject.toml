@@ -32,17 +32,16 @@ required-version = ">=0.12.23"
 
 [dependency-groups]
 dev = [
-    "pytest==8.3.3",
-    "pytest-cov==6.0.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
     "ruff==0.17.6",
-    "pytest-mock==3.14.0",
-    "mypy==1.13.0",
-    "types-requests==2.32.0.20241016",
-    "codespell==2.3.0",
-    "twine==5.1.1",
-    "ipython==8.18.1",
-    "sphinx==7.4.7",
-    "sphinx-rtd-theme==3.0.1",
+    "pytest-mock==3.17.0",
+    "mypy==2.4.1",
+    "types-requests==2.33.0.20261030",
+    "codespell==2.4.3",
+    "ipython==9.19.1",
+    "sphinx==9.0.4",
+    "sphinx-rtd-theme==3.1.0",
     "sphinx-rtd-dark-mode==1.3.0",
 ]
 
