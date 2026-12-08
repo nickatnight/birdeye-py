@@ -37,7 +37,7 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install the project
-        run: uv sync
+        run: uv sync --locked
 
       - name: Check interpreter matches matrix
         run: uv run python -c "import sys; assert sys.version.startswith('${{ matrix.python-version }}.'), sys.version"
