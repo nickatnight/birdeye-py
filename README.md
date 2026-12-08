@@ -54,9 +54,9 @@ See the [full documentation](https://birdeye-py.readthedocs.io/en/stable/) or th
 ## Releasing
 Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/main.yml), the `build` job waits for the test matrix and builds the sdist and wheel with `uv build`. The `publish` job then uploads them with PyPI Trusted Publishing. No PyPI API token is stored in the repo.
 
-In the commands below, `<version>` stands for the new release number, such as `1.2.3`.
+In the commands below, replace `<version>` with the new version, such as `1.2.3`.
 
-1. Bump the version and merge the change to `main`. `uv version` updates both `pyproject.toml` and `uv.lock`, but you must set `__version__` in `birdeyepy/birdeye.py` by hand:
+1. Bump the version and merge the change to `main`. Set `__version__` in `birdeyepy/birdeye.py` to the new version by hand. `uv version` updates `pyproject.toml` and `uv.lock`:
    ```sh
    $ uv version <version>
    ```
