@@ -32,8 +32,14 @@ The project uses ``pytest`` for testing. To run the test suite, use the followin
 Linting
 -------
 
-The project uses a combination of modern tooling for linting. To run the linter, use the following command:
+The project uses mypy for type checks and ruff for formatting, linting and import sorting. To run the same lint checks as the GitHub Actions workflow without changing any files, use the following command:
 
 .. code-block:: bash
 
-    $ make lint-all  # runs black, isort, ruff, mypy
+    $ make lint-all  # ruff format --check, ruff check, mypy
+
+To fix what ruff can fix and reformat the code, run:
+
+.. code-block:: bash
+
+    $ make format
