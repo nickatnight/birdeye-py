@@ -1,6 +1,12 @@
 from typing import Optional, cast
 
-from birdeyepy.utils import BirdEyeApiUrls, BirdEyeRequestParams, IHttp, as_api_args
+from birdeyepy.utils import (
+    BirdEyeApiUrls,
+    BirdEyeChainEnum,
+    BirdEyeRequestParams,
+    IHttp,
+    as_api_args,
+)
 
 
 class Token:
@@ -520,6 +526,39 @@ class Token:
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
             path=BirdEyeApiUrls.TOKEN_MARKET_DATA_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
+
+    def exit_liquidity(self, *, address: str) -> dict:
+        """Base only. Get the exit liquidity of a token.
+
+        Always sends ``x-chain: base``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        """
+        request: BirdEyeRequestParams = {
+            "params": {"address": address},
+            "headers": {"x-chain": BirdEyeChainEnum.BASE},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_EXIT_LIQUIDITY, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def exit_liquidity_multiple(self, *, addresses: str | list[str]) -> dict:
+        """Base only. Get the exit liquidity of multiple tokens.
+
+        Always sends ``x-chain: base``, whatever chain the client was built with.
+
+        :param addresses:   The addresses of the tokens, as a list or a comma-separated string.
+        """
+        request: BirdEyeRequestParams = {
+            "params": {"list_address": addresses},
+            "headers": {"x-chain": BirdEyeChainEnum.BASE},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_EXIT_LIQUIDITY_MULTIPLE, **request
         )
 
         return cast(dict, response)
