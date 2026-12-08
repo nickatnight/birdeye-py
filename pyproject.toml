@@ -51,14 +51,14 @@ lint.select = [
     "E",  # pycodestyle errors
     "W",  # pycodestyle warnings
     "F",  # pyflakes
-    "I",  # isort
+    "I",
     "C",  # flake8-comprehensions
     "B",  # flake8-bugbear
 ]
 lint.ignore = [
     "B904",
     "B006",
-    "E501",  # line too long, handled by ruff format
+    "E501",
     "B008",  # do not perform function calls in argument defaults
     "C901",  # too complex
 ]
