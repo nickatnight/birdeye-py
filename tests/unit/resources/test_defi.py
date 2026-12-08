@@ -516,3 +516,53 @@ def test_defi_ohlcv_pair_v3_sends_every_optional_param() -> None:
             "inversion": "true",
         },
     )
+
+
+def test_defi_ohlcv_base_quote_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_base_quote(
+        base_address="base",
+        quote_address="quote",
+        type_in_time="1H",
+        time_from=1,
+        time_to=2,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/ohlcv/base_quote",
+        params={
+            "base_address": "base",
+            "quote_address": "quote",
+            "type": "1H",
+            "time_from": 1,
+            "time_to": 2,
+        },
+    )
+
+
+def test_defi_ohlcv_base_quote_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.ohlcv_base_quote(
+        base_address="base",
+        quote_address="quote",
+        type_in_time="1H",
+        time_from=1,
+        time_to=2,
+        ui_amount_mode="scaled",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/ohlcv/base_quote",
+        params={
+            "base_address": "base",
+            "quote_address": "quote",
+            "type": "1H",
+            "time_from": 1,
+            "time_to": 2,
+            "ui_amount_mode": "scaled",
+        },
+    )

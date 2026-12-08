@@ -443,6 +443,41 @@ class DeFi:
 
         return cast(dict, response)
 
+    def ohlcv_base_quote(
+        self,
+        *,
+        base_address: str,
+        quote_address: str,
+        type_in_time: str,
+        time_from: int,
+        time_to: int,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get OHLCV price of a base token quoted in another token.
+
+        :param base_address:    The address of the base token.
+        :param quote_address:   The address of the quote token.
+        :param type_in_time:    The candle time frame: ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
+        :param time_from:       Specify the start time using Unix timestamps in seconds
+        :param time_to:         Specify the end time using Unix timestamps in seconds
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
+        """
+        params = {
+            "base_address": base_address,
+            "quote_address": quote_address,
+            "type": type_in_time,
+            "time_from": time_from,
+            "time_to": time_to,
+        }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_BASE_QUOTE, **request)
+
+        return cast(dict, response)
+
     def volume_price_single(
         self,
         *,
