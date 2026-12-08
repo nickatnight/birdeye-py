@@ -73,7 +73,7 @@ known-first-party = ["birdeyepy"]
 
 [tool.codespell]
 skip = 'pyproject.toml'
-ignore-words-list = 'selectin,'
+ignore-words-list = 'selectin,alltime'
 
 [tool.coverage.report]
 fail_under = 75

@@ -1,6 +1,12 @@
 from typing import Optional, cast
 
-from birdeyepy.utils import BirdEyeApiUrls, BirdEyeRequestParams, IHttp, as_api_args
+from birdeyepy.utils import (
+    BirdEyeApiUrls,
+    BirdEyeChainEnum,
+    BirdEyeRequestParams,
+    IHttp,
+    as_api_args,
+)
 
 
 class Token:
@@ -448,5 +454,159 @@ class Token:
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def price_stats_single(
+        self,
+        *,
+        address: str,
+        list_timeframe: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get price statistics of a token over one or more time frames.
+
+        :param address:         The address of the token.
+        :param list_timeframe:  ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``2d``, ``3d`` or ``7d``. A list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {"list_timeframe": list_timeframe, "ui_amount_mode": ui_amount_mode}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_PRICE_STATS_SINGLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def price_stats_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        list_timeframe: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get price statistics of multiple tokens over one or more time frames.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param list_timeframe:  ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``2d``, ``3d`` or ``7d``. A list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        optional = {"list_timeframe": list_timeframe, "ui_amount_mode": ui_amount_mode}
+        params = {k: v for k, v in optional.items() if v is not None}
+
+        request: BirdEyeRequestParams = {
+            "json": {"list_address": addresses},
+            "params": params,
+        }
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_PRICE_STATS_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def market_data_multiple(
+        self, *, addresses: str | list[str], ui_amount_mode: Optional[str] = None
+    ) -> dict:
+        """Get market data of multiple tokens.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"list_address": addresses}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_MARKET_DATA_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
+
+    def exit_liquidity(self, *, address: str) -> dict:
+        """Base only. Get the exit liquidity of a token.
+
+        Always sends ``x-chain: base``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        """
+        request: BirdEyeRequestParams = {
+            "params": {"address": address},
+            "headers": {"x-chain": BirdEyeChainEnum.BASE},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_EXIT_LIQUIDITY, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def exit_liquidity_multiple(self, *, addresses: str | list[str]) -> dict:
+        """Base only. Get the exit liquidity of multiple tokens.
+
+        Always sends ``x-chain: base``, whatever chain the client was built with.
+
+        :param addresses:   The addresses of the tokens, as a list or a comma-separated string.
+        """
+        request: BirdEyeRequestParams = {
+            "params": {"list_address": addresses},
+            "headers": {"x-chain": BirdEyeChainEnum.BASE},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_EXIT_LIQUIDITY_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
+
+    def all_time_trades_single(
+        self, *, address: str, time_frame: str, ui_amount_mode: Optional[str] = None
+    ) -> dict:
+        """Get trade statistics of a token over a time frame, up to its whole history.
+
+        :param address:         The address of the token.
+        :param time_frame:      ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``3d``, ``7d``, ``14d``, ``30d``, ``90d``, ``180d``, ``1y`` or ``alltime``.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"address": address, "time_frame": time_frame}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_ALL_TIME_TRADES_SINGLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def all_time_trades_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        time_frame: str,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get trade statistics of multiple tokens over a time frame, up to their whole history.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param time_frame:      ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``3d``, ``7d``, ``14d``, ``30d``, ``90d``, ``180d``, ``1y`` or ``alltime``.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"list_address": addresses, "time_frame": time_frame}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        # The API documents every param of this POST in the query and defines no body.
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_ALL_TIME_TRADES_MULTIPLE, **request
+        )
 
         return cast(dict, response)

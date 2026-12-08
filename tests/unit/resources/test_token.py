@@ -515,3 +515,181 @@ def test_token_holder_sends_every_optional_param() -> None:
             "ui_amount_mode": "raw",
         },
     )
+
+
+def test_token_price_stats_single_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.price_stats_single(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/price/stats/single", params={"address": "test"}
+    )
+
+
+@pytest.mark.parametrize("list_timeframe", [["1h", "24h"], "1h,24h"])
+def test_token_price_stats_single_sends_every_optional_param(
+    list_timeframe: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.price_stats_single(
+        address="test", list_timeframe=list_timeframe, ui_amount_mode="both"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/price/stats/single",
+        params={
+            "address": "test",
+            "list_timeframe": "1h,24h",
+            "ui_amount_mode": "both",
+        },
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_price_stats_multiple_sends_required_params_only(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.price_stats_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/price/stats/multiple",
+        json={"list_address": "a,b"},
+        params={},
+    )
+
+
+def test_token_price_stats_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.price_stats_multiple(
+        addresses=["a", "b"], list_timeframe=["1h", "24h"], ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/price/stats/multiple",
+        json={"list_address": "a,b"},
+        params={"list_timeframe": "1h,24h", "ui_amount_mode": "raw"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_market_data_multiple_sends_required_params_only(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.market_data_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/market-data/multiple", params={"list_address": "a,b"}
+    )
+
+
+def test_token_market_data_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.market_data_multiple(addresses=["a", "b"], ui_amount_mode="scaled")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/market-data/multiple",
+        params={"list_address": "a,b", "ui_amount_mode": "scaled"},
+    )
+
+
+def test_token_exit_liquidity_sends_base_chain_header() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.exit_liquidity(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/exit-liquidity",
+        params={"address": "test"},
+        headers={"x-chain": "base"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_exit_liquidity_multiple_sends_base_chain_header(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.exit_liquidity_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/exit-liquidity/multiple",
+        params={"list_address": "a,b"},
+        headers={"x-chain": "base"},
+    )
+
+
+def test_token_all_time_trades_single_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_single(address="test", time_frame="24h")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/all-time/trades/single",
+        params={"address": "test", "time_frame": "24h"},
+    )
+
+
+def test_token_all_time_trades_single_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_single(
+        address="test", time_frame="alltime", ui_amount_mode="both"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/all-time/trades/single",
+        params={"address": "test", "time_frame": "alltime", "ui_amount_mode": "both"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_all_time_trades_multiple_sends_query_only_post(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_multiple(addresses=addresses, time_frame="7d")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/all-time/trades/multiple",
+        params={"list_address": "a,b", "time_frame": "7d"},
+    )
+    assert "json" not in mock_http.send.call_args.kwargs
+
+
+def test_token_all_time_trades_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.all_time_trades_multiple(
+        addresses=["a", "b"], time_frame="1y", ui_amount_mode="raw"
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="defi/v3/all-time/trades/multiple",
+        params={"list_address": "a,b", "time_frame": "1y", "ui_amount_mode": "raw"},
+    )
