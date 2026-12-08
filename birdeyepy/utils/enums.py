@@ -53,6 +53,8 @@ class BirdEyeApiUrls:
     TOKEN_HOLDER = "defi/v3/token/holder"
     TOKEN_TRADE_DATA_SINGLE = "defi/v3/token/trade-data/single"
     TOKEN_TRADE_DATA_MULTIPLE = "defi/v3/token/trade-data/multiple"
+    TOKEN_PRICE_STATS_SINGLE = "defi/v3/price/stats/single"
+    TOKEN_PRICE_STATS_MULTIPLE = "defi/v3/price/stats/multiple"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

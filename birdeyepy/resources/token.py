@@ -450,3 +450,55 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER, **request)
 
         return cast(dict, response)
+
+    @as_api_args
+    def price_stats_single(
+        self,
+        *,
+        address: str,
+        list_timeframe: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get price statistics of a token over one or more time frames.
+
+        :param address:         The address of the token.
+        :param list_timeframe:  ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``2d``, ``3d`` or ``7d``. A list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {"list_timeframe": list_timeframe, "ui_amount_mode": ui_amount_mode}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_PRICE_STATS_SINGLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def price_stats_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        list_timeframe: Optional[str | list[str]] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get price statistics of multiple tokens over one or more time frames.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param list_timeframe:  ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``, ``2d``, ``3d`` or ``7d``. A list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw``, ``scaled`` or ``both`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        optional = {"list_timeframe": list_timeframe, "ui_amount_mode": ui_amount_mode}
+        params = {k: v for k, v in optional.items() if v is not None}
+
+        request: BirdEyeRequestParams = {
+            "json": {"list_address": addresses},
+            "params": params,
+        }
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_PRICE_STATS_MULTIPLE, **request
+        )
+
+        return cast(dict, response)
