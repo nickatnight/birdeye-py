@@ -502,3 +502,24 @@ class Token:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def market_data_multiple(
+        self, *, addresses: str | list[str], ui_amount_mode: Optional[str] = None
+    ) -> dict:
+        """Get market data of multiple tokens.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        params = {"list_address": addresses}
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_MARKET_DATA_MULTIPLE, **request
+        )
+
+        return cast(dict, response)

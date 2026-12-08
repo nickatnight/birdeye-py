@@ -580,3 +580,29 @@ def test_token_price_stats_multiple_sends_every_optional_param() -> None:
         json={"list_address": "a,b"},
         params={"list_timeframe": "1h,24h", "ui_amount_mode": "raw"},
     )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_market_data_multiple_sends_required_params_only(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.market_data_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/market-data/multiple", params={"list_address": "a,b"}
+    )
+
+
+def test_token_market_data_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.market_data_multiple(addresses=["a", "b"], ui_amount_mode="scaled")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/market-data/multiple",
+        params={"list_address": "a,b", "ui_amount_mode": "scaled"},
+    )
