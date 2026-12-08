@@ -63,7 +63,7 @@ Pushing a tag publishes the package to PyPI. The `publish` job in [main.yml](.gi
    $ git tag 0.0.12
    $ git push origin 0.0.12
    ```
-3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job does not wait for `publish`, so a GitHub Release can appear even when the upload failed.
+3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job waits for `publish`, so the GitHub Release appears only after the upload succeeds.
 
 If the tag does not match the version in `pyproject.toml`, the `publish` job fails before it builds or uploads anything.
 
