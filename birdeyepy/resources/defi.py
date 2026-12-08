@@ -287,7 +287,7 @@ class DeFi:
         """Get OHLCV price of a token.
 
         .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv``. This client doesn't wrap the replacement yet.
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv``. Use :meth:`ohlcv_v3` instead.
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
@@ -326,7 +326,7 @@ class DeFi:
         """Get OHLCV price of a pair.
 
         .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv/pair``. This client doesn't wrap the replacement yet.
+            Birdeye deprecated this endpoint and replaced it with ``defi/v3/ohlcv/pair``. Use :meth:`ohlcv_pair_v3` instead.
 
         :param address:         The address of the token.
         :param time_from:       Specify the start time using Unix timestamps in seconds
@@ -342,6 +342,139 @@ class DeFi:
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_PAIR, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def ohlcv_v3(
+        self,
+        *,
+        address: str,
+        type_in_time: str,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+        currency: Optional[str] = None,
+        chart_type: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        mode: Optional[str] = None,
+        count_limit: Optional[int] = None,
+        padding: Optional[bool] = None,
+        outlier: Optional[bool] = None,
+    ) -> dict:
+        """Get OHLCV price of a token (V3).
+
+        :param address:         The address of the token.
+        :param type_in_time:    The candle time frame: ``1s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
+        :param time_from:       Start time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param time_to:         End time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param currency:        ``usd`` or ``native`` (Solana only). The server default applies when omitted.
+        :param chart_type:      ``price`` or ``mcap``. The server default applies when omitted.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
+        :param mode:            ``range`` (candles between ``time_from`` and ``time_to``) or ``count`` (up to ``count_limit`` candles from one time bound). The server default applies when omitted.
+        :param count_limit:     Maximum number of candles, used with ``mode="count"``. The server default applies when omitted.
+        :param padding:         Pad empty candles. The server default applies when omitted.
+        :param outlier:         ``True`` applies Birdeye outlier filtering; ``False`` returns raw candles. The server default applies when omitted.
+        """
+        params: dict[str, object] = {
+            "address": address,
+            "type": type_in_time,
+        }
+        optional = {
+            "time_from": time_from,
+            "time_to": time_to,
+            "currency": currency,
+            "chart_type": chart_type,
+            "ui_amount_mode": ui_amount_mode,
+            "mode": mode,
+            "count_limit": count_limit,
+            "padding": padding,
+            "outlier": outlier,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_V3, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def ohlcv_pair_v3(
+        self,
+        *,
+        address: str,
+        type_in_time: str,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+        mode: Optional[str] = None,
+        count_limit: Optional[int] = None,
+        padding: Optional[bool] = None,
+        outlier: Optional[bool] = None,
+        inversion: Optional[bool] = None,
+    ) -> dict:
+        """Get OHLCV price of a pair (V3).
+
+        :param address:         The address of the pair.
+        :param type_in_time:    The candle time frame: ``1s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
+        :param time_from:       Start time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param time_to:         End time as a Unix timestamp in seconds. Range mode needs both ``time_from`` and ``time_to``; count mode needs exactly one of them.
+        :param mode:            ``range`` (candles between ``time_from`` and ``time_to``) or ``count`` (up to ``count_limit`` candles from one time bound). The server default applies when omitted.
+        :param count_limit:     Maximum number of candles, used with ``mode="count"``. The server default applies when omitted.
+        :param padding:         Pad empty candles. The server default applies when omitted.
+        :param outlier:         ``True`` applies Birdeye outlier filtering; ``False`` returns raw candles. The server default applies when omitted.
+        :param inversion:       Invert base and quote of the pair. The server default applies when omitted.
+        """
+        params: dict[str, object] = {
+            "address": address,
+            "type": type_in_time,
+        }
+        optional = {
+            "time_from": time_from,
+            "time_to": time_to,
+            "mode": mode,
+            "count_limit": count_limit,
+            "padding": padding,
+            "outlier": outlier,
+            "inversion": inversion,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_PAIR_V3, **request)
+
+        return cast(dict, response)
+
+    def ohlcv_base_quote(
+        self,
+        *,
+        base_address: str,
+        quote_address: str,
+        type_in_time: str,
+        time_from: int,
+        time_to: int,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get OHLCV price of a base token quoted in another token.
+
+        :param base_address:    The address of the base token.
+        :param quote_address:   The address of the quote token.
+        :param type_in_time:    The candle time frame: ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1H``, ``2H``, ``4H``, ``6H``, ``8H``, ``12H``, ``1D``, ``3D``, ``1W`` or ``1M``.
+        :param time_from:       Specify the start time using Unix timestamps in seconds
+        :param time_to:         Specify the end time using Unix timestamps in seconds
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
+        """
+        params = {
+            "base_address": base_address,
+            "quote_address": quote_address,
+            "type": type_in_time,
+            "time_from": time_from,
+            "time_to": time_to,
+        }
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_OHLCV_BASE_QUOTE, **request)
 
         return cast(dict, response)
 
@@ -365,5 +498,35 @@ class DeFi:
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.DEFI_VOLUME_SINGLE, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def volume_price_multiple(
+        self,
+        *,
+        addresses: list | str,
+        type_in_time: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get volume and price of multiple tokens in a single API call.
+
+        :param addresses:       The addresses of the tokens, as a list or a comma-separated string.
+        :param type_in_time:    The time frame: ``1h``, ``2h``, ``4h``, ``8h`` or ``24h``. The server default applies when omitted.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw``, ``scaled`` or ``both``. The server default applies when omitted.
+        """
+        body = {"list_address": addresses}
+        params = {}
+
+        if type_in_time is not None:
+            body["type"] = type_in_time
+
+        if ui_amount_mode is not None:
+            params["ui_amount_mode"] = ui_amount_mode
+
+        request: BirdEyeRequestParams = {"json": body, "params": params}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.DEFI_VOLUME_MULTIPLE, **request
+        )
 
         return cast(dict, response)
