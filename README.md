@@ -69,7 +69,7 @@ If the tag does not match the version in `pyproject.toml`, the `build` job fails
 
 One-time setup:
 - On pypi.org, open the `birdeye-py` project, go to Publishing, and add a GitHub trusted publisher with owner `nickatnight`, repository `birdeye-py`, workflow `main.yml`, and environment `pypi`.
-- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. Without the rule, anyone with write access can publish from a branch by editing the workflow. The "Required reviewers" setting is optional.
+- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. The rule blocks publishing from branches. Anyone who can push a tag can still publish, so if others have write access, turn on "Required reviewers" for the environment or add a tag ruleset that limits who can create tags.
 
 ---
 
