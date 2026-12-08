@@ -58,8 +58,10 @@ Pushing a tag publishes the package to PyPI. In [main.yml](.github/workflows/mai
    ```sh
    $ uv version 0.0.12
    ```
-2. Tag the merged commit with the bare version, without a `v` prefix, and push the tag:
+2. Pull `main` so you tag the merged commit. Tag it with the bare version, without a `v` prefix, and push the tag:
    ```sh
+   $ git checkout main
+   $ git pull
    $ git tag 0.0.12
    $ git push origin 0.0.12
    ```
