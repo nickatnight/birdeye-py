@@ -1,22 +1,20 @@
 all:
 
-black:
-	@echo "Running black"
-	uv run black .
-
-isort:
-	@echo "Running isort"
-	uv run isort .
+format:
+	@echo "Fixing lint and formatting with ruff"
+	uv run ruff check --fix
+	uv run ruff format
 
 ruff:
 	@echo "Running ruff"
+	uv run ruff format --check
 	uv run ruff check
 
 mypy:
 	@echo "Running mypy"
 	uv run mypy .
 
-lint-all: black isort ruff mypy
+lint-all: ruff mypy
 
 test:
 	@echo "Running tests"
