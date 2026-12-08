@@ -14,6 +14,8 @@ jobs:
   unit-tests:
     name: ci
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       UV_PYTHON: ${{ matrix.python-version }}
     strategy:
