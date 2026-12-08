@@ -51,6 +51,26 @@ client.defi.price(
 ## Documentation
 See the [full documentation](https://birdeye-py.readthedocs.io/en/stable/) or the [Birdeye API docs](https://data.birdeye.so/docs/getting-started).
 
+## Releasing
+Pushing a tag publishes the package to PyPI. The `publish` job in [main.yml](.github/workflows/main.yml) waits for the test matrix, builds the sdist and wheel with `uv build`, and uploads them with PyPI Trusted Publishing. No PyPI API token is stored in the repo.
+
+1. Bump the version and merge the change to `main`. `uv version` updates both `pyproject.toml` and `uv.lock`:
+   ```sh
+   $ uv version 0.0.12
+   ```
+2. Tag the merged commit with the bare version, without a `v` prefix, and push the tag:
+   ```sh
+   $ git tag 0.0.12
+   $ git push origin 0.0.12
+   ```
+3. In the Actions tab, check that the `publish` job passed and that the new version is on [PyPI](https://pypi.org/project/birdeye-py/). The `create-release` job runs on its own, so a GitHub Release can appear even when the upload failed.
+
+If the tag does not match `project.version`, the `publish` job fails before it builds or uploads anything.
+
+One-time setup:
+- On pypi.org, open the `birdeye-py` project, go to Publishing, and add a GitHub trusted publisher with owner `nickatnight`, repository `birdeye-py`, workflow `main.yml`, and environment `pypi`.
+- In the GitHub repo settings, create an environment named `pypi`. In the "Deployment branches" dropdown, choose "Selected branches and tags", then add a rule with ref type Tag and a pattern such as `*`. Without the rule, anyone with write access can publish from a branch by editing the workflow. Required reviewers are optional.
+
 ---
 
 If you would like to support development efforts, tips are greatly appreciated. SOL wallet address: HKmUpKBCcZGVX8RqLRcKyjYuY23hQHwnFSHXzdon4pCH
