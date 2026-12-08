@@ -32,7 +32,7 @@ The project uses ``pytest`` for testing. To run the test suite, use the followin
 Linting
 -------
 
-The project uses ruff for formatting, linting and import sorting, and mypy for type checks. To run the same checks as CI, use the following command. It reports problems without changing any files:
+The project uses mypy for type checks and ruff for formatting, linting and import sorting. To run the same checks as the GitHub Actions workflow without changing any files, use the following command:
 
 .. code-block:: bash
 
