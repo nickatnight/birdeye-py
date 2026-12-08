@@ -157,6 +157,44 @@ APIs
         addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"]
     )
 
+    # Liquidity endpoints are Solana only. The client sends its own x-chain header, so build it with chain="solana" (the default).
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-pair
+    client.defi.liquidity_ohlc_pair(
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
+        time=1732398961,
+        direction="back",
+        count=100
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token
+    client.defi.liquidity_ohlc_token(
+        address="So11111111111111111111111111111111111111112",
+        resolution="1h"
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-token
+    client.defi.liquidity_history_token(
+        address="So11111111111111111111111111111111111111112",
+        resolution="1D",
+        count=30
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair
+    # Pass unix_time or block_number, not both.
+    client.defi.liquidity_history_pair(
+        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
+        unix_time=1732398961,
+        step=3600,
+        skip_empty=True,
+        count=24
+    )
+
+    # https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token
+    client.defi.liquidity_latest_token(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"]
+    )
+
     # TOKEN
 
     # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-tokenlist

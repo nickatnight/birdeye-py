@@ -599,7 +599,7 @@ class DeFi:
         direction: Optional[str] = None,
         count: Optional[int] = None,
     ) -> dict:
-        """Solana only. Get liquidity snapshots of a token, taken from the open of each liquidity candle.
+        """Solana only. Get liquidity snapshots of a token, one per liquidity candle.
 
         :param address:     The address of the token.
         :param resolution:  Candle size: ``1m``, ``5m``, ``15m``, ``30m``, ``1h``, ``4h`` or ``1D``. The server default is ``1m``.
