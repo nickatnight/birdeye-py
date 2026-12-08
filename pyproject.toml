@@ -1,6 +1,6 @@
 [project]
 name = "birdeye-py"
-version = "0.0.12"
+version = "0.0.13"
 description = "Python wrapper for birdeye.so api"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -29,7 +29,9 @@ Issues = "https://github.com/nickatnight/birdeye-py/issues"
 
 [tool.uv]
 required-version = ">=0.12.23"
-dev-dependencies = [
+
+[dependency-groups]
+dev = [
     "pytest==8.3.3",
     "pytest-cov==6.0.0",
     "ruff==0.17.6",
