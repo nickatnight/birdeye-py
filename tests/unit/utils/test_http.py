@@ -82,9 +82,9 @@ def test_client_post_forwards_json_body_and_params(mocker: MagicMock) -> None:
     mock_post.assert_called_once_with("p", json={"a": [1]}, params={"q": 1})
 
 
-def test_client_per_call_headers_apply_to_that_request_only(
-    mocker: MagicMock,
-) -> None:
+@pytest.fixture
+def sent_requests(mocker: MagicMock) -> list[requests.PreparedRequest]:
+    """Capture every request at the transport layer and answer 200 OK."""
     sent: list[requests.PreparedRequest] = []
 
     def fake_adapter_send(
@@ -97,17 +97,42 @@ def test_client_per_call_headers_apply_to_that_request_only(
         return response
 
     mocker.patch.object(HTTPAdapter, "send", side_effect=fake_adapter_send)
+    return sent
+
+
+def test_client_per_call_headers_apply_to_that_request_only(
+    sent_requests: list[requests.PreparedRequest],
+) -> None:
     client = RequestsClient(
         base_url="https://x", headers={"x-chain": "solana", "X-API-KEY": "k"}
     )
+    session_headers_before = dict(client.s.headers)
 
     client.send("/a", headers={"x-test": "1"})
     client.send("/b")
 
-    first, second = sent
+    first, second = sent_requests
     assert first.headers["x-test"] == "1"
     assert first.headers["Content-Type"] == "application/json"
     assert first.headers["X-API-KEY"] == "k"
     assert first.headers["x-chain"] == "solana"
     assert "x-test" not in second.headers
-    assert "x-test" not in client.s.headers
+    assert dict(client.s.headers) == session_headers_before
+
+
+def test_client_per_call_header_overrides_session_default_for_that_request_only(
+    sent_requests: list[requests.PreparedRequest],
+) -> None:
+    client = RequestsClient(
+        base_url="https://x", headers={"x-chain": "solana", "X-API-KEY": "k"}
+    )
+    session_headers_before = dict(client.s.headers)
+
+    client.send("/a", headers={"x-chain": "ethereum"})
+    client.send("/b")
+
+    first, second = sent_requests
+    assert first.headers["x-chain"] == "ethereum"
+    assert second.headers["x-chain"] == "solana"
+    assert client.s.headers["x-chain"] == "solana"
+    assert dict(client.s.headers) == session_headers_before
