@@ -5,6 +5,7 @@ from birdeyepy.utils import (
     BirdEyeChainEnum,
     BirdEyeRequestParams,
     IHttp,
+    as_api_args,
 )
 
 
@@ -150,6 +151,47 @@ class Wallet:
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(
             method="POST", path=BirdEyeApiUrls.WALLET_TRANSACTION_SIMULATION, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def current_net_worth(
+        self,
+        *,
+        wallet: str,
+        sort_type: str,
+        filter_value: Optional[float] = None,
+        sort_by: Optional[str] = None,
+        flags: Optional[str | list[str]] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> dict:
+        """Get the current net worth of a wallet and the value of each token it holds.
+
+        Chains: solana, robinhood. On Robinhood, values the API can't price are ``null``.
+
+        :param wallet:          The address of the wallet.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param filter_value:    Minimum USD value of a token to include it.
+        :param sort_by:         ``value``, the server default.
+        :param flags:           ``include_low_liquidity``, as a list or a comma-separated string. By default tokens with under $100 liquidity are left out.
+        :param limit:           1 to 100. The server default is 20.
+        :param offset:          0 to 10000.
+        """
+        params: dict[str, object] = {"wallet": wallet, "sort_type": sort_type}
+        optional = {
+            "filter_value": filter_value,
+            "sort_by": sort_by,
+            "flags": flags,
+            "limit": limit,
+            "offset": offset,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(
+            path=BirdEyeApiUrls.WALLET_CURRENT_NET_WORTH, **request
         )
 
         return cast(dict, response)

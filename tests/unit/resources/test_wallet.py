@@ -149,3 +149,43 @@ def test_wallet_transaction_history_sends_ui_amount_mode() -> None:
         params={"wallet": "test", "limit": 100, "ui_amount_mode": "raw"},
         headers={"x-chain": "solana"},
     )
+
+
+def test_wallet_current_net_worth_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.current_net_worth(wallet="w", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/current-net-worth",
+        params={"wallet": "w", "sort_type": "desc"},
+    )
+
+
+def test_wallet_current_net_worth_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.current_net_worth(
+        wallet="w",
+        sort_type="asc",
+        filter_value=1.5,
+        sort_by="value",
+        flags=["include_low_liquidity", "x"],
+        limit=50,
+        offset=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/current-net-worth",
+        params={
+            "wallet": "w",
+            "sort_type": "asc",
+            "filter_value": 1.5,
+            "sort_by": "value",
+            "flags": "include_low_liquidity,x",
+            "limit": 50,
+            "offset": 100,
+        },
+    )
