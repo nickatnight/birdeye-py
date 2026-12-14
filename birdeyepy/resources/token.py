@@ -791,3 +791,60 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3_SCROLL, **request)
 
         return cast(dict, response)
+
+    @as_api_args
+    def meme_list(
+        self,
+        *,
+        sort_by: str,
+        sort_type: str,
+        source: Optional[str] = None,
+        creator: Optional[str] = None,
+        platform_id: Optional[str] = None,
+        graduated: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of meme tokens.
+
+        Chains: solana, bsc, monad, robinhood.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_progress_percent=80`` or ``max_creation_time=1700000000``. The fields are
+        ``progress_percent``, ``graduated_time``, ``creation_time`` and every
+        :meth:`list_v3` filter field. Most token-list fields take only one of the two bounds;
+        see https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list for the full
+        list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         ``progress_percent``, ``graduated_time``, ``creation_time``, or any
+                                :meth:`list_v3` ``sort_by`` value.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param source:          ``all``, ``pump_dot_fun``, ``moonshot``, ``raydium_launchlab``,
+                                ``meteora_dynamic_bonding_curve``, ``four.meme``, ``nad.fun``,
+                                ``flap``, ``something``, ``lfj_token_mill``, ``ponsv2``,
+                                ``long.xyz`` or ``bankr``. The server default is ``all``.
+        :param creator:         The creator of the meme token.
+        :param platform_id:     The program address of the meme platform.
+        :param graduated:       Filter by whether the meme token has graduated.
+        :param offset:          0 to 10000. ``offset + limit`` must not exceed 10000.
+        :param limit:           1 to 100.
+        """
+        _check_range_filters("meme_list", filters)
+
+        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
+        optional = {
+            "source": source,
+            "creator": creator,
+            "platform_id": platform_id,
+            "graduated": graduated,
+            "offset": offset,
+            "limit": limit,
+            **filters,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_MEME_LIST, **request)
+
+        return cast(dict, response)

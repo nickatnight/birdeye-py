@@ -905,3 +905,80 @@ def test_token_list_v3_scroll_rejects_a_filter_without_min_or_max_prefix() -> No
         client.list_v3_scroll(sort_by="liquidity", sort_type="desc", offset=10)
 
     mock_http.send.assert_not_called()
+
+
+def test_token_meme_list_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(sort_by="progress_percent", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={"sort_by": "progress_percent", "sort_type": "desc"},
+    )
+
+
+def test_token_meme_list_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(
+        sort_by="creation_time",
+        sort_type="asc",
+        source="pump_dot_fun",
+        creator="creator-address",
+        platform_id="platform-program",
+        graduated=True,
+        offset=20,
+        limit=10,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={
+            "sort_by": "creation_time",
+            "sort_type": "asc",
+            "source": "pump_dot_fun",
+            "creator": "creator-address",
+            "platform_id": "platform-program",
+            "graduated": "true",
+            "offset": 20,
+            "limit": 10,
+        },
+    )
+
+
+def test_token_meme_list_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(
+        sort_by="progress_percent",
+        sort_type="desc",
+        min_progress_percent=80,
+        max_creation_time=1_700_000_000,
+        min_liquidity=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={
+            "sort_by": "progress_percent",
+            "sort_type": "desc",
+            "min_progress_percent": 80,
+            "max_creation_time": 1_700_000_000,
+        },
+    )
+
+
+def test_token_meme_list_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.meme_list(
+            sort_by="progress_percent", sort_type="desc", source_name="all"
+        )
+
+    mock_http.send.assert_not_called()
