@@ -354,7 +354,7 @@ APIs
     client.token.holder_batch(
         token_address="So11111111111111111111111111111111111111112",
         wallets=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "2fgUSSpZFi8PjyhbrETSeLutJpFsuCfWsk2H6gb3Reye"]
-    )  # can also use a comma separated string; it is sent as a JSON list
+    )  # can also use a comma separated string
 
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile
     client.token.holder_profile(token_address="J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A")
@@ -397,8 +397,8 @@ APIs
     client.token.holder_chart(
         token_address="So11111111111111111111111111111111111111112",
         chart_type="1d",
-        from_time=1782864000,  # sent as from
-        to_time=1785369600  # sent as to
+        from_time=1782864000,
+        to_time=1785369600
     )
 
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-chart-tag-holdings
