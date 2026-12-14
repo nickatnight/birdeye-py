@@ -362,8 +362,7 @@ APIs
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions
     client.token.holder_positions(
         token_address="J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A",
-        labels=["sniper", "smart_trader"],
-        limit=50
+        labels=["sniper", "smart_trader"]
     )
 
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-first-buyers
@@ -373,7 +372,6 @@ APIs
     client.token.wallet_tags_tracker(
         token_address="9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
         time_from=1782864000,
-        time_frame="1D",
         tags=["dev", "sniper"]
     )
 
@@ -404,7 +402,7 @@ APIs
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-chart-tag-holdings
     client.token.tag_holdings_chart(
         token_address="So11111111111111111111111111111111111111112",
-        tag_type="bundler,sniper"
+        tag_type="sniper"
     )
 
     # TRADER
