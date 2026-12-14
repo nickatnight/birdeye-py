@@ -313,6 +313,43 @@ APIs
         time_frame="7d"
     )
 
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list
+    client.token.list_v3(
+        sort_by="liquidity",
+        sort_type="desc",
+        min_liquidity=100_000,
+        max_market_cap=50_000_000
+    )
+
+    # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
+    page = client.token.list_v3_scroll(sort_by="liquidity", sort_type="desc", min_holder=1000)
+    # Next batch: pass only the cursor from the previous response (1 scroll_id per 30 seconds).
+    client.token.list_v3_scroll(scroll_id=page["data"]["next_scroll_id"])
+
+    # https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list
+    client.token.meme_list(
+        sort_by="progress_percent",
+        sort_type="desc",
+        source="pump_dot_fun",
+        graduated=False,
+        min_progress_percent=80
+    )
+
+    # https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-detail-single
+    client.token.meme_detail_single(address="HHuLN58RAJoyNxwYte8NdEyV7dhQzDCLXDmTraHspump")
+
+    # https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-single
+    client.token.fee_single(
+        address="So11111111111111111111111111111111111111112",
+        interval=["alltime", "24h"]
+    )
+
+    # https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-multiple
+    client.token.fee_multiple(
+        addresses=["So11111111111111111111111111111111111111112", "Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"],
+        interval="24h"
+    )
+
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers

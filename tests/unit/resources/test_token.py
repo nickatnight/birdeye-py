@@ -693,3 +693,304 @@ def test_token_all_time_trades_multiple_sends_every_optional_param() -> None:
         path="defi/v3/all-time/trades/multiple",
         params={"list_address": "a,b", "time_frame": "1y", "ui_amount_mode": "raw"},
     )
+
+
+def test_token_fee_single_sends_solana_chain_header() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_single(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/single",
+        params={"address": "test"},
+        headers={"x-chain": "solana"},
+    )
+
+
+@pytest.mark.parametrize("interval", [["24h", "1h"], "24h,1h"])
+def test_token_fee_single_sends_every_optional_param(
+    interval: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_single(address="test", interval=interval)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/single",
+        params={"address": "test", "interval": "24h,1h"},
+        headers={"x-chain": "solana"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_fee_multiple_sends_solana_chain_header(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/multiple",
+        params={"list_address": "a,b"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_fee_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_multiple(addresses=["a", "b"], interval=["alltime", "5m"])
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/multiple",
+        params={"list_address": "a,b", "interval": "alltime,5m"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_meme_detail_single_sends_address_without_chain_header() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_detail_single(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/detail/single",
+        params={"address": "test"},
+    )
+
+
+def test_token_list_v3_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(sort_by="liquidity", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={"sort_by": "liquidity", "sort_type": "desc"},
+    )
+
+
+def test_token_list_v3_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(
+        sort_by="market_cap",
+        sort_type="asc",
+        platform_name="pump.fun",
+        offset=100,
+        limit=50,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={
+            "sort_by": "market_cap",
+            "sort_type": "asc",
+            "platform_name": "pump.fun",
+            "offset": 100,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_list_v3_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(
+        sort_by="liquidity",
+        sort_type="desc",
+        min_liquidity=1000,
+        max_market_cap=5_000_000.5,
+        min_holder=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={
+            "sort_by": "liquidity",
+            "sort_type": "desc",
+            "min_liquidity": 1000,
+            "max_market_cap": 5_000_000.5,
+        },
+    )
+
+
+def test_token_list_v3_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.list_v3(sort_by="liquidity", sort_type="desc", platfrom_name="x")
+
+    mock_http.send.assert_not_called()
+
+
+def test_token_list_v3_scroll_sends_no_params_without_args() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll()
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={},
+    )
+
+
+def test_token_list_v3_scroll_follow_up_sends_only_scroll_id() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(scroll_id="abc123")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={"scroll_id": "abc123"},
+    )
+
+
+def test_token_list_v3_scroll_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(
+        sort_by="holder",
+        sort_type="asc",
+        platform_name="moonshot",
+        limit=5000,
+        scroll_id="abc123",
+        ui_amount_mode="scaled",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={
+            "sort_by": "holder",
+            "sort_type": "asc",
+            "platform_name": "moonshot",
+            "limit": 5000,
+            "scroll_id": "abc123",
+            "ui_amount_mode": "scaled",
+        },
+    )
+
+
+def test_token_list_v3_scroll_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(
+        sort_by="liquidity",
+        sort_type="desc",
+        min_volume_24h_usd=250.5,
+        max_fdv=1_000_000,
+        min_holder=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={
+            "sort_by": "liquidity",
+            "sort_type": "desc",
+            "min_volume_24h_usd": 250.5,
+            "max_fdv": 1_000_000,
+        },
+    )
+
+
+def test_token_list_v3_scroll_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.list_v3_scroll(sort_by="liquidity", sort_type="desc", offset=10)
+
+    mock_http.send.assert_not_called()
+
+
+def test_token_meme_list_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(sort_by="progress_percent", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={"sort_by": "progress_percent", "sort_type": "desc"},
+    )
+
+
+def test_token_meme_list_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(
+        sort_by="creation_time",
+        sort_type="asc",
+        source="pump_dot_fun",
+        creator="creator-address",
+        platform_id="platform-program",
+        graduated=True,
+        offset=20,
+        limit=10,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={
+            "sort_by": "creation_time",
+            "sort_type": "asc",
+            "source": "pump_dot_fun",
+            "creator": "creator-address",
+            "platform_id": "platform-program",
+            "graduated": "true",
+            "offset": 20,
+            "limit": 10,
+        },
+    )
+
+
+def test_token_meme_list_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_list(
+        sort_by="progress_percent",
+        sort_type="desc",
+        min_progress_percent=80,
+        max_creation_time=1_700_000_000,
+        min_liquidity=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/list",
+        params={
+            "sort_by": "progress_percent",
+            "sort_type": "desc",
+            "min_progress_percent": 80,
+            "max_creation_time": 1_700_000_000,
+        },
+    )
+
+
+def test_token_meme_list_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.meme_list(
+            sort_by="progress_percent", sort_type="desc", source_name="all"
+        )
+
+    mock_http.send.assert_not_called()

@@ -9,6 +9,12 @@ from birdeyepy.utils import (
 )
 
 
+def _reject_non_range_kwargs(method: str, filters: dict[str, Optional[float]]) -> None:
+    unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
+    if unknown:
+        raise TypeError(f"{method}() got unexpected keyword arguments: {unknown}")
+
+
 class Token:
     def __init__(self, http: IHttp) -> None:
         self.http = http
@@ -608,5 +614,230 @@ class Token:
         response = self.http.send(
             method="POST", path=BirdEyeApiUrls.TOKEN_ALL_TIME_TRADES_MULTIPLE, **request
         )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def fee_single(
+        self, *, address: str, interval: Optional[str | list[str]] = None
+    ) -> dict:
+        """Solana only. Get the global fees paid on a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        :param interval:    Up to 3 of ``alltime``, ``24h``, ``8h``, ``4h``, ``2h``, ``1h``, ``30m``, ``15m``, ``5m``, ``1m``. A list or a comma-separated string.
+        """
+        params: dict[str, object] = {"address": address}
+
+        if interval is not None:
+            params["interval"] = interval
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FEE_SINGLE, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def fee_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        interval: Optional[str | list[str]] = None,
+    ) -> dict:
+        """Solana only. Get the global fees paid on multiple tokens.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param addresses:   The addresses of the tokens, as a list or a comma-separated string.
+        :param interval:    Up to 3 of ``alltime``, ``24h``, ``8h``, ``4h``, ``2h``, ``1h``, ``30m``, ``15m``, ``5m``, ``1m``. A list or a comma-separated string.
+        """
+        params = {"list_address": addresses}
+
+        if interval is not None:
+            params["interval"] = interval
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FEE_MULTIPLE, **request)
+
+        return cast(dict, response)
+
+    def meme_detail_single(self, *, address: str) -> dict:
+        """Get the details of a meme token.
+
+        Chains: solana, bsc, monad, robinhood.
+
+        :param address:     The address of the token.
+        """
+        request: BirdEyeRequestParams = {"params": {"address": address}}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_MEME_DETAIL_SINGLE, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def list_v3(
+        self,
+        *,
+        sort_by: str,
+        sort_type: str,
+        platform_name: Optional[str] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of tokens.
+
+        Chains: solana, base, bsc, ethereum, monad, fogo, mantle, hyperevm, megaeth, robinhood.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``. The fields are ``liquidity``,
+        ``market_cap``, ``fdv``, ``recent_listing_time``, ``last_trade_unix_time``, ``holder``,
+        ``global_fees_paid`` and the ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+        ``price_change_<tf>_percent`` and ``trade_<tf>_count`` families. Most fields take only one
+        of the two bounds; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list
+        for the full list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         ``liquidity``, ``market_cap``, ``fdv``, ``recent_listing_time``,
+                                ``last_trade_unix_time``, ``holder``, ``global_fees_paid``, or one of
+                                ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+                                ``price_change_<tf>_percent``, ``trade_<tf>_count``, where ``<tf>``
+                                is ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``,
+                                ``7d`` or ``30d``.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param platform_name:   Token creation platform, e.g. ``pump.fun``.
+        :param offset:          0 to 10000. ``offset + limit`` must not exceed 10000.
+        :param limit:           1 to 100.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        _reject_non_range_kwargs("list_v3", filters)
+
+        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
+        optional = {
+            "platform_name": platform_name,
+            "offset": offset,
+            "limit": limit,
+            "ui_amount_mode": ui_amount_mode,
+            **filters,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def list_v3_scroll(
+        self,
+        *,
+        sort_by: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        platform_name: Optional[str] = None,
+        limit: Optional[int] = None,
+        scroll_id: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of tokens in batches of up to 5000, using a scroll cursor.
+
+        Chains: solana, base, bsc, ethereum, monad, fogo, mantle, hyperevm, megaeth, robinhood.
+
+        Set the sort and filters on the first call. To fetch the next batch, pass only
+        ``scroll_id``, set to the ``next_scroll_id`` from the previous response. The API allows
+        one ``scroll_id`` per account per 30 seconds.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``, with the same fields as
+        :meth:`list_v3`; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
+        for the full list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         Any :meth:`list_v3` ``sort_by`` value. The server default is ``liquidity``.
+        :param sort_type:       ``asc`` or ``desc``. The server default is ``desc``.
+        :param platform_name:   Token creation platform, e.g. ``pump.fun``.
+        :param limit:           1 to 5000.
+        :param scroll_id:       The ``next_scroll_id`` returned by the previous scroll call.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        _reject_non_range_kwargs("list_v3_scroll", filters)
+
+        optional = {
+            "sort_by": sort_by,
+            "sort_type": sort_type,
+            "platform_name": platform_name,
+            "limit": limit,
+            "scroll_id": scroll_id,
+            "ui_amount_mode": ui_amount_mode,
+            **filters,
+        }
+        params = {k: v for k, v in optional.items() if v is not None}
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3_SCROLL, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def meme_list(
+        self,
+        *,
+        sort_by: str,
+        sort_type: str,
+        source: Optional[str] = None,
+        creator: Optional[str] = None,
+        platform_id: Optional[str] = None,
+        graduated: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of meme tokens.
+
+        Chains: solana, bsc, monad, robinhood.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_progress_percent=80`` or ``max_creation_time=1700000000``. The fields are
+        ``progress_percent``, ``graduated_time``, ``creation_time`` and every
+        :meth:`list_v3` filter field. Most token-list fields take only one of the two bounds;
+        see https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list for the full
+        list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         ``progress_percent``, ``graduated_time``, ``creation_time``, or any
+                                :meth:`list_v3` ``sort_by`` value.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param source:          ``all``, ``pump_dot_fun``, ``moonshot``, ``raydium_launchlab``,
+                                ``meteora_dynamic_bonding_curve``, ``four.meme``, ``nad.fun``,
+                                ``flap``, ``something``, ``lfj_token_mill``, ``ponsv2``,
+                                ``long.xyz`` or ``bankr``. The server default is ``all``.
+        :param creator:         The creator of the meme token.
+        :param platform_id:     The program address of the meme platform.
+        :param graduated:       Filter by whether the meme token has graduated.
+        :param offset:          0 to 10000. ``offset + limit`` must not exceed 10000.
+        :param limit:           1 to 100.
+        """
+        _reject_non_range_kwargs("meme_list", filters)
+
+        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
+        optional = {
+            "source": source,
+            "creator": creator,
+            "platform_id": platform_id,
+            "graduated": graduated,
+            "offset": offset,
+            "limit": limit,
+            **filters,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_MEME_LIST, **request)
 
         return cast(dict, response)
