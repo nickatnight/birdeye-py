@@ -1039,3 +1039,100 @@ def test_token_holder_batch_sends_every_optional_param() -> None:
         params={"ui_amount_mode": "scaled"},
         headers={"x-chain": "solana"},
     )
+
+
+def test_token_holder_profile_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_profile(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder-profile", params={"token_address": "tok"}
+    )
+
+
+def test_token_holder_profile_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_profile(
+        token_address="tok",
+        interval="1h",
+        ui_amount_mode="scaled",
+        include_zero_balance=True,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder-profile",
+        params={
+            "token_address": "tok",
+            "interval": "1h",
+            "ui_amount_mode": "scaled",
+            "include_zero_balance": "true",
+        },
+    )
+
+
+def test_token_holder_positions_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_positions(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder-positions", params={"token_address": "tok"}
+    )
+
+
+def test_token_holder_positions_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_positions(
+        token_address="tok",
+        labels=["sniper", "kol"],
+        sort_by="amount",
+        order_type="asc",
+        ui_amount_mode="raw",
+        include_zero_balance=True,
+        offset=10,
+        limit=50,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder-positions",
+        params={
+            "token_address": "tok",
+            "labels": "sniper,kol",
+            "sort_by": "amount",
+            "order_type": "asc",
+            "ui_amount_mode": "raw",
+            "include_zero_balance": "true",
+            "offset": 10,
+            "limit": 50,
+        },
+    )
+
+
+def test_token_first_buyers_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.first_buyers(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/first-buyers", params={"token_address": "tok"}
+    )
+
+
+def test_token_first_buyers_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.first_buyers(token_address="tok", offset=100, limit=100)
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/first-buyers",
+        params={"token_address": "tok", "offset": 100, "limit": 100},
+    )

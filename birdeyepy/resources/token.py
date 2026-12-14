@@ -873,3 +873,105 @@ class Token:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def holder_profile(
+        self,
+        *,
+        token_address: str,
+        interval: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        include_zero_balance: Optional[bool] = None,
+    ) -> dict:
+        """Get a holder summary of a token, broken down by holder tag.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` tags are computed, and amounts are raw.
+
+        :param token_address:           The address of the token.
+        :param interval:                ``1h``. The server default applies when omitted.
+        :param ui_amount_mode:          ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        :param include_zero_balance:    Include holders whose balance is now zero.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "interval": interval,
+            "ui_amount_mode": ui_amount_mode,
+            "include_zero_balance": include_zero_balance,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_PROFILE, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def holder_positions(
+        self,
+        *,
+        token_address: str,
+        labels: Optional[str | list[str]] = None,
+        sort_by: Optional[str] = None,
+        order_type: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        include_zero_balance: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Get a page of wallet positions in a token, filtered by holder tag.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` labels are computed, wallet addresses are EIP-55
+        checksummed, and amounts are raw.
+
+        :param token_address:           The address of the token.
+        :param labels:                  ``bundler``, ``sniper``, ``insider``, ``dev``, ``smart_trader``, ``kol`` or ``whales``. A list or a comma-separated string.
+        :param sort_by:                 ``amount``.
+        :param order_type:              ``asc`` or ``desc``.
+        :param ui_amount_mode:          ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        :param include_zero_balance:    Include holders whose balance is now zero.
+        :param offset:                  The offset.
+        :param limit:                   1 to 50.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "labels": labels,
+            "sort_by": sort_by,
+            "order_type": order_type,
+            "ui_amount_mode": ui_amount_mode,
+            "include_zero_balance": include_zero_balance,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_POSITIONS, **request)
+
+        return cast(dict, response)
+
+    def first_buyers(
+        self,
+        *,
+        token_address: str,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Get the earliest buyers of a token and whether they still hold, added or sold.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` tags are computed, and addresses are EIP-55 checksummed.
+
+        :param token_address:   The address of the token.
+        :param offset:          The offset. ``offset + limit`` must not exceed 1000.
+        :param limit:           1 to 100.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {"offset": offset, "limit": limit}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FIRST_BUYERS, **request)
+
+        return cast(dict, response)
