@@ -418,6 +418,43 @@ APIs
         token_address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
     )
 
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth
+    client.wallet.current_net_worth(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        sort_type="desc",
+    )
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple
+    client.wallet.net_worth_summary_multiple(
+        wallets=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "2fgUSSpZFi8PjyhbrETSeLutJpFsuCfWsk2H6gb3Reye"]
+    )  # can also use a comma separated string
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth
+    client.wallet.net_worth(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        sort_type="desc",
+        type_in_time="1h",
+        count=24,
+    )
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth-details
+    client.wallet.net_worth_details(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        sort_type="desc",
+        time="2025-07-30 02:00:00",
+    )
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded
+    client.wallet.first_funded(
+        wallets=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "2fgUSSpZFi8PjyhbrETSeLutJpFsuCfWsk2H6gb3Reye"]
+    )  # can also use a comma separated string
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-funded-by
+    client.wallet.funded_by(wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1")
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-leaderboard
+    client.wallet.leaderboard(sort_by="realized_pnl", interval="30d")
+
     # PAIR
 
     # https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-multiple
