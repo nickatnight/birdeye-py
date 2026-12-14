@@ -763,3 +763,74 @@ def test_token_meme_detail_single_sends_address_without_chain_header() -> None:
         path="defi/v3/token/meme/detail/single",
         params={"address": "test"},
     )
+
+
+def test_token_list_v3_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(sort_by="liquidity", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={"sort_by": "liquidity", "sort_type": "desc"},
+    )
+
+
+def test_token_list_v3_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(
+        sort_by="market_cap",
+        sort_type="asc",
+        platform_name="pump.fun",
+        offset=100,
+        limit=50,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={
+            "sort_by": "market_cap",
+            "sort_type": "asc",
+            "platform_name": "pump.fun",
+            "offset": 100,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_token_list_v3_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3(
+        sort_by="liquidity",
+        sort_type="desc",
+        min_liquidity=1000,
+        max_market_cap=5_000_000.5,
+        min_holder=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list",
+        params={
+            "sort_by": "liquidity",
+            "sort_type": "desc",
+            "min_liquidity": 1000,
+            "max_market_cap": 5_000_000.5,
+        },
+    )
+
+
+def test_token_list_v3_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.list_v3(sort_by="liquidity", sort_type="desc", platfrom_name="x")
+
+    mock_http.send.assert_not_called()

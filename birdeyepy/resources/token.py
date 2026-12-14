@@ -675,3 +675,58 @@ class Token:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def list_v3(
+        self,
+        *,
+        sort_by: str,
+        sort_type: str,
+        platform_name: Optional[str] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of tokens.
+
+        Chains: solana, base, bsc, ethereum, monad, fogo, mantle, hyperevm, megaeth, robinhood.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``. The fields are ``liquidity``,
+        ``market_cap``, ``fdv``, ``recent_listing_time``, ``last_trade_unix_time``, ``holder``,
+        ``global_fees_paid`` and the ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+        ``price_change_<tf>_percent`` and ``trade_<tf>_count`` families. Most fields take only one
+        of the two bounds; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list
+        for the full list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         ``liquidity``, ``market_cap``, ``fdv``, ``recent_listing_time``,
+                                ``last_trade_unix_time``, ``holder``, ``global_fees_paid``, or one of
+                                ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+                                ``price_change_<tf>_percent``, ``trade_<tf>_count``, where ``<tf>``
+                                is ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``,
+                                ``7d`` or ``30d``.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param platform_name:   Token creation platform, e.g. ``pump.fun``.
+        :param offset:          0 to 10000. ``offset + limit`` must not exceed 10000.
+        :param limit:           1 to 100.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
+        if unknown:
+            raise TypeError(f"list_v3() got unexpected keyword arguments: {unknown}")
+
+        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
+        optional = {
+            "platform_name": platform_name,
+            "offset": offset,
+            "limit": limit,
+            "ui_amount_mode": ui_amount_mode,
+            **filters,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3, **request)
+
+        return cast(dict, response)
