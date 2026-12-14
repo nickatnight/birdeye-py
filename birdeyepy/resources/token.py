@@ -610,3 +610,54 @@ class Token:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def fee_single(
+        self, *, address: str, interval: Optional[str | list[str]] = None
+    ) -> dict:
+        """Solana only. Get the global fees paid on a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param address:     The address of the token.
+        :param interval:    Up to 3 of ``alltime``, ``24h``, ``8h``, ``4h``, ``2h``, ``1h``, ``30m``, ``15m``, ``5m``, ``1m``. A list or a comma-separated string.
+        """
+        params: dict[str, object] = {"address": address}
+
+        if interval is not None:
+            params["interval"] = interval
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FEE_SINGLE, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def fee_multiple(
+        self,
+        *,
+        addresses: str | list[str],
+        interval: Optional[str | list[str]] = None,
+    ) -> dict:
+        """Solana only. Get the global fees paid on multiple tokens.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param addresses:   The addresses of the tokens, as a list or a comma-separated string.
+        :param interval:    Up to 3 of ``alltime``, ``24h``, ``8h``, ``4h``, ``2h``, ``1h``, ``30m``, ``15m``, ``5m``, ``1m``. A list or a comma-separated string.
+        """
+        params = {"list_address": addresses}
+
+        if interval is not None:
+            params["interval"] = interval
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FEE_MULTIPLE, **request)
+
+        return cast(dict, response)

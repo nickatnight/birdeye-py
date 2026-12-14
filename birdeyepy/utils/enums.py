@@ -60,6 +60,8 @@ class BirdEyeApiUrls:
     TOKEN_EXIT_LIQUIDITY_MULTIPLE = "defi/v3/token/exit-liquidity/multiple"
     TOKEN_ALL_TIME_TRADES_SINGLE = "defi/v3/all-time/trades/single"
     TOKEN_ALL_TIME_TRADES_MULTIPLE = "defi/v3/all-time/trades/multiple"
+    TOKEN_FEE_SINGLE = "defi/v3/token/fee/single"
+    TOKEN_FEE_MULTIPLE = "defi/v3/token/fee/multiple"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

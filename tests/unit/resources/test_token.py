@@ -693,3 +693,61 @@ def test_token_all_time_trades_multiple_sends_every_optional_param() -> None:
         path="defi/v3/all-time/trades/multiple",
         params={"list_address": "a,b", "time_frame": "1y", "ui_amount_mode": "raw"},
     )
+
+
+def test_token_fee_single_sends_solana_chain_header() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_single(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/single",
+        params={"address": "test"},
+        headers={"x-chain": "solana"},
+    )
+
+
+@pytest.mark.parametrize("interval", [["24h", "1h"], "24h,1h"])
+def test_token_fee_single_sends_every_optional_param(
+    interval: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_single(address="test", interval=interval)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/single",
+        params={"address": "test", "interval": "24h,1h"},
+        headers={"x-chain": "solana"},
+    )
+
+
+@pytest.mark.parametrize("addresses", [["a", "b"], "a,b"])
+def test_token_fee_multiple_sends_solana_chain_header(
+    addresses: str | list[str],
+) -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_multiple(addresses=addresses)
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/multiple",
+        params={"list_address": "a,b"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_fee_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.fee_multiple(addresses=["a", "b"], interval=["alltime", "5m"])
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/fee/multiple",
+        params={"list_address": "a,b", "interval": "alltime,5m"},
+        headers={"x-chain": "solana"},
+    )
