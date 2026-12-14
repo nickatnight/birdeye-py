@@ -326,3 +326,83 @@ class Wallet:
         )
 
         return cast(dict, response)
+
+    def funded_by(self, *, wallet: str) -> dict:
+        """Solana only. Get the earliest native SOL funders of a wallet.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallet:      The address of the wallet.
+        """
+        request: BirdEyeRequestParams = {
+            "params": {"wallet": wallet},
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_FUNDED_BY, **request)
+
+        return cast(dict, response)
+
+    def leaderboard(
+        self,
+        *,
+        from_value: Optional[float] = None,
+        to_value: Optional[float] = None,
+        sort_by: Optional[str] = None,
+        interval: Optional[str] = None,
+        pnl_method: Optional[str] = None,
+        min_trade: Optional[int] = None,
+        max_trade: Optional[int] = None,
+        min_volume_usd: Optional[float] = None,
+        max_volume_usd: Optional[float] = None,
+        min_realized_pnl: Optional[float] = None,
+        max_realized_pnl: Optional[float] = None,
+        min_unrealized_pnl: Optional[float] = None,
+        max_unrealized_pnl: Optional[float] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get a leaderboard of wallets ranked by net worth, trading or PnL.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param from_value:          Minimum wallet net worth in USD, at least 100000 (the server default).
+        :param to_value:            Maximum wallet net worth in USD, at least 100000 and above ``from_value``.
+        :param sort_by:             ``total_value`` (the server default), ``trade_count``, ``volume_usd``, ``realized_pnl`` or ``unrealized_pnl``.
+        :param interval:            ``30m``, ``1h``, ``2h``, ``4h``, ``6h``, ``8h``, ``12h``, ``24h``, ``2d``, ``3d``, ``7d`` (the server default), ``14d``, ``30d``, ``60d``, ``90d`` or ``all_time``.
+        :param pnl_method:          ``net_cash`` (the server default) or ``wac``.
+        :param min_trade:           Minimum number of trades in ``interval``.
+        :param max_trade:           Maximum number of trades in ``interval``.
+        :param min_volume_usd:      Minimum trading volume in USD.
+        :param max_volume_usd:      Maximum trading volume in USD.
+        :param min_realized_pnl:    Minimum realized PnL in USD.
+        :param max_realized_pnl:    Maximum realized PnL in USD.
+        :param min_unrealized_pnl:  Minimum unrealized PnL in USD.
+        :param max_unrealized_pnl:  Maximum unrealized PnL in USD.
+        :param limit:               1 to 100. The server default is 20.
+        :param offset:              0 to 10000.
+        """
+        optional = {
+            "from_value": from_value,
+            "to_value": to_value,
+            "sort_by": sort_by,
+            "interval": interval,
+            "pnl_method": pnl_method,
+            "min_trade": min_trade,
+            "max_trade": max_trade,
+            "min_volume_usd": min_volume_usd,
+            "max_volume_usd": max_volume_usd,
+            "min_realized_pnl": min_realized_pnl,
+            "max_realized_pnl": max_realized_pnl,
+            "min_unrealized_pnl": min_unrealized_pnl,
+            "max_unrealized_pnl": max_unrealized_pnl,
+            "limit": limit,
+            "offset": offset,
+        }
+
+        request: BirdEyeRequestParams = {
+            "params": {k: v for k, v in optional.items() if v is not None},
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_LEADERBOARD, **request)
+
+        return cast(dict, response)

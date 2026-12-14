@@ -343,3 +343,74 @@ def test_wallet_first_funded_splits_comma_separated_wallets() -> None:
         json={"wallets": ["w1", "w2"]},
         headers={"x-chain": "solana"},
     )
+
+
+def test_wallet_funded_by_sends_wallet() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.funded_by(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/funded-by",
+        params={"wallet": "w"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_leaderboard_sends_no_params_by_default() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.leaderboard()
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/leaderboard",
+        params={},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_leaderboard_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.leaderboard(
+        from_value=200000.0,
+        to_value=500000.0,
+        sort_by="realized_pnl",
+        interval="30d",
+        pnl_method="wac",
+        min_trade=1,
+        max_trade=1000,
+        min_volume_usd=10.0,
+        max_volume_usd=1e6,
+        min_realized_pnl=-5.0,
+        max_realized_pnl=5e5,
+        min_unrealized_pnl=-6.0,
+        max_unrealized_pnl=6e5,
+        limit=50,
+        offset=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/leaderboard",
+        params={
+            "from_value": 200000.0,
+            "to_value": 500000.0,
+            "sort_by": "realized_pnl",
+            "interval": "30d",
+            "pnl_method": "wac",
+            "min_trade": 1,
+            "max_trade": 1000,
+            "min_volume_usd": 10.0,
+            "max_volume_usd": 1e6,
+            "min_realized_pnl": -5.0,
+            "max_realized_pnl": 5e5,
+            "min_unrealized_pnl": -6.0,
+            "max_unrealized_pnl": 6e5,
+            "limit": 50,
+            "offset": 100,
+        },
+        headers={"x-chain": "solana"},
+    )
