@@ -70,6 +70,8 @@ class BirdEyeApiUrls:
     TOKEN_HOLDER_PROFILE = "token/v1/holder-profile"
     TOKEN_HOLDER_POSITIONS = "token/v1/holder-positions"
     TOKEN_FIRST_BUYERS = "token/v1/first-buyers"
+    TOKEN_WALLET_TAGS_TRACKER = "token/v1/wallet-tags-tracker"
+    TOKEN_WALLET_TAGS_TRACKER_DETAILS = "token/v1/wallet-tags-tracker/details"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

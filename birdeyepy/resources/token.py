@@ -975,3 +975,106 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_FIRST_BUYERS, **request)
 
         return cast(dict, response)
+
+    @as_api_args
+    def wallet_tags_tracker(
+        self,
+        *,
+        token_address: str,
+        time_from: int,
+        time_to: Optional[int] = None,
+        time_frame: Optional[str] = None,
+        tags: Optional[str | list[str]] = None,
+        top_10_holder: Optional[bool] = None,
+        include_tag_combinations: Optional[bool] = None,
+    ) -> dict:
+        """Solana only. Get buy and sell activity of tagged wallets in a token, bucketed by time.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:               The address of the token.
+        :param time_from:                   Start of the range, as a Unix timestamp.
+        :param time_to:                     End of the range, as a Unix timestamp.
+        :param time_frame:                  ``1s``, ``5s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1h``, ``2h``, ``4h``, ``1D``, ``1W`` or ``1M``. The server default is ``1D``.
+        :param tags:                        ``dev``, ``sniper``, ``smart_trader`` or ``kol``. A list or a comma-separated string.
+        :param top_10_holder:               Include the ``top_10_holder`` series.
+        :param include_tag_combinations:    Include the ``tag_combinations`` block, the only block whose values are safe to sum.
+        """
+        params: dict[str, object] = {
+            "token_address": token_address,
+            "time_from": time_from,
+        }
+        optional = {
+            "time_to": time_to,
+            "time_frame": time_frame,
+            "tags": tags,
+            "top_10_holder": top_10_holder,
+            "include_tag_combinations": include_tag_combinations,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_WALLET_TAGS_TRACKER, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def wallet_tags_tracker_details(
+        self,
+        *,
+        token_address: str,
+        time_from: int,
+        time_frame: str,
+        time_to: Optional[int] = None,
+        tags: Optional[str | list[str]] = None,
+        wallets: Optional[str | list[str]] = None,
+        min_volume_usd: Optional[float] = None,
+        top_10_holder: Optional[bool] = None,
+        limit_wallet: Optional[int] = None,
+        limit_bucket: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get the tagged wallets that traded a token in each time bucket.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param time_from:       Start of the range, as a Unix timestamp.
+        :param time_frame:      ``1s``, ``5s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1h``, ``2h``, ``4h``, ``1D``, ``1W`` or ``1M``.
+        :param time_to:         End of the range, as a Unix timestamp.
+        :param tags:            ``dev``, ``sniper``, ``smart_trader`` or ``kol``. A list or a comma-separated string.
+        :param wallets:         Up to 50 wallet addresses, as a list or a comma-separated string.
+        :param min_volume_usd:  Only wallets whose USD volume in a bucket is at least this value.
+        :param top_10_holder:   Flag wallets among the top 10 holders (``is_top_10_holder``).
+        :param limit_wallet:    1 to 50 wallets per bucket, highest USD volume first.
+        :param limit_bucket:    1 to 300 buckets. Use ``next_time_from`` from the response to page on.
+        """
+        params: dict[str, object] = {
+            "token_address": token_address,
+            "time_from": time_from,
+            "time_frame": time_frame,
+        }
+        optional = {
+            "time_to": time_to,
+            "tags": tags,
+            "wallets": wallets,
+            "min_volume_usd": min_volume_usd,
+            "top_10_holder": top_10_holder,
+            "limit_wallet": limit_wallet,
+            "limit_bucket": limit_bucket,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_WALLET_TAGS_TRACKER_DETAILS, **request
+        )
+
+        return cast(dict, response)

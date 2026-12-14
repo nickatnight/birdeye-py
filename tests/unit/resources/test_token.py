@@ -1136,3 +1136,95 @@ def test_token_first_buyers_sends_every_optional_param() -> None:
         path="token/v1/first-buyers",
         params={"token_address": "tok", "offset": 100, "limit": 100},
     )
+
+
+def test_token_wallet_tags_tracker_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.wallet_tags_tracker(token_address="tok", time_from=1_700_000_000)
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/wallet-tags-tracker",
+        params={"token_address": "tok", "time_from": 1_700_000_000},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_wallet_tags_tracker_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.wallet_tags_tracker(
+        token_address="tok",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        time_frame="1h",
+        tags=["dev", "kol"],
+        top_10_holder=True,
+        include_tag_combinations=True,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/wallet-tags-tracker",
+        params={
+            "token_address": "tok",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "time_frame": "1h",
+            "tags": "dev,kol",
+            "top_10_holder": "true",
+            "include_tag_combinations": "true",
+        },
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_wallet_tags_tracker_details_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.wallet_tags_tracker_details(
+        token_address="tok", time_from=1_700_000_000, time_frame="1D"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/wallet-tags-tracker/details",
+        params={"token_address": "tok", "time_from": 1_700_000_000, "time_frame": "1D"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_wallet_tags_tracker_details_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.wallet_tags_tracker_details(
+        token_address="tok",
+        time_from=1_700_000_000,
+        time_frame="1D",
+        time_to=1_700_086_400,
+        tags=["sniper", "smart_trader"],
+        wallets=["w1", "w2"],
+        min_volume_usd=12.5,
+        top_10_holder=True,
+        limit_wallet=50,
+        limit_bucket=300,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/wallet-tags-tracker/details",
+        params={
+            "token_address": "tok",
+            "time_from": 1_700_000_000,
+            "time_frame": "1D",
+            "time_to": 1_700_086_400,
+            "tags": "sniper,smart_trader",
+            "wallets": "w1,w2",
+            "min_volume_usd": 12.5,
+            "top_10_holder": "true",
+            "limit_wallet": 50,
+            "limit_bucket": 300,
+        },
+        headers={"x-chain": "solana"},
+    )
