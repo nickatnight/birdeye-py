@@ -66,6 +66,15 @@ class BirdEyeApiUrls:
     TOKEN_LIST_V3 = "defi/v3/token/list"
     TOKEN_LIST_V3_SCROLL = "defi/v3/token/list/scroll"
     TOKEN_MEME_LIST = "defi/v3/token/meme/list"
+    TOKEN_HOLDER_BATCH = "token/v1/holder/batch"
+    TOKEN_HOLDER_PROFILE = "token/v1/holder-profile"
+    TOKEN_HOLDER_POSITIONS = "token/v1/holder-positions"
+    TOKEN_FIRST_BUYERS = "token/v1/first-buyers"
+    TOKEN_WALLET_TAGS_TRACKER = "token/v1/wallet-tags-tracker"
+    TOKEN_WALLET_TAGS_TRACKER_DETAILS = "token/v1/wallet-tags-tracker/details"
+    HOLDER_DISTRIBUTION = "holder/v1/distribution"
+    TOKEN_HOLDER_CHART = "token/v1/holder/chart"
+    TOKEN_TAG_HOLDINGS_CHART = "token/v1/chart/tag-holdings"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

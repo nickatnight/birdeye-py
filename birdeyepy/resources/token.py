@@ -841,3 +841,369 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_MEME_LIST, **request)
 
         return cast(dict, response)
+
+    def holder_batch(
+        self,
+        *,
+        wallets: str | list[str],
+        token_address: str,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Solana only. Get the balance of one token held by each of a list of wallets.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallets:         1 to 500 wallet addresses, as a list or a comma-separated string.
+        :param token_address:   The address of the token.
+        :param ui_amount_mode:  ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
+        """
+        if isinstance(wallets, str):
+            wallets = [w.strip() for w in wallets.split(",") if w.strip()]
+
+        params = {} if ui_amount_mode is None else {"ui_amount_mode": ui_amount_mode}
+
+        request: BirdEyeRequestParams = {
+            "json": {"wallets": wallets, "token_address": token_address},
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_HOLDER_BATCH, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def holder_profile(
+        self,
+        *,
+        token_address: str,
+        interval: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        include_zero_balance: Optional[bool] = None,
+    ) -> dict:
+        """Get a holder summary of a token, broken down by holder tag.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` tags are computed, and amounts are raw.
+
+        :param token_address:           The address of the token.
+        :param interval:                Only ``1h`` is accepted, which is the server default.
+        :param ui_amount_mode:          ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``raw``.
+        :param include_zero_balance:    Include holders whose balance is now zero. The server default is ``True``.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "interval": interval,
+            "ui_amount_mode": ui_amount_mode,
+            "include_zero_balance": include_zero_balance,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_PROFILE, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def holder_positions(
+        self,
+        *,
+        token_address: str,
+        labels: Optional[str | list[str]] = None,
+        sort_by: Optional[str] = None,
+        order_type: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        include_zero_balance: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Get a page of wallet positions in a token, filtered by holder tag.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` labels are computed, wallet addresses are EIP-55
+        checksummed, and amounts are raw.
+
+        :param token_address:           The address of the token.
+        :param labels:                  ``bundler``, ``sniper``, ``insider``, ``dev``, ``smart_trader``, ``kol`` or ``whales``. A list or a comma-separated string. The server default is ``bundler`` only.
+        :param sort_by:                 Only ``amount`` is accepted, which is the server default.
+        :param order_type:              ``asc`` or ``desc``. The server default is ``desc``.
+        :param ui_amount_mode:          ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``raw``.
+        :param include_zero_balance:    Include holders whose balance is now zero. The server default is ``True``.
+        :param offset:                  The offset. The server default is 0.
+        :param limit:                   1 to 50. The server default is 50.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "labels": labels,
+            "sort_by": sort_by,
+            "order_type": order_type,
+            "ui_amount_mode": ui_amount_mode,
+            "include_zero_balance": include_zero_balance,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_POSITIONS, **request)
+
+        return cast(dict, response)
+
+    def first_buyers(
+        self,
+        *,
+        token_address: str,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Get the earliest buyers of a token and whether they still hold, added or sold.
+
+        Chains: solana, robinhood. On Robinhood only the ``bundler``, ``sniper``,
+        ``smart_trader`` and ``kol`` tags are computed, and addresses are EIP-55 checksummed.
+
+        :param token_address:   The address of the token.
+        :param offset:          The offset. ``offset + limit`` must not exceed 1000. The server default is 0.
+        :param limit:           1 to 100. The server default is 70.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {"offset": offset, "limit": limit}
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_FIRST_BUYERS, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def wallet_tags_tracker(
+        self,
+        *,
+        token_address: str,
+        time_from: int,
+        time_to: Optional[int] = None,
+        time_frame: Optional[str] = None,
+        tags: Optional[str | list[str]] = None,
+        top_10_holder: Optional[bool] = None,
+        include_tag_combinations: Optional[bool] = None,
+    ) -> dict:
+        """Solana only. Get buy and sell activity of tagged wallets in a token, bucketed by time.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:               The address of the token.
+        :param time_from:                   Start of the range, as a Unix timestamp.
+        :param time_to:                     End of the range, as a Unix timestamp. The server default is now.
+        :param time_frame:                  ``1s``, ``5s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1h``, ``2h``, ``4h``, ``1D``, ``1W`` or ``1M``. The server default is ``1D``.
+        :param tags:                        ``dev``, ``sniper``, ``smart_trader`` or ``kol``. A list or a comma-separated string. All tags when omitted.
+        :param top_10_holder:               Include the ``top_10_holder`` series. The server default is ``False``.
+        :param include_tag_combinations:    Include the ``tag_combinations`` block, the only block whose values are safe to sum. The server default is ``False``.
+        """
+        params: dict[str, object] = {
+            "token_address": token_address,
+            "time_from": time_from,
+        }
+        optional = {
+            "time_to": time_to,
+            "time_frame": time_frame,
+            "tags": tags,
+            "top_10_holder": top_10_holder,
+            "include_tag_combinations": include_tag_combinations,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_WALLET_TAGS_TRACKER, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def wallet_tags_tracker_details(
+        self,
+        *,
+        token_address: str,
+        time_from: int,
+        time_frame: str,
+        time_to: Optional[int] = None,
+        tags: Optional[str | list[str]] = None,
+        wallets: Optional[str | list[str]] = None,
+        min_volume_usd: Optional[float] = None,
+        top_10_holder: Optional[bool] = None,
+        limit_wallet: Optional[int] = None,
+        limit_bucket: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get the tagged wallets that traded a token in each time bucket.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param time_from:       Start of the range, as a Unix timestamp.
+        :param time_frame:      ``1s``, ``5s``, ``15s``, ``30s``, ``1m``, ``3m``, ``5m``, ``15m``, ``30m``, ``1h``, ``2h``, ``4h``, ``1D``, ``1W`` or ``1M``.
+        :param time_to:         End of the range, as a Unix timestamp. The server default is now.
+        :param tags:            ``dev``, ``sniper``, ``smart_trader`` or ``kol``. A list or a comma-separated string. All tags when omitted.
+        :param wallets:         Up to 50 wallet addresses, as a list or a comma-separated string.
+        :param min_volume_usd:  Only wallets whose USD volume in a bucket is at least this value. The server default is 0.
+        :param top_10_holder:   Flag wallets among the top 10 holders (``is_top_10_holder``). The server default is ``False``.
+        :param limit_wallet:    1 to 50 wallets per bucket, highest USD volume first. The server default is 10.
+        :param limit_bucket:    1 to 300 buckets. Use ``next_time_from`` from the response to page on. The server default is 300.
+        """
+        params: dict[str, object] = {
+            "token_address": token_address,
+            "time_from": time_from,
+            "time_frame": time_frame,
+        }
+        optional = {
+            "time_to": time_to,
+            "tags": tags,
+            "wallets": wallets,
+            "min_volume_usd": min_volume_usd,
+            "top_10_holder": top_10_holder,
+            "limit_wallet": limit_wallet,
+            "limit_bucket": limit_bucket,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_WALLET_TAGS_TRACKER_DETAILS, **request
+        )
+
+        return cast(dict, response)
+
+    @as_api_args
+    def holder_distribution(
+        self,
+        *,
+        token_address: str,
+        address_type: Optional[str] = None,
+        mode: Optional[str] = None,
+        top_n: Optional[int] = None,
+        min_percent: Optional[float] = None,
+        max_percent: Optional[float] = None,
+        include_list: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get statistics on how a token's supply is spread across its holders.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param address_type:    ``wallet`` or ``token_account``. The server default is ``wallet``.
+        :param mode:            ``top`` (the top holders by share of supply) or ``percent`` (holders within a share-of-supply range). The server default is ``top``.
+        :param top_n:           Number of top holders, used only with ``mode="top"``. The server default is 10.
+        :param min_percent:     0 to 100. Minimum share of supply, used only with ``mode="percent"``.
+        :param max_percent:     0 to 100. Maximum share of supply, used only with ``mode="percent"``.
+        :param include_list:    Return the holder list. The server default is ``True``.
+        :param offset:          The offset. ``offset + limit`` must not exceed 10000. The server default is 0.
+        :param limit:           1 to 50. The server default is 50.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "address_type": address_type,
+            "mode": mode,
+            "top_n": top_n,
+            "min_percent": min_percent,
+            "max_percent": max_percent,
+            "include_list": include_list,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.HOLDER_DISTRIBUTION, **request)
+
+        return cast(dict, response)
+
+    def holder_chart(
+        self,
+        *,
+        token_address: str,
+        chart_type: Optional[str] = None,
+        from_time: Optional[int] = None,
+        to_time: Optional[int] = None,
+        mode: Optional[str] = None,
+        percent_mode: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get holder-count points over time for a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param chart_type:      ``1d``, ``1h``, ``1m`` or ``1s``. ``1s`` covers only the last 3 days. The server default is ``1h``.
+        :param from_time:       Start time, as a Unix timestamp. Sent as ``from``.
+        :param to_time:         End time, as a Unix timestamp. Sent as ``to``.
+        :param mode:            ``padding`` fills missing timestamps, ``no_fill`` returns only points where the value changes. The server default is ``padding``.
+        :param percent_mode:    ``beginning`` compares each point with the first, ``previous`` with the one before. The server default is ``beginning``.
+        :param count:           1 to 100 points. The server default is 20.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "chart_type": chart_type,
+            "from": from_time,
+            "to": to_time,
+            "mode": mode,
+            "percent_mode": percent_mode,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_CHART, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def tag_holdings_chart(
+        self,
+        *,
+        token_address: str,
+        chart_type: Optional[str] = None,
+        tag_type: Optional[str | list[str]] = None,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get holder and holding points over time for a token, grouped by holder tag.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param chart_type:      ``1d``, ``1h`` or ``1m``. The server default is ``1d``.
+        :param tag_type:        ``bundler`` or ``sniper``. A list or a comma-separated string. All tags when omitted.
+        :param time_from:       Start time, as a Unix timestamp. The server default is 3 months ago.
+        :param time_to:         End time, as a Unix timestamp. The server default is now.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "chart_type": chart_type,
+            "tag_type": tag_type,
+            "time_from": time_from,
+            "time_to": time_to,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_TAG_HOLDINGS_CHART, **request
+        )
+
+        return cast(dict, response)
