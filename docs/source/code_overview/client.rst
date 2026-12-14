@@ -314,7 +314,6 @@ APIs
     )
 
     # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list
-    # Range filters are min_<field>/max_<field> keyword arguments.
     client.token.list_v3(
         sort_by="liquidity",
         sort_type="desc",

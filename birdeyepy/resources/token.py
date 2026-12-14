@@ -10,7 +10,6 @@ from birdeyepy.utils import (
 
 
 def _check_range_filters(method: str, filters: dict[str, Optional[float]]) -> None:
-    # A typo in a named param lands in **filters; fail before it reaches the server.
     unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
     if unknown:
         raise TypeError(f"{method}() got unexpected keyword arguments: {unknown}")
