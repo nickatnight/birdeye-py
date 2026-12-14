@@ -66,6 +66,7 @@ class BirdEyeApiUrls:
     TOKEN_LIST_V3 = "defi/v3/token/list"
     TOKEN_LIST_V3_SCROLL = "defi/v3/token/list/scroll"
     TOKEN_MEME_LIST = "defi/v3/token/meme/list"
+    TOKEN_HOLDER_BATCH = "token/v1/holder/batch"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

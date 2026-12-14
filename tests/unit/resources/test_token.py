@@ -994,3 +994,48 @@ def test_token_meme_list_rejects_a_filter_without_min_or_max_prefix() -> None:
         )
 
     mock_http.send.assert_not_called()
+
+
+def test_token_holder_batch_sends_wallet_list_as_given() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_batch(wallets=["w1", "w2"], token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/holder/batch",
+        json={"wallets": ["w1", "w2"], "token_address": "tok"},
+        params={},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_holder_batch_splits_comma_separated_wallets_into_a_list() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_batch(wallets="w1, w2,", token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/holder/batch",
+        json={"wallets": ["w1", "w2"], "token_address": "tok"},
+        params={},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_holder_batch_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_batch(wallets=["w1"], token_address="tok", ui_amount_mode="scaled")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/holder/batch",
+        json={"wallets": ["w1"], "token_address": "tok"},
+        params={"ui_amount_mode": "scaled"},
+        headers={"x-chain": "solana"},
+    )

@@ -841,3 +841,35 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_MEME_LIST, **request)
 
         return cast(dict, response)
+
+    def holder_batch(
+        self,
+        *,
+        wallets: str | list[str],
+        token_address: str,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Solana only. Get the balance of one token held by each of a list of wallets.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallets:         1 to 500 wallet addresses, as a list or a comma-separated string.
+        :param token_address:   The address of the token.
+        :param ui_amount_mode:  ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        # The body takes a JSON array, so a comma-separated string is split rather than joined.
+        if isinstance(wallets, str):
+            wallets = [w.strip() for w in wallets.split(",") if w.strip()]
+
+        params = {} if ui_amount_mode is None else {"ui_amount_mode": ui_amount_mode}
+
+        request: BirdEyeRequestParams = {
+            "json": {"wallets": wallets, "token_address": token_address},
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_HOLDER_BATCH, **request
+        )
+
+        return cast(dict, response)
