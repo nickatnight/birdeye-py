@@ -857,7 +857,6 @@ class Token:
         :param token_address:   The address of the token.
         :param ui_amount_mode:  ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
         """
-        # The body takes a JSON array, so a comma-separated string is split rather than joined.
         if isinstance(wallets, str):
             wallets = [w.strip() for w in wallets.split(",") if w.strip()]
 
