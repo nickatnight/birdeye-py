@@ -87,6 +87,8 @@ class BirdEyeApiUrls:
     WALLET_CURRENT_NET_WORTH = "wallet/v2/current-net-worth"
     WALLET_NET_WORTH = "wallet/v2/net-worth"
     WALLET_NET_WORTH_DETAILS = "wallet/v2/net-worth-details"
+    WALLET_NET_WORTH_SUMMARY_MULTIPLE = "wallet/v2/net-worth-summary/multiple"
+    WALLET_TX_FIRST_FUNDED = "wallet/v2/tx/first-funded"
 
     # PAIR
     PAIR_OVERVIEW_MULTIPLE = "defi/v3/pair/overview/multiple"

@@ -273,3 +273,73 @@ def test_wallet_net_worth_details_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_wallet_net_worth_summary_multiple_sends_wallet_list_as_given() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth_summary_multiple(wallets=["w1", "w2"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/net-worth-summary/multiple",
+        json={"wallets": ["w1", "w2"]},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_net_worth_summary_multiple_splits_comma_separated_wallets() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth_summary_multiple(wallets="w1, w2,")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/net-worth-summary/multiple",
+        json={"wallets": ["w1", "w2"]},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_first_funded_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.first_funded(wallets=["w1", "w2"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/tx/first-funded",
+        json={"wallets": ["w1", "w2"]},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_first_funded_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.first_funded(wallets=["w1"], token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/tx/first-funded",
+        json={"wallets": ["w1"], "token_address": "tok"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_first_funded_splits_comma_separated_wallets() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.first_funded(wallets="w1, w2,")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/tx/first-funded",
+        json={"wallets": ["w1", "w2"]},
+        headers={"x-chain": "solana"},
+    )

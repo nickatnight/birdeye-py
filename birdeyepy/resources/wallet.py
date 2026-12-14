@@ -6,6 +6,7 @@ from birdeyepy.utils import (
     BirdEyeRequestParams,
     IHttp,
     as_api_args,
+    as_json_list,
 )
 
 
@@ -278,6 +279,50 @@ class Wallet:
         }
         response = self.http.send(
             path=BirdEyeApiUrls.WALLET_NET_WORTH_DETAILS, **request
+        )
+
+        return cast(dict, response)
+
+    def net_worth_summary_multiple(self, *, wallets: str | list[str]) -> dict:
+        """Solana only. Get the current net worth of each of a list of wallets.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallets:     1 to 100 wallet addresses, as a list or a comma-separated string.
+        """
+        request: BirdEyeRequestParams = {
+            "json": {"wallets": as_json_list(wallets)},
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            method="POST",
+            path=BirdEyeApiUrls.WALLET_NET_WORTH_SUMMARY_MULTIPLE,
+            **request,
+        )
+
+        return cast(dict, response)
+
+    def first_funded(
+        self, *, wallets: str | list[str], token_address: Optional[str] = None
+    ) -> dict:
+        """Solana only. Get the first transaction that funded each of a list of wallets.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallets:         1 to 50 wallet addresses, as a list or a comma-separated string.
+        :param token_address:   Find each wallet's first funding with this token. By default the first funding with any token is returned.
+        """
+        body: dict[str, object] = {"wallets": as_json_list(wallets)}
+
+        if token_address is not None:
+            body["token_address"] = token_address
+
+        request: BirdEyeRequestParams = {
+            "json": body,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.WALLET_TX_FIRST_FUNDED, **request
         )
 
         return cast(dict, response)
