@@ -756,19 +756,11 @@ class Token:
         one ``scroll_id`` per account per 30 seconds.
 
         Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
-        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``. The fields are ``liquidity``,
-        ``market_cap``, ``fdv``, ``recent_listing_time``, ``last_trade_unix_time``, ``holder``,
-        ``global_fees_paid`` and the ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
-        ``price_change_<tf>_percent`` and ``trade_<tf>_count`` families. Most fields take only one
-        of the two bounds; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
+        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``, with the same fields as
+        :meth:`list_v3`; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
         for the full list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
 
-        :param sort_by:         ``liquidity``, ``market_cap``, ``fdv``, ``recent_listing_time``,
-                                ``last_trade_unix_time``, ``holder``, ``global_fees_paid``, or one of
-                                ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
-                                ``price_change_<tf>_percent``, ``trade_<tf>_count``, where ``<tf>``
-                                is ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``,
-                                ``7d`` or ``30d``. The server default is ``liquidity``.
+        :param sort_by:         Any :meth:`list_v3` ``sort_by`` value. The server default is ``liquidity``.
         :param sort_type:       ``asc`` or ``desc``. The server default is ``desc``.
         :param platform_name:   Token creation platform, e.g. ``pump.fun``.
         :param limit:           1 to 5000.
