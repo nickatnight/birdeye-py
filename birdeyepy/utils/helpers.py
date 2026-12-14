@@ -30,11 +30,6 @@ def as_api_args(func: Callable) -> Callable:
 
 
 def as_json_list(value: str | list[str]) -> list[str]:
-    """Return a JSON array body field as a list (ADR 0006).
-
-    A list is returned as given. A string is split on ``,``, each part is stripped
-    and empty parts are dropped.
-    """
     if isinstance(value, list):
         return value
 
