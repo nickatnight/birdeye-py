@@ -73,6 +73,8 @@ class BirdEyeApiUrls:
     TOKEN_WALLET_TAGS_TRACKER = "token/v1/wallet-tags-tracker"
     TOKEN_WALLET_TAGS_TRACKER_DETAILS = "token/v1/wallet-tags-tracker/details"
     HOLDER_DISTRIBUTION = "holder/v1/distribution"
+    TOKEN_HOLDER_CHART = "token/v1/holder/chart"
+    TOKEN_TAG_HOLDINGS_CHART = "token/v1/chart/tag-holdings"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

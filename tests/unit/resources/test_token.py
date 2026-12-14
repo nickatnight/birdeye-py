@@ -1274,3 +1274,83 @@ def test_token_holder_distribution_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_token_holder_chart_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_chart(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder/chart",
+        params={"token_address": "tok"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_holder_chart_sends_times_as_from_and_to() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_chart(
+        token_address="tok",
+        chart_type="1m",
+        from_time=1_700_000_000,
+        to_time=1_700_086_400,
+        mode="no_fill",
+        percent_mode="previous",
+        count=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/holder/chart",
+        params={
+            "token_address": "tok",
+            "chart_type": "1m",
+            "from": 1_700_000_000,
+            "to": 1_700_086_400,
+            "mode": "no_fill",
+            "percent_mode": "previous",
+            "count": 100,
+        },
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_tag_holdings_chart_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.tag_holdings_chart(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/chart/tag-holdings",
+        params={"token_address": "tok"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_tag_holdings_chart_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.tag_holdings_chart(
+        token_address="tok",
+        chart_type="1h",
+        tag_type=["bundler", "sniper"],
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="token/v1/chart/tag-holdings",
+        params={
+            "token_address": "tok",
+            "chart_type": "1h",
+            "tag_type": "bundler,sniper",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+        },
+        headers={"x-chain": "solana"},
+    )

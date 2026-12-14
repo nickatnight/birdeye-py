@@ -1127,3 +1127,84 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.HOLDER_DISTRIBUTION, **request)
 
         return cast(dict, response)
+
+    def holder_chart(
+        self,
+        *,
+        token_address: str,
+        chart_type: Optional[str] = None,
+        from_time: Optional[int] = None,
+        to_time: Optional[int] = None,
+        mode: Optional[str] = None,
+        percent_mode: Optional[str] = None,
+        count: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get holder-count points over time for a token.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param chart_type:      ``1d``, ``1h``, ``1m`` or ``1s``. ``1s`` covers only the last 3 days. The server default is ``1h``.
+        :param from_time:       Start time, as a Unix timestamp. Sent as ``from``.
+        :param to_time:         End time, as a Unix timestamp. Sent as ``to``.
+        :param mode:            ``padding`` fills missing timestamps, ``no_fill`` returns only points where the value changes. The server default is ``padding``.
+        :param percent_mode:    ``beginning`` compares each point with the first, ``previous`` with the one before. The server default is ``beginning``.
+        :param count:           1 to 100 points.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "chart_type": chart_type,
+            "from": from_time,
+            "to": to_time,
+            "mode": mode,
+            "percent_mode": percent_mode,
+            "count": count,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_HOLDER_CHART, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def tag_holdings_chart(
+        self,
+        *,
+        token_address: str,
+        chart_type: Optional[str] = None,
+        tag_type: Optional[str | list[str]] = None,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get holder and holding points over time for a token, grouped by holder tag.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param chart_type:      ``1d``, ``1h`` or ``1m``. The server default is ``1d``.
+        :param tag_type:        ``bundler`` or ``sniper``. A list or a comma-separated string. All tags when omitted.
+        :param time_from:       Start time, as a Unix timestamp. The server default is 3 months ago.
+        :param time_to:         End time, as a Unix timestamp. The server default is now.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "chart_type": chart_type,
+            "tag_type": tag_type,
+            "time_from": time_from,
+            "time_to": time_to,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_TAG_HOLDINGS_CHART, **request
+        )
+
+        return cast(dict, response)
