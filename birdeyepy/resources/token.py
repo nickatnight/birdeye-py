@@ -9,7 +9,7 @@ from birdeyepy.utils import (
 )
 
 
-def _check_range_filters(method: str, filters: dict[str, Optional[float]]) -> None:
+def _reject_non_range_kwargs(method: str, filters: dict[str, Optional[float]]) -> None:
     unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
     if unknown:
         raise TypeError(f"{method}() got unexpected keyword arguments: {unknown}")
@@ -718,7 +718,7 @@ class Token:
         :param limit:           1 to 100.
         :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
         """
-        _check_range_filters("list_v3", filters)
+        _reject_non_range_kwargs("list_v3", filters)
 
         params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
         optional = {
@@ -775,7 +775,7 @@ class Token:
         :param scroll_id:       The ``next_scroll_id`` returned by the previous scroll call.
         :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
         """
-        _check_range_filters("list_v3_scroll", filters)
+        _reject_non_range_kwargs("list_v3_scroll", filters)
 
         optional = {
             "sort_by": sort_by,
@@ -831,7 +831,7 @@ class Token:
         :param offset:          0 to 10000. ``offset + limit`` must not exceed 10000.
         :param limit:           1 to 100.
         """
-        _check_range_filters("meme_list", filters)
+        _reject_non_range_kwargs("meme_list", filters)
 
         params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
         optional = {
