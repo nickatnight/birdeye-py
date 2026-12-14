@@ -740,8 +740,8 @@ class Token:
     def list_v3_scroll(
         self,
         *,
-        sort_by: str,
-        sort_type: str,
+        sort_by: Optional[str] = None,
+        sort_type: Optional[str] = None,
         platform_name: Optional[str] = None,
         limit: Optional[int] = None,
         scroll_id: Optional[str] = None,
@@ -752,8 +752,9 @@ class Token:
 
         Chains: solana, base, bsc, ethereum, monad, fogo, mantle, hyperevm, megaeth, robinhood.
 
-        Set the filters on the first call. To fetch the next batch, pass the ``next_scroll_id``
-        from the previous response as ``scroll_id`` and leave the filters out.
+        Set the sort and filters on the first call. To fetch the next batch, pass only
+        ``scroll_id``, set to the ``next_scroll_id`` from the previous response. The API allows
+        one ``scroll_id`` per account per 30 seconds.
 
         Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
         ``min_liquidity=1000`` or ``max_market_cap=5_000_000``. The fields are ``liquidity``,
@@ -768,8 +769,8 @@ class Token:
                                 ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
                                 ``price_change_<tf>_percent``, ``trade_<tf>_count``, where ``<tf>``
                                 is ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``,
-                                ``7d`` or ``30d``.
-        :param sort_type:       ``asc`` or ``desc``.
+                                ``7d`` or ``30d``. The server default is ``liquidity``.
+        :param sort_type:       ``asc`` or ``desc``. The server default is ``desc``.
         :param platform_name:   Token creation platform, e.g. ``pump.fun``.
         :param limit:           1 to 5000.
         :param scroll_id:       The ``next_scroll_id`` returned by the previous scroll call.
@@ -777,15 +778,16 @@ class Token:
         """
         _check_range_filters("list_v3_scroll", filters)
 
-        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
         optional = {
+            "sort_by": sort_by,
+            "sort_type": sort_type,
             "platform_name": platform_name,
             "limit": limit,
             "scroll_id": scroll_id,
             "ui_amount_mode": ui_amount_mode,
             **filters,
         }
-        params.update({k: v for k, v in optional.items() if v is not None})
+        params = {k: v for k, v in optional.items() if v is not None}
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3_SCROLL, **request)

@@ -836,15 +836,27 @@ def test_token_list_v3_rejects_a_filter_without_min_or_max_prefix() -> None:
     mock_http.send.assert_not_called()
 
 
-def test_token_list_v3_scroll_sends_required_params_only() -> None:
+def test_token_list_v3_scroll_sends_no_params_without_args() -> None:
     mock_http = MagicMock()
 
     client = Token(http=mock_http)
-    client.list_v3_scroll(sort_by="liquidity", sort_type="desc")
+    client.list_v3_scroll()
 
     mock_http.send.assert_called_once_with(
         path="defi/v3/token/list/scroll",
-        params={"sort_by": "liquidity", "sort_type": "desc"},
+        params={},
+    )
+
+
+def test_token_list_v3_scroll_follow_up_sends_only_scroll_id() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(scroll_id="abc123")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={"scroll_id": "abc123"},
     )
 
 

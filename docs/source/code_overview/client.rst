@@ -324,12 +324,8 @@ APIs
 
     # https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
     page = client.token.list_v3_scroll(sort_by="liquidity", sort_type="desc", min_holder=1000)
-    # Next batch: pass the cursor from the previous response and leave the filters out.
-    client.token.list_v3_scroll(
-        sort_by="liquidity",
-        sort_type="desc",
-        scroll_id=page["data"]["next_scroll_id"]
-    )
+    # Next batch: pass only the cursor from the previous response (1 scroll_id per 30 seconds).
+    client.token.list_v3_scroll(scroll_id=page["data"]["next_scroll_id"])
 
     # https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list
     client.token.meme_list(
