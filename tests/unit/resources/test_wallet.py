@@ -189,3 +189,87 @@ def test_wallet_current_net_worth_sends_every_optional_param() -> None:
             "offset": 100,
         },
     )
+
+
+def test_wallet_net_worth_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth(wallet="w", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/net-worth",
+        params={"wallet": "w", "sort_type": "desc"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_net_worth_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth(
+        wallet="w",
+        sort_type="asc",
+        includes=["include_low_liquidity", "x"],
+        count=30,
+        direction="forward",
+        time="2025-07-30 02:00:00",
+        type_in_time="1h",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/net-worth",
+        params={
+            "wallet": "w",
+            "sort_type": "asc",
+            "includes": "include_low_liquidity,x",
+            "count": 30,
+            "direction": "forward",
+            "time": "2025-07-30 02:00:00",
+            "type": "1h",
+        },
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_net_worth_details_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth_details(wallet="w", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/net-worth-details",
+        params={"wallet": "w", "sort_type": "desc"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_wallet_net_worth_details_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.net_worth_details(
+        wallet="w",
+        sort_type="asc",
+        time="2025-07-30 02:00:00",
+        includes=["include_low_liquidity", "x"],
+        type_in_time="4h",
+        limit=50,
+        offset=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/net-worth-details",
+        params={
+            "wallet": "w",
+            "sort_type": "asc",
+            "time": "2025-07-30 02:00:00",
+            "includes": "include_low_liquidity,x",
+            "type": "4h",
+            "limit": 50,
+            "offset": 100,
+        },
+        headers={"x-chain": "solana"},
+    )

@@ -195,3 +195,89 @@ class Wallet:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def net_worth(
+        self,
+        *,
+        wallet: str,
+        sort_type: str,
+        includes: Optional[str | list[str]] = None,
+        count: Optional[int] = None,
+        direction: Optional[str] = None,
+        time: Optional[str] = None,
+        type_in_time: Optional[str] = None,
+    ) -> dict:
+        """Solana only. Get a chart of a wallet's net worth over time.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallet:          The address of the wallet.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param includes:        ``include_low_liquidity``, as a list or a comma-separated string. By default tokens with under $100 liquidity are left out.
+        :param count:           Number of data points, 1 to 90. The server default is 7.
+        :param direction:       ``back`` (the server default) or ``forward`` from ``time``.
+        :param time:            The point to count from, e.g. ``"2025-07-30 02:00:00"``. The server default is now.
+        :param type_in_time:    Interval between points: ``1d`` (the server default, full history), ``1h``, ``4h`` (last 365 days), ``5m`` (last 30 days) or ``15m`` (last 90 days). Sent as ``type``.
+        """
+        params: dict[str, object] = {"wallet": wallet, "sort_type": sort_type}
+        optional = {
+            "includes": includes,
+            "count": count,
+            "direction": direction,
+            "time": time,
+            "type": type_in_time,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_NET_WORTH, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def net_worth_details(
+        self,
+        *,
+        wallet: str,
+        sort_type: str,
+        time: Optional[str] = None,
+        includes: Optional[str | list[str]] = None,
+        type_in_time: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get a wallet's net worth and token values at one point in time.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param wallet:          The address of the wallet.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param time:            The point in time, e.g. ``"2025-07-30 02:00:00"``. The server default is now.
+        :param includes:        ``include_low_liquidity``, as a list or a comma-separated string. By default tokens with under $100 liquidity are left out.
+        :param type_in_time:    ``1d`` (the server default, full history), ``1h``, ``4h`` (last 365 days), ``5m`` (last 30 days) or ``15m`` (last 90 days). Sent as ``type``.
+        :param limit:           1 to 100. The server default is 20.
+        :param offset:          0 to 10000.
+        """
+        params: dict[str, object] = {"wallet": wallet, "sort_type": sort_type}
+        optional = {
+            "time": time,
+            "includes": includes,
+            "type": type_in_time,
+            "limit": limit,
+            "offset": offset,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(
+            path=BirdEyeApiUrls.WALLET_NET_WORTH_DETAILS, **request
+        )
+
+        return cast(dict, response)
