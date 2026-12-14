@@ -834,3 +834,74 @@ def test_token_list_v3_rejects_a_filter_without_min_or_max_prefix() -> None:
         client.list_v3(sort_by="liquidity", sort_type="desc", platfrom_name="x")
 
     mock_http.send.assert_not_called()
+
+
+def test_token_list_v3_scroll_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(sort_by="liquidity", sort_type="desc")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={"sort_by": "liquidity", "sort_type": "desc"},
+    )
+
+
+def test_token_list_v3_scroll_sends_every_named_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(
+        sort_by="holder",
+        sort_type="asc",
+        platform_name="moonshot",
+        limit=5000,
+        scroll_id="abc123",
+        ui_amount_mode="scaled",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={
+            "sort_by": "holder",
+            "sort_type": "asc",
+            "platform_name": "moonshot",
+            "limit": 5000,
+            "scroll_id": "abc123",
+            "ui_amount_mode": "scaled",
+        },
+    )
+
+
+def test_token_list_v3_scroll_sends_range_filters_that_are_set() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.list_v3_scroll(
+        sort_by="liquidity",
+        sort_type="desc",
+        min_volume_24h_usd=250.5,
+        max_fdv=1_000_000,
+        min_holder=None,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/list/scroll",
+        params={
+            "sort_by": "liquidity",
+            "sort_type": "desc",
+            "min_volume_24h_usd": 250.5,
+            "max_fdv": 1_000_000,
+        },
+    )
+
+
+def test_token_list_v3_scroll_rejects_a_filter_without_min_or_max_prefix() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    with pytest.raises(TypeError):
+        client.list_v3_scroll(sort_by="liquidity", sort_type="desc", offset=10)
+
+    mock_http.send.assert_not_called()

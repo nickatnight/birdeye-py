@@ -9,6 +9,13 @@ from birdeyepy.utils import (
 )
 
 
+def _check_range_filters(method: str, filters: dict[str, Optional[float]]) -> None:
+    # A typo in a named param lands in **filters; fail before it reaches the server.
+    unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
+    if unknown:
+        raise TypeError(f"{method}() got unexpected keyword arguments: {unknown}")
+
+
 class Token:
     def __init__(self, http: IHttp) -> None:
         self.http = http
@@ -712,9 +719,7 @@ class Token:
         :param limit:           1 to 100.
         :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
         """
-        unknown = [k for k in filters if not k.startswith(("min_", "max_"))]
-        if unknown:
-            raise TypeError(f"list_v3() got unexpected keyword arguments: {unknown}")
+        _check_range_filters("list_v3", filters)
 
         params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
         optional = {
@@ -728,5 +733,61 @@ class Token:
 
         request: BirdEyeRequestParams = {"params": params}
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3, **request)
+
+        return cast(dict, response)
+
+    @as_api_args
+    def list_v3_scroll(
+        self,
+        *,
+        sort_by: str,
+        sort_type: str,
+        platform_name: Optional[str] = None,
+        limit: Optional[int] = None,
+        scroll_id: Optional[str] = None,
+        ui_amount_mode: Optional[str] = None,
+        **filters: Optional[float],
+    ) -> dict:
+        """Get a filtered, sorted list of tokens in batches of up to 5000, using a scroll cursor.
+
+        Chains: solana, base, bsc, ethereum, monad, fogo, mantle, hyperevm, megaeth, robinhood.
+
+        Set the filters on the first call. To fetch the next batch, pass the ``next_scroll_id``
+        from the previous response as ``scroll_id`` and leave the filters out.
+
+        Range filters are keyword arguments named ``min_<field>`` or ``max_<field>``, e.g.
+        ``min_liquidity=1000`` or ``max_market_cap=5_000_000``. The fields are ``liquidity``,
+        ``market_cap``, ``fdv``, ``recent_listing_time``, ``last_trade_unix_time``, ``holder``,
+        ``global_fees_paid`` and the ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+        ``price_change_<tf>_percent`` and ``trade_<tf>_count`` families. Most fields take only one
+        of the two bounds; see https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll
+        for the full list. ``None`` filters are not sent. Any other keyword raises ``TypeError``.
+
+        :param sort_by:         ``liquidity``, ``market_cap``, ``fdv``, ``recent_listing_time``,
+                                ``last_trade_unix_time``, ``holder``, ``global_fees_paid``, or one of
+                                ``volume_<tf>_usd``, ``volume_<tf>_change_percent``,
+                                ``price_change_<tf>_percent``, ``trade_<tf>_count``, where ``<tf>``
+                                is ``1m``, ``5m``, ``30m``, ``1h``, ``2h``, ``4h``, ``8h``, ``24h``,
+                                ``7d`` or ``30d``.
+        :param sort_type:       ``asc`` or ``desc``.
+        :param platform_name:   Token creation platform, e.g. ``pump.fun``.
+        :param limit:           1 to 5000.
+        :param scroll_id:       The ``next_scroll_id`` returned by the previous scroll call.
+        :param ui_amount_mode:  Solana only. ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default applies when omitted.
+        """
+        _check_range_filters("list_v3_scroll", filters)
+
+        params: dict[str, object] = {"sort_by": sort_by, "sort_type": sort_type}
+        optional = {
+            "platform_name": platform_name,
+            "limit": limit,
+            "scroll_id": scroll_id,
+            "ui_amount_mode": ui_amount_mode,
+            **filters,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.TOKEN_LIST_V3_SCROLL, **request)
 
         return cast(dict, response)
