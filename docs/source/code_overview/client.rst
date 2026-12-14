@@ -350,6 +350,64 @@ APIs
         interval="24h"
     )
 
+    # https://data.birdeye.so/docs/data-api/holder/post-token-v1-holder-batch
+    client.token.holder_batch(
+        token_address="So11111111111111111111111111111111111111112",
+        wallets=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "2fgUSSpZFi8PjyhbrETSeLutJpFsuCfWsk2H6gb3Reye"]
+    )  # can also use a comma separated string; it is sent as a JSON list
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile
+    client.token.holder_profile(token_address="J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A")
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions
+    client.token.holder_positions(
+        token_address="J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A",
+        labels=["sniper", "smart_trader"],
+        limit=50
+    )
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-first-buyers
+    client.token.first_buyers(token_address="So11111111111111111111111111111111111111112", limit=100)
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-wallet-tags-tracker
+    client.token.wallet_tags_tracker(
+        token_address="9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+        time_from=1782864000,
+        time_frame="1D",
+        tags=["dev", "sniper"]
+    )
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-wallet-tags-tracker-details
+    client.token.wallet_tags_tracker_details(
+        token_address="9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+        time_from=1782864000,
+        time_frame="1D",
+        limit_wallet=20
+    )
+
+    # https://data.birdeye.so/docs/data-api/holder/get-holder-v1-distribution
+    client.token.holder_distribution(
+        token_address="So11111111111111111111111111111111111111112",
+        mode="percent",
+        min_percent=1,
+        max_percent=10,
+        include_list=True
+    )
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-chart
+    client.token.holder_chart(
+        token_address="So11111111111111111111111111111111111111112",
+        chart_type="1d",
+        from_time=1782864000,  # sent as from
+        to_time=1785369600  # sent as to
+    )
+
+    # https://data.birdeye.so/docs/data-api/holder/get-token-v1-chart-tag-holdings
+    client.token.tag_holdings_chart(
+        token_address="So11111111111111111111111111111111111111112",
+        tag_type="bundler,sniper"
+    )
+
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
