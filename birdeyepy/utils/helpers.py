@@ -29,6 +29,18 @@ def as_api_args(func: Callable) -> Callable:
     return wrapper_as_api_args
 
 
+def as_json_list(value: str | list[str]) -> list[str]:
+    """Return a JSON array body field as a list (ADR 0006).
+
+    A list is returned as given. A string is split on ``,``, each part is stripped
+    and empty parts are dropped.
+    """
+    if isinstance(value, list):
+        return value
+
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
 def temp_remove_x_chain_header(func: Callable) -> Callable:
     @functools.wraps(func)
     def wrapper(self: Any, *args: int, **kwargs: Any) -> Any:
