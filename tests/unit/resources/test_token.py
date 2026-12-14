@@ -751,3 +751,15 @@ def test_token_fee_multiple_sends_every_optional_param() -> None:
         params={"list_address": "a,b", "interval": "alltime,5m"},
         headers={"x-chain": "solana"},
     )
+
+
+def test_token_meme_detail_single_sends_address_without_chain_header() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.meme_detail_single(address="test")
+
+    mock_http.send.assert_called_once_with(
+        path="defi/v3/token/meme/detail/single",
+        params={"address": "test"},
+    )

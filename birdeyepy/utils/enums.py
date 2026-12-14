@@ -62,6 +62,7 @@ class BirdEyeApiUrls:
     TOKEN_ALL_TIME_TRADES_MULTIPLE = "defi/v3/all-time/trades/multiple"
     TOKEN_FEE_SINGLE = "defi/v3/token/fee/single"
     TOKEN_FEE_MULTIPLE = "defi/v3/token/fee/multiple"
+    TOKEN_MEME_DETAIL_SINGLE = "defi/v3/token/meme/detail/single"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"

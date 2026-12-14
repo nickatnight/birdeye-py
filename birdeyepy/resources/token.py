@@ -661,3 +661,17 @@ class Token:
         response = self.http.send(path=BirdEyeApiUrls.TOKEN_FEE_MULTIPLE, **request)
 
         return cast(dict, response)
+
+    def meme_detail_single(self, *, address: str) -> dict:
+        """Get the details of a meme token.
+
+        Chains: solana, bsc, monad, robinhood.
+
+        :param address:     The address of the token.
+        """
+        request: BirdEyeRequestParams = {"params": {"address": address}}
+        response = self.http.send(
+            path=BirdEyeApiUrls.TOKEN_MEME_DETAIL_SINGLE, **request
+        )
+
+        return cast(dict, response)
