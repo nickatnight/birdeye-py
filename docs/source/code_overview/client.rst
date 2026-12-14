@@ -390,8 +390,7 @@ APIs
         token_address="So11111111111111111111111111111111111111112",
         mode="percent",
         min_percent=1,
-        max_percent=10,
-        include_list=True
+        max_percent=10
     )
 
     # https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-chart
