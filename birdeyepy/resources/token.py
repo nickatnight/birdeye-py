@@ -1078,3 +1078,52 @@ class Token:
         )
 
         return cast(dict, response)
+
+    @as_api_args
+    def holder_distribution(
+        self,
+        *,
+        token_address: str,
+        address_type: Optional[str] = None,
+        mode: Optional[str] = None,
+        top_n: Optional[int] = None,
+        min_percent: Optional[float] = None,
+        max_percent: Optional[float] = None,
+        include_list: Optional[bool] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Solana only. Get statistics on how a token's supply is spread across its holders.
+
+        Always sends ``x-chain: solana``, whatever chain the client was built with.
+
+        :param token_address:   The address of the token.
+        :param address_type:    ``wallet`` or ``token_account``. The server default is ``wallet``.
+        :param mode:            ``top`` (the top holders by share of supply) or ``percent`` (holders within a share-of-supply range). The server default is ``top``.
+        :param top_n:           Number of top holders, used only with ``mode="top"``.
+        :param min_percent:     0 to 100. Minimum share of supply, used only with ``mode="percent"``.
+        :param max_percent:     0 to 100. Maximum share of supply, used only with ``mode="percent"``.
+        :param include_list:    Return the holder list.
+        :param offset:          The offset. ``offset + limit`` must not exceed 10000.
+        :param limit:           1 to 50.
+        """
+        params: dict[str, object] = {"token_address": token_address}
+        optional = {
+            "address_type": address_type,
+            "mode": mode,
+            "top_n": top_n,
+            "min_percent": min_percent,
+            "max_percent": max_percent,
+            "include_list": include_list,
+            "offset": offset,
+            "limit": limit,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {
+            "params": params,
+            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
+        }
+        response = self.http.send(path=BirdEyeApiUrls.HOLDER_DISTRIBUTION, **request)
+
+        return cast(dict, response)

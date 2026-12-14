@@ -1228,3 +1228,49 @@ def test_token_wallet_tags_tracker_details_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_token_holder_distribution_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_distribution(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        path="holder/v1/distribution",
+        params={"token_address": "tok"},
+        headers={"x-chain": "solana"},
+    )
+
+
+def test_token_holder_distribution_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_distribution(
+        token_address="tok",
+        address_type="token_account",
+        mode="percent",
+        top_n=25,
+        min_percent=0.5,
+        max_percent=10.0,
+        include_list=True,
+        offset=50,
+        limit=50,
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="holder/v1/distribution",
+        params={
+            "token_address": "tok",
+            "address_type": "token_account",
+            "mode": "percent",
+            "top_n": 25,
+            "min_percent": 0.5,
+            "max_percent": 10.0,
+            "include_list": "true",
+            "offset": 50,
+            "limit": 50,
+        },
+        headers={"x-chain": "solana"},
+    )
