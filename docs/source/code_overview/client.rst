@@ -435,7 +435,7 @@ APIs
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
-    client.trader.gainers_losers(type_in_time="30d")  # time_frame= still works until 0.1.0, with a DeprecationWarning
+    client.trader.gainers_losers(type_in_time="30d")
 
     # WALLET
 

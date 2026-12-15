@@ -1,4 +1,5 @@
 import warnings
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -28,35 +29,15 @@ def test_trader_gainers_losers_api_called_with_expected_args() -> None:
     )
 
 
-def test_trader_gainers_losers_sends_time_frame_as_type() -> None:
+def test_trader_gainers_losers_rejects_time_frame() -> None:
     mock_http = MagicMock()
 
     client = Trader(http=mock_http)
-    with pytest.warns(DeprecationWarning, match="type_in_time") as record:
-        client.gainers_losers(time_frame="30d")
+    removed_kwarg: dict[str, Any] = {"time_frame": "30d"}
+    with pytest.raises(TypeError):
+        client.gainers_losers(**removed_kwarg)
 
-    assert len(record) == 1
-    assert "0.1.0" in str(record[0].message)
-
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.TRADER_GAINERS_LOSERS,
-        params={
-            "type": "30d",
-            "sort_by": "PnL",
-            "sort_type": "desc",
-            "offset": 0,
-            "limit": 10,
-        },
-    )
-
-
-def test_trader_gainers_losers_deprecation_warning_points_at_caller() -> None:
-    client = Trader(http=MagicMock())
-
-    with pytest.warns(DeprecationWarning) as record:
-        client.gainers_losers(time_frame="30d")
-
-    assert record[0].filename == __file__
+    mock_http.send.assert_not_called()
 
 
 def test_trader_seek_by_time_api_called_with_expected_args() -> None:
@@ -141,17 +122,6 @@ def test_trader_gainers_losers_sends_empty_type_in_time_unchanged() -> None:
     client.gainers_losers(type_in_time="")
 
     assert mock_http.send.call_args.kwargs["params"]["type"] == ""
-
-
-def test_trader_gainers_losers_rejects_both_type_names() -> None:
-    mock_http = MagicMock()
-
-    client = Trader(http=mock_http)
-    with pytest.raises(TypeError, match="time_frame"), warnings.catch_warnings():
-        warnings.simplefilter("error")
-        client.gainers_losers(type_in_time="today", time_frame="today")
-
-    mock_http.send.assert_not_called()
 
 
 def test_trader_gainers_losers_sends_every_filter() -> None:
