@@ -33,6 +33,7 @@ class BirdEyeApiUrls:
     DEFI_TRADES_RECENT_V3 = "defi/v3/txs/recent"
     DEFI_TRADES_TOKEN_BY_VOLUME_V3 = "defi/v3/token/txs-by-volume"
     DEFI_MINT_BURN_TXS = "defi/v3/token/mint-burn-txs"
+    DEFI_V3_TXS_LATEST_BLOCK = "defi/v3/txs/latest-block"
 
     # TRADER
     TRADER_GAINERS_LOSERS = "trader/gainers-losers"
@@ -108,6 +109,23 @@ class BirdEyeApiUrls:
 
     # Search
     SEARCH_TOKEN_MARKET_DATA = "defi/v3/search"
+
+    # SMART MONEY
+    SMART_MONEY_TOKEN_LIST = "smart-money/v1/token/list"
+    DEFI_V3_TOKEN_MONEY_FLOW = "defi/v3/token/money-flow"
+
+    # MARKET
+    MARKET_BLOCKCHAIN_METRICS = "market/v1/blockchain-metrics"
+    MARKET_PROTOCOL_COVERAGE = "market/v1/protocol-coverage"
+    MARKET_STABLECOIN_LIST = "market/v1/stablecoin/list"
+
+    # IDENTITY
+    IDENTITY_SINGLE = "identity/v1/single"
+    IDENTITY_MULTIPLE = "identity/v1/multiple"
+    IDENTITY_DOMAINS = "identity/v1/domains"
+
+    # UTILS
+    UTILS_CREDITS = "utils/v1/credits"
 
 
 class BirdEyeChainEnum(SimpleEnum):

@@ -1144,3 +1144,12 @@ def test_defi_mint_burn_txs_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_defi_latest_block_called_with_expected_args() -> None:
+    mock_http = MagicMock()
+
+    client = DeFi(http=mock_http)
+    client.latest_block()
+
+    mock_http.send.assert_called_once_with(path="defi/v3/txs/latest-block")
