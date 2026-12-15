@@ -80,11 +80,11 @@ class Market:
 
         :param min_circulating_supply:  Keep only stablecoins whose circulating supply is at or above this value.
         """
-        params = (
-            {"min_circulating_supply": min_circulating_supply}
-            if min_circulating_supply is not None
-            else {}
-        )
+        params: dict[str, object] = {}
+
+        if min_circulating_supply is not None:
+            params["min_circulating_supply"] = min_circulating_supply
+
         request: BirdEyeRequestParams = {
             "params": params,
             "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
