@@ -55,6 +55,6 @@ CI checks the runtime and dev packages in ``uv.lock`` for known vulnerabilities 
 
     $ make audit
 
-The check queries the PyPI vulnerability service, so it needs network access. It prints ``No known vulnerabilities found`` when the lock is clean. If it reports a package, upgrade it with ``uv lock --upgrade-package <name>`` and commit the updated ``uv.lock``.
+The check queries the PyPI vulnerability service, so it needs network access. It prints ``No known vulnerabilities found`` when no package in ``uv.lock`` has a known vulnerability. If it reports a package, upgrade it with ``uv lock --upgrade-package <name>`` and commit the updated ``uv.lock``.
 
-pip-audit skips lines whose platform marker doesn't match your machine. For example, it never checks ``colorama ; sys_platform == 'win32'`` on Linux or macOS.
+pip-audit skips packages whose platform marker doesn't match your machine. For example, on Linux or macOS it never checks ``colorama``, whose marker is ``sys_platform == 'win32'``.
