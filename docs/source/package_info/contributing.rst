@@ -45,3 +45,16 @@ To fix what ruff can fix and reformat the code, run:
 .. code-block:: bash
 
     $ make format
+
+Auditing Dependencies
+---------------------
+
+CI runs pip-audit to check the runtime and dev packages in ``uv.lock`` for known vulnerabilities. CI publishes a tagged release to PyPI only after this check passes. To run the same check locally, use the following command:
+
+.. code-block:: bash
+
+    $ make audit
+
+The check queries the PyPI vulnerability service, so it needs network access. It prints ``No known vulnerabilities found`` when no package in ``uv.lock`` has a known vulnerability. If it reports a package, upgrade it with ``uv lock --upgrade-package <name>`` and commit the updated ``uv.lock``.
+
+pip-audit skips packages whose platform marker doesn't match your machine. For example, on Linux or macOS it never checks ``colorama``, whose marker is ``sys_platform == 'win32'``.
