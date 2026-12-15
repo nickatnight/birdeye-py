@@ -75,6 +75,9 @@ jobs:
         with:
           version: "0.12.23"
 
+      - name: Install the project
+        run: uv sync --locked
+
       - name: Audit dependencies
         run: make audit
 
