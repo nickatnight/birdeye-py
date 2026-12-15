@@ -498,7 +498,7 @@ APIs
     # https://data.birdeye.so/docs/data-api/balance-transfer/get-wallet-v2-balance-change
     client.wallet.balance_change(
         address="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
-        token_type="SPL",  # sent as type
+        token_type="SPL",
         change_type="increase",
     )
 
