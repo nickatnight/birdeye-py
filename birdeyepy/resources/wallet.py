@@ -524,10 +524,12 @@ class Wallet:
         :param limit:           1 to 100. The server default is 10.
         :param offset:          0 to 10000.
         """
+        body: dict[str, object] = {"wallet": wallet}
+
+        if token_addresses is not None:
+            body["token_addresses"] = as_json_list(token_addresses)
+
         optional = {
-            "token_addresses": None
-            if token_addresses is None
-            else as_json_list(token_addresses),
             "duration": duration,
             "position_scope": position_scope,
             "pnl_method": pnl_method,
@@ -536,7 +538,6 @@ class Wallet:
             "limit": limit,
             "offset": offset,
         }
-        body: dict[str, object] = {"wallet": wallet}
         body.update({k: v for k, v in optional.items() if v is not None})
 
         request: BirdEyeRequestParams = {"json": body}
