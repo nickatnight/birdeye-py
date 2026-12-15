@@ -25,9 +25,9 @@ BirdEye Client
 
     Methods whose docs have a "Chains:" line send the client's chain. Their endpoints accept only the chains in that line.
 
-    The ``client.identity`` and ``client.utils`` methods have neither line. Birdeye documents no chain header for them, and they send the client's chain.
+    The ``client.identity`` and ``client.utils`` method docs have no "Solana only" note and no "Chains:" line. Birdeye documents no chain header for these endpoints, so these methods send the client's chain.
 
-    ``client.market.protocol_coverage(chains=...)`` sends ``chains`` as the ``x-chains`` header. The client's ``x-chain`` header is sent with it.
+    ``client.market.protocol_coverage(chains=...)`` sends ``chains`` as the ``x-chains`` header. The same request also sends the client's ``x-chain`` header.
 
 
 .. autoclass:: birdeyepy.birdeye.BirdEye
