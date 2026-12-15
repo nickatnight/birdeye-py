@@ -14,6 +14,7 @@ BirdEye Client
     resources/utils
     resources/identity
     resources/market
+    resources/smart_money
 
 
 .. note::

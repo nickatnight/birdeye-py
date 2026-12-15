@@ -110,6 +110,10 @@ class BirdEyeApiUrls:
     # Search
     SEARCH_TOKEN_MARKET_DATA = "defi/v3/search"
 
+    # SMART MONEY
+    SMART_MONEY_TOKEN_LIST = "smart-money/v1/token/list"
+    DEFI_V3_TOKEN_MONEY_FLOW = "defi/v3/token/money-flow"
+
     # MARKET
     MARKET_BLOCKCHAIN_METRICS = "market/v1/blockchain-metrics"
     MARKET_PROTOCOL_COVERAGE = "market/v1/protocol-coverage"
