@@ -29,5 +29,5 @@ audit:
 	@# --disable-pip works because the export pins and hashes every package
 	@tmp="$$(mktemp)"; \
 	uv export --locked --all-groups --no-emit-project -q -o "$$tmp" && \
-	uvx pip-audit==2.10.1 -r "$$tmp" --disable-pip; \
+	uv run pip-audit -r "$$tmp" --disable-pip; \
 	status=$$?; rm -f "$$tmp"; exit $$status
