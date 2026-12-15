@@ -75,6 +75,8 @@ class BirdEyeApiUrls:
     HOLDER_DISTRIBUTION = "holder/v1/distribution"
     TOKEN_HOLDER_CHART = "token/v1/holder/chart"
     TOKEN_TAG_HOLDINGS_CHART = "token/v1/chart/tag-holdings"
+    TOKEN_TRANSFER = "token/v1/transfer"
+    TOKEN_TRANSFER_TOTAL = "token/v1/transfer/total"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"
