@@ -1,6 +1,7 @@
 from birdeyepy.resources import RESOURCE_MAP
 from birdeyepy.resources.defi import DeFi
 from birdeyepy.resources.identity import Identity
+from birdeyepy.resources.market import Market
 from birdeyepy.resources.pair import Pair
 from birdeyepy.resources.search import Search
 from birdeyepy.resources.token import Token
@@ -33,6 +34,7 @@ class BirdEye:
     search: Search
     utils: Utils
     identity: Identity
+    market: Market
 
     def __init__(self, api_key: str, chain: str = BirdEyeChainEnum.SOLANA) -> None:
         if chain not in BirdEyeChainEnum.all():

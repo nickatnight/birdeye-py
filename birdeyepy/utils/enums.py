@@ -110,6 +110,11 @@ class BirdEyeApiUrls:
     # Search
     SEARCH_TOKEN_MARKET_DATA = "defi/v3/search"
 
+    # MARKET
+    MARKET_BLOCKCHAIN_METRICS = "market/v1/blockchain-metrics"
+    MARKET_PROTOCOL_COVERAGE = "market/v1/protocol-coverage"
+    MARKET_STABLECOIN_LIST = "market/v1/stablecoin/list"
+
     # IDENTITY
     IDENTITY_SINGLE = "identity/v1/single"
     IDENTITY_MULTIPLE = "identity/v1/multiple"

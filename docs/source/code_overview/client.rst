@@ -13,6 +13,7 @@ BirdEye Client
     resources/search
     resources/utils
     resources/identity
+    resources/market
 
 
 .. note::

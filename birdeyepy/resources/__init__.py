@@ -1,5 +1,6 @@
 from .defi import DeFi
 from .identity import Identity
+from .market import Market
 from .pair import Pair
 from .search import Search
 from .token import Token
@@ -17,4 +18,5 @@ RESOURCE_MAP = {
     "search": Search,
     "utils": Utils,
     "identity": Identity,
+    "market": Market,
 }
