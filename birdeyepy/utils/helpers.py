@@ -1,4 +1,5 @@
 import functools
+from collections.abc import Sequence
 from typing import Any, Callable
 
 
@@ -27,6 +28,13 @@ def as_api_args(func: Callable) -> Callable:
         return func(*args, **kwargs)
 
     return wrapper_as_api_args
+
+
+def as_json_list(value: str | Sequence[str]) -> Sequence[str]:
+    if not isinstance(value, str):
+        return value
+
+    return [part.strip() for part in value.split(",") if part.strip()]
 
 
 def temp_remove_x_chain_header(func: Callable) -> Callable:

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Optional, cast
 
 from birdeyepy.utils import (
@@ -6,6 +7,7 @@ from birdeyepy.utils import (
     BirdEyeRequestParams,
     IHttp,
     as_api_args,
+    as_json_list,
 )
 
 
@@ -845,7 +847,7 @@ class Token:
     def holder_batch(
         self,
         *,
-        wallets: str | list[str],
+        wallets: str | Sequence[str],
         token_address: str,
         ui_amount_mode: Optional[str] = None,
     ) -> dict:
@@ -857,13 +859,10 @@ class Token:
         :param token_address:   The address of the token.
         :param ui_amount_mode:  ``raw`` or ``scaled`` amounts for scaled UI amount tokens. The server default is ``scaled``.
         """
-        if isinstance(wallets, str):
-            wallets = [w.strip() for w in wallets.split(",") if w.strip()]
-
         params = {} if ui_amount_mode is None else {"ui_amount_mode": ui_amount_mode}
 
         request: BirdEyeRequestParams = {
-            "json": {"wallets": wallets, "token_address": token_address},
+            "json": {"wallets": as_json_list(wallets), "token_address": token_address},
             "params": params,
             "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
         }

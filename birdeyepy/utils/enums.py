@@ -84,6 +84,13 @@ class BirdEyeApiUrls:
     WALLET_TRANSACTION_HISTORY = "v1/wallet/tx_list"
     WALLET_TRANSACTION_HISTORY_MULTICHAIN = "v1/wallet/multichain_tx_list"
     WALLET_TRANSACTION_SIMULATION = "v1/wallet/simulate"
+    WALLET_CURRENT_NET_WORTH = "wallet/v2/current-net-worth"
+    WALLET_NET_WORTH = "wallet/v2/net-worth"
+    WALLET_NET_WORTH_DETAILS = "wallet/v2/net-worth-details"
+    WALLET_NET_WORTH_SUMMARY_MULTIPLE = "wallet/v2/net-worth-summary/multiple"
+    WALLET_TX_FIRST_FUNDED = "wallet/v2/tx/first-funded"
+    WALLET_FUNDED_BY = "wallet/v2/funded-by"
+    WALLET_LEADERBOARD = "wallet/v2/leaderboard"
 
     # PAIR
     PAIR_OVERVIEW_MULTIPLE = "defi/v3/pair/overview/multiple"
