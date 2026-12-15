@@ -38,15 +38,16 @@ Updating BirdEye Python
 Upgrading to 1.0.0
 ~~~~~~~~~~~~~~~~~~
 
-1.0.0 removes four APIs that were deprecated in 0.0.x. Calls to them now fail,
-so update them before you upgrade.
+Version 1.0.0 removes four APIs that 0.0.x deprecated. Code that calls them fails
+on 1.0.0, so change those calls before you upgrade.
 
 - ``client.trader.gainers_losers(time_frame=...)`` raises ``TypeError``. Pass
   ``type_in_time=...`` instead. It takes the same values.
-- ``client.defi.ohlcv(...)`` is gone. Use ``client.defi.ohlcv_v3(...)``. Its
-  ``type_in_time`` is required; the old method defaulted to ``15m``.
+- ``client.defi.ohlcv(...)`` is gone. Use ``client.defi.ohlcv_v3(...)``.
+  ``ohlcv_v3`` requires ``type_in_time``. Pass ``type_in_time="15m"`` to keep the
+  old default.
 - ``client.defi.ohlcv_pair(...)`` is gone. Use ``client.defi.ohlcv_pair_v3(...)``.
-  Its ``type_in_time`` is required too.
+  It also requires ``type_in_time``.
 - ``client.wallet.portfolio(wallet)`` is gone. Use
   ``client.wallet.current_net_worth(wallet=..., sort_type=...)``. ``wallet`` is
   keyword-only and ``sort_type`` is required.
