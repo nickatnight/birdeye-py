@@ -545,3 +545,69 @@ class Wallet:
         )
 
         return cast(dict, response)
+
+    def balance_change(
+        self,
+        *,
+        address: str,
+        token_address: Optional[str] = None,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+        token_type: Optional[str] = None,
+        change_type: Optional[str] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        ui_amount_mode: Optional[str] = None,
+    ) -> dict:
+        """Get the balance-change history of a wallet.
+
+        Chains: solana, robinhood. On Robinhood, rows sum up block-level balance movements rather than single transfers, and rows marked ``unverified_balance`` are not RPC-certified.
+
+        :param address:         The address of the wallet.
+        :param token_address:   Only changes of this token. All tokens when omitted.
+        :param time_from:       Start time, as a Unix timestamp in seconds. Give ``time_from`` and ``time_to`` together or not at all.
+        :param time_to:         End time, as a Unix timestamp in seconds.
+        :param token_type:      ``SOL`` or ``SPL`` on Solana, ``NATIVE`` or ``TOKEN`` on Robinhood. All types when omitted. Sent as ``type``.
+        :param change_type:     ``increase`` or ``decrease``. Both when omitted.
+        :param offset:          0 to 10000.
+        :param limit:           1 to 100. The server default is 20.
+        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled`` (the server default). Solana only.
+        """
+        params: dict[str, object] = {"address": address}
+        optional = {
+            "token_address": token_address,
+            "time_from": time_from,
+            "time_to": time_to,
+            "type": token_type,
+            "change_type": change_type,
+            "offset": offset,
+            "limit": limit,
+            "ui_amount_mode": ui_amount_mode,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_BALANCE_CHANGE, **request)
+
+        return cast(dict, response)
+
+    def token_balance_multiple(
+        self, *, wallet: str, token_addresses: str | Sequence[str]
+    ) -> dict:
+        """Get a wallet's balance of each of a list of tokens.
+
+        Chains: solana, robinhood. On Robinhood, ``value`` and ``valuation_price`` are ``null`` when the API can't price the token. A token the wallet doesn't hold may come back as a ``null`` entry, and ``data`` may be ``null`` when it holds none of them.
+
+        :param wallet:          The address of the wallet.
+        :param token_addresses: 1 to 500 token addresses, as a list or a comma-separated string.
+        """
+        request: BirdEyeRequestParams = {
+            "json": {"wallet": wallet, "token_addresses": as_json_list(token_addresses)}
+        }
+        response = self.http.send(
+            method="POST",
+            path=BirdEyeApiUrls.WALLET_TOKEN_BALANCE_MULTIPLE,
+            **request,
+        )
+
+        return cast(dict, response)

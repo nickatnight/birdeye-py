@@ -95,6 +95,8 @@ class BirdEyeApiUrls:
     WALLET_PNL_DETAILS = "wallet/v2/pnl/details"
     WALLET_PNL_CHART = "wallet/v2/pnl/chart"
     WALLET_PNL_SUMMARY = "wallet/v2/pnl/summary"
+    WALLET_BALANCE_CHANGE = "wallet/v2/balance-change"
+    WALLET_TOKEN_BALANCE_MULTIPLE = "wallet/v2/token-balance"
 
     # PAIR
     PAIR_OVERVIEW_MULTIPLE = "defi/v3/pair/overview/multiple"

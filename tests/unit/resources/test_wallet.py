@@ -560,3 +560,69 @@ def test_wallet_pnl_details_splits_comma_separated_token_addresses() -> None:
     client.pnl_details(wallet="w", token_addresses="t1, t2,")
 
     assert mock_http.send.call_args.kwargs["json"]["token_addresses"] == ["t1", "t2"]
+
+
+def test_wallet_balance_change_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.balance_change(address="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/balance-change",
+        params={"address": "w"},
+    )
+
+
+def test_wallet_balance_change_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.balance_change(
+        address="w",
+        token_address="tok",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        token_type="SPL",
+        change_type="increase",
+        offset=100,
+        limit=50,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/balance-change",
+        params={
+            "address": "w",
+            "token_address": "tok",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "type": "SPL",
+            "change_type": "increase",
+            "offset": 100,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_wallet_token_balance_multiple_sends_token_list_as_given() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.token_balance_multiple(wallet="w", token_addresses=["t1", "t2"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/token-balance",
+        json={"wallet": "w", "token_addresses": ["t1", "t2"]},
+    )
+
+
+def test_wallet_token_balance_multiple_splits_comma_separated_token_addresses() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.token_balance_multiple(wallet="w", token_addresses="t1, t2,")
+
+    assert mock_http.send.call_args.kwargs["json"]["token_addresses"] == ["t1", "t2"]
