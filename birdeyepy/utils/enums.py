@@ -79,7 +79,6 @@ class BirdEyeApiUrls:
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"
-    WALLET_PORTFOLIO = "v1/wallet/token_list"
     WALLET_PORTFOLIO_MULTICHAIN = "v1/wallet/multichain_token_list"
     WALLET_TOKEN_BALANCE = "v1/wallet/token_balance"
     WALLET_TRANSACTION_HISTORY = "v1/wallet/tx_list"

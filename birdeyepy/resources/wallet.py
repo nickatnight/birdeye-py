@@ -23,30 +23,6 @@ class Wallet:
 
         return cast(dict, response)
 
-    def portfolio(self, wallet: str, *, ui_amount_mode: Optional[str] = None) -> dict:
-        """Solana only. Get portfolio of a wallet.
-
-        Always sends ``x-chain: solana``, whatever chain the client was built with.
-
-        .. deprecated:: 0.0.10
-            Birdeye deprecated this endpoint and replaced it with ``wallet/v2/current-net-worth``. Use :meth:`current_net_worth` instead.
-
-        :param wallet:          The address of the wallet.
-        :param ui_amount_mode:  Amount format for Solana scaled UI amount tokens: ``raw`` or ``scaled``. The server default applies when omitted.
-        """
-        params = {"wallet": wallet}
-
-        if ui_amount_mode is not None:
-            params["ui_amount_mode"] = ui_amount_mode
-
-        request: BirdEyeRequestParams = {
-            "params": params,
-            "headers": {"x-chain": BirdEyeChainEnum.SOLANA},
-        }
-        response = self.http.send(path=BirdEyeApiUrls.WALLET_PORTFOLIO, **request)
-
-        return cast(dict, response)
-
     def portfolio_multichain(self, wallet: str) -> dict:
         """Get portfolio of a wallet across multiple chains.
 
