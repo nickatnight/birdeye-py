@@ -11,6 +11,7 @@ BirdEye Client
     resources/wallet
     resources/pair
     resources/search
+    resources/utils
 
 
 .. note::

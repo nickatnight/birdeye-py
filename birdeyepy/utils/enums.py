@@ -110,6 +110,9 @@ class BirdEyeApiUrls:
     # Search
     SEARCH_TOKEN_MARKET_DATA = "defi/v3/search"
 
+    # UTILS
+    UTILS_CREDITS = "utils/v1/credits"
+
 
 class BirdEyeChainEnum(SimpleEnum):
     # Solana

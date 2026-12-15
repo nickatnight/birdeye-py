@@ -4,6 +4,7 @@ from birdeyepy.resources.pair import Pair
 from birdeyepy.resources.search import Search
 from birdeyepy.resources.token import Token
 from birdeyepy.resources.trader import Trader
+from birdeyepy.resources.utils import Utils
 from birdeyepy.resources.wallet import Wallet
 from birdeyepy.utils import (
     BASE_BIRD_EYE_API_URL,
@@ -29,6 +30,7 @@ class BirdEye:
     wallet: Wallet
     pair: Pair
     search: Search
+    utils: Utils
 
     def __init__(self, api_key: str, chain: str = BirdEyeChainEnum.SOLANA) -> None:
         if chain not in BirdEyeChainEnum.all():

@@ -3,6 +3,7 @@ from .pair import Pair
 from .search import Search
 from .token import Token
 from .trader import Trader
+from .utils import Utils
 from .wallet import Wallet
 
 
@@ -13,4 +14,5 @@ RESOURCE_MAP = {
     "wallet": Wallet,
     "pair": Pair,
     "search": Search,
+    "utils": Utils,
 }
