@@ -49,7 +49,7 @@ To fix what ruff can fix and reformat the code, run:
 Auditing Dependencies
 ---------------------
 
-CI checks the runtime and dev packages in ``uv.lock`` for known vulnerabilities with pip-audit. A tag doesn't publish to PyPI until this check passes. To run the same check locally, use the following command:
+CI runs pip-audit to check the runtime and dev packages in ``uv.lock`` for known vulnerabilities. CI publishes a tagged release to PyPI only after this check passes. To run the same check locally, use the following command:
 
 .. code-block:: bash
 
