@@ -30,7 +30,7 @@ def as_api_args(func: Callable) -> Callable:
 
 
 def as_json_list(value: str | list[str]) -> list[str]:
-    if isinstance(value, list):
+    if not isinstance(value, str):
         return value
 
     return [part.strip() for part in value.split(",") if part.strip()]

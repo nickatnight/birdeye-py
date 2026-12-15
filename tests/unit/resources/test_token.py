@@ -1026,6 +1026,21 @@ def test_token_holder_batch_splits_comma_separated_wallets_into_a_list() -> None
     )
 
 
+def test_token_holder_batch_sends_a_wallet_tuple_as_given() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.holder_batch(wallets=("w1", "w2"), token_address="tok")  # type: ignore[arg-type]
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/holder/batch",
+        json={"wallets": ("w1", "w2"), "token_address": "tok"},
+        params={},
+        headers={"x-chain": "solana"},
+    )
+
+
 def test_token_holder_batch_sends_every_optional_param() -> None:
     mock_http = MagicMock()
 
