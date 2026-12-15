@@ -573,13 +573,13 @@ APIs
     # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-blockchain-metrics
     client.market.blockchain_metrics(count=7)
 
-    # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-protocol-coverage
+    # no Birdeye docs page yet; see GET /market/v1/protocol-coverage in https://data.birdeye.so/docs/openapi/data/openapi_docs.json
     client.market.protocol_coverage(
         protocol_type="dex",  # sent as 'type'
         chains=["solana", "base"],  # sent as the 'x-chains' header; can also use a comma separated string
     )
 
-    # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-stablecoin-list
+    # no Birdeye docs page yet; see GET /market/v1/stablecoin/list in https://data.birdeye.so/docs/openapi/data/openapi_docs.json
     client.market.stablecoin_list(min_circulating_supply=1000000)
 
     # IDENTITY
