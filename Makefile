@@ -26,7 +26,7 @@ sphinx:
 
 audit:
 	@echo "Auditing locked dependencies with pip-audit"
-	@# --disable-pip works because the export pins and hashes every package; the temp file lives outside the repo
+	@# --disable-pip works because the export pins and hashes every package
 	@tmp="$$(mktemp)"; \
 	uv export --locked --all-groups --no-emit-project -q -o "$$tmp" && \
 	uvx pip-audit==2.10.1 -r "$$tmp" --disable-pip; \
