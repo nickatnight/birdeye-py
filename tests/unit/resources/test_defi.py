@@ -189,54 +189,6 @@ def test_defi_trades_pair_by_time_api_called_with_expected_args() -> None:
     )
 
 
-def test_defi_ohlcv_api_called_with_expected_args() -> None:
-    # Arrange
-    mock_http = MagicMock()
-
-    # Act
-    client = DeFi(http=mock_http)
-    client.ohlcv(
-        address="test",
-        time_from=1,
-        time_to=2,
-    )
-
-    # Assert
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.DEFI_OHLCV,
-        params={
-            "address": "test",
-            "time_from": 1,
-            "time_to": 2,
-            "type": "15m",
-        },
-    )
-
-
-def test_defi_ohlcv_pair_api_called_with_expected_args() -> None:
-    # Arrange
-    mock_http = MagicMock()
-
-    # Act
-    client = DeFi(http=mock_http)
-    client.ohlcv_pair(
-        address="test",
-        time_from=1,
-        time_to=2,
-    )
-
-    # Assert
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.DEFI_OHLCV_PAIR,
-        params={
-            "address": "test",
-            "time_from": 1,
-            "time_to": 2,
-            "type": "15m",
-        },
-    )
-
-
 def test_defi_volume_price_single_api_called_with_expected_args() -> None:
     # Arrange
     mock_http = MagicMock()
@@ -388,33 +340,6 @@ def test_defi_trades_pair_by_time_sends_ui_amount_mode() -> None:
             "offset": 0,
             "limit": 50,
             "ui_amount_mode": "raw",
-        },
-    )
-
-
-def test_defi_ohlcv_sends_every_optional_param() -> None:
-    mock_http = MagicMock()
-
-    client = DeFi(http=mock_http)
-    client.ohlcv(
-        address="test",
-        time_from=1,
-        time_to=2,
-        currency="native",
-        chart_type="mcap",
-        ui_amount_mode="both",
-    )
-
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.DEFI_OHLCV,
-        params={
-            "address": "test",
-            "time_from": 1,
-            "time_to": 2,
-            "type": "15m",
-            "currency": "native",
-            "chart_type": "mcap",
-            "ui_amount_mode": "both",
         },
     )
 

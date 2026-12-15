@@ -16,8 +16,6 @@ class BirdEyeApiUrls:
     DEFI_TRADES_PAIR = "defi/txs/pair"
     DEFI_TRADES_TOKEN_BY_TIME = "defi/txs/token/seek_by_time"
     DEFI_TRADES_PAIR_BY_TIME = "defi/txs/pair/seek_by_time"
-    DEFI_OHLCV = "defi/ohlcv"
-    DEFI_OHLCV_PAIR = "defi/ohlcv/pair"
     DEFI_VOLUME_SINGLE = "defi/price_volume/single"
     DEFI_OHLCV_V3 = "defi/v3/ohlcv"
     DEFI_OHLCV_PAIR_V3 = "defi/v3/ohlcv/pair"
@@ -81,7 +79,6 @@ class BirdEyeApiUrls:
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"
-    WALLET_PORTFOLIO = "v1/wallet/token_list"
     WALLET_PORTFOLIO_MULTICHAIN = "v1/wallet/multichain_token_list"
     WALLET_TOKEN_BALANCE = "v1/wallet/token_balance"
     WALLET_TRANSACTION_HISTORY = "v1/wallet/tx_list"

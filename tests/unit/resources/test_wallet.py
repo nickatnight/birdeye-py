@@ -18,22 +18,6 @@ def test_wallet_supported_networks_api_called_with_expected_args() -> None:
     )
 
 
-def test_wallet_portfolio_api_called_with_expected_args() -> None:
-    # Arrange
-    mock_http = MagicMock()
-
-    # Act
-    client = Wallet(http=mock_http)
-    client.portfolio(wallet="test")
-
-    # Assert
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.WALLET_PORTFOLIO,
-        params={"wallet": "test"},
-        headers={"x-chain": "solana"},
-    )
-
-
 def test_wallet_portfolio_multichain_api_called_with_expected_args() -> None:
     # Arrange
     mock_http = MagicMock()
@@ -110,19 +94,6 @@ def test_wallet_transaction_simulation_api_called_with_expected_args() -> None:
         method="POST",
         path=BirdEyeApiUrls.WALLET_TRANSACTION_SIMULATION,
         params={"from": "test", "to": "test", "value": "test", "data": "test"},
-    )
-
-
-def test_wallet_portfolio_sends_ui_amount_mode() -> None:
-    mock_http = MagicMock()
-
-    client = Wallet(http=mock_http)
-    client.portfolio(wallet="test", ui_amount_mode="raw")
-
-    mock_http.send.assert_called_once_with(
-        path=BirdEyeApiUrls.WALLET_PORTFOLIO,
-        params={"wallet": "test", "ui_amount_mode": "raw"},
-        headers={"x-chain": "solana"},
     )
 
 

@@ -1,4 +1,3 @@
-import warnings
 from typing import Optional, cast
 
 from birdeyepy.utils import BirdEyeApiUrls, BirdEyeRequestParams, IHttp
@@ -26,7 +25,6 @@ class Trader:
         max_volume_usd: Optional[float] = None,
         min_trade: Optional[int] = None,
         max_trade: Optional[int] = None,
-        time_frame: Optional[str] = None,
     ) -> list:
         """The API provides detailed information top gainers/losers
 
@@ -49,21 +47,7 @@ class Trader:
         :param max_volume_usd:      Maximum trading volume in USD.
         :param min_trade:           Minimum number of trades.
         :param max_trade:           Maximum number of trades.
-        :param time_frame:          Deprecated since 0.0.11, use ``type_in_time``. Still sent
-                                    as ``type`` with a ``DeprecationWarning``; removed in 0.1.0.
-                                    Passing both names raises ``TypeError``.
         """
-        if time_frame is not None:
-            if type_in_time is not None:
-                raise TypeError("pass type_in_time or time_frame, not both")
-            warnings.warn(
-                "gainers_losers(time_frame=...) is deprecated, use type_in_time; "
-                "time_frame will be removed in 0.1.0",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            type_in_time = time_frame
-
         params: dict[str, object] = {
             "type": type_in_time if type_in_time is not None else "1W",
             "sort_by": sort_by,
