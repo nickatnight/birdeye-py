@@ -133,20 +133,6 @@ APIs
         tx_type="mint"
     )
 
-    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv
-    client.defi.ohlcv(
-        address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ",
-        time_from=1732398942,
-        time_to=1732398961
-    )
-
-    # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-pair
-    client.defi.ohlcv_pair(
-        address="9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
-        time_from=1732398942,
-        time_to=1732398961
-    )
-
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price-volume-single
     client.defi.volume_price_single(
         address="Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ"
