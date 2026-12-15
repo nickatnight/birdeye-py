@@ -1,4 +1,3 @@
-# mypy: disable-error-code="attr-defined"
 from unittest.mock import MagicMock
 
 from birdeyepy.birdeye import BirdEye
