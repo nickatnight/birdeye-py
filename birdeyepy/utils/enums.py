@@ -91,6 +91,9 @@ class BirdEyeApiUrls:
     WALLET_TX_FIRST_FUNDED = "wallet/v2/tx/first-funded"
     WALLET_FUNDED_BY = "wallet/v2/funded-by"
     WALLET_LEADERBOARD = "wallet/v2/leaderboard"
+    WALLET_PNL_MULTIPLE = "wallet/v2/pnl/multiple"
+    WALLET_PNL_CHART = "wallet/v2/pnl/chart"
+    WALLET_PNL_SUMMARY = "wallet/v2/pnl/summary"
 
     # PAIR
     PAIR_OVERVIEW_MULTIPLE = "defi/v3/pair/overview/multiple"

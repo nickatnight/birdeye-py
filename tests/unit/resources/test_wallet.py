@@ -414,3 +414,94 @@ def test_wallet_leaderboard_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_wallet_pnl_multiple_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_multiple(token_address="tok", wallets=["w1", "w2"])
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/multiple",
+        params={"token_address": "tok", "wallets": "w1,w2"},
+    )
+
+
+def test_wallet_pnl_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_multiple(token_address="tok", wallets="w1,w2", pnl_method="wac")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/multiple",
+        params={"token_address": "tok", "wallets": "w1,w2", "pnl_method": "wac"},
+    )
+
+
+def test_wallet_pnl_chart_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_chart(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/chart",
+        params={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_chart_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_chart(
+        wallet="w",
+        position_scope="cumulative",
+        time_from="2026-09-01 00:00:00",
+        time_to="2026-12-01 00:00:00",
+        pnl_method="wac",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/chart",
+        params={
+            "wallet": "w",
+            "position_scope": "cumulative",
+            "time_from": "2026-09-01 00:00:00",
+            "time_to": "2026-12-01 00:00:00",
+            "pnl_method": "wac",
+        },
+    )
+
+
+def test_wallet_pnl_summary_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_summary(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/summary",
+        params={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_summary_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_summary(
+        wallet="w", duration="7d", position_scope="cumulative", pnl_method="wac"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/summary",
+        params={
+            "wallet": "w",
+            "duration": "7d",
+            "position_scope": "cumulative",
+            "pnl_method": "wac",
+        },
+    )

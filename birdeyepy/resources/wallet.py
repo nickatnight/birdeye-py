@@ -407,3 +407,92 @@ class Wallet:
         response = self.http.send(path=BirdEyeApiUrls.WALLET_LEADERBOARD, **request)
 
         return cast(dict, response)
+
+    @as_api_args
+    def pnl_multiple(
+        self,
+        *,
+        token_address: str,
+        wallets: str | list[str],
+        pnl_method: Optional[str] = None,
+    ) -> dict:
+        """Get all-time PnL and trading metrics of each of a list of wallets for one token.
+
+        Chains: solana, ethereum, arbitrum, avalanche, bsc, optimism, polygon, base, zksync, monad, hyperevm, mantle, megaeth, robinhood.
+
+        :param token_address:   The address of the token.
+        :param wallets:         Wallet addresses, as a list or a comma-separated string.
+        :param pnl_method:      ``net_cash`` (the server default) or ``wac``. ``net_cash`` compares the average sell price with the average buy price over the whole trade history, so a later buy can change the reported PnL. ``wac`` (weighted average cost) prices each sell against the average cost of the position at the time, so later trades don't change PnL already realized.
+        """
+        params: dict[str, object] = {"token_address": token_address, "wallets": wallets}
+
+        if pnl_method is not None:
+            params["pnl_method"] = pnl_method
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_PNL_MULTIPLE, **request)
+
+        return cast(dict, response)
+
+    def pnl_chart(
+        self,
+        *,
+        wallet: str,
+        position_scope: Optional[str] = None,
+        time_from: Optional[str] = None,
+        time_to: Optional[str] = None,
+        pnl_method: Optional[str] = None,
+    ) -> dict:
+        """Get a chart of a wallet's realized PnL over time.
+
+        Chains: solana, ethereum, arbitrum, avalanche, bsc, optimism, polygon, base, zksync, monad, hyperevm, mantle, megaeth, robinhood.
+
+        :param wallet:          The address of the wallet.
+        :param position_scope:  ``duration_only`` (the server default) computes PnL for each time bucket alone. ``cumulative`` adds up realized PnL from the start time and bases unrealized PnL on the all-time open position.
+        :param time_from:       Start time as ``"YYYY-MM-DD HH:mm:ss"``. The server default is 100 days before now. The range from ``time_from`` to ``time_to`` must not exceed 100 days.
+        :param time_to:         End time as ``"YYYY-MM-DD HH:mm:ss"``. The server default is now.
+        :param pnl_method:      ``net_cash`` (the server default) or ``wac``. ``net_cash`` compares the average sell price with the average buy price over the whole trade history, so a later buy can change the reported PnL. ``wac`` (weighted average cost) prices each sell against the average cost of the position at the time, so later trades don't change PnL already realized.
+        """
+        params: dict[str, object] = {"wallet": wallet}
+        optional = {
+            "position_scope": position_scope,
+            "time_from": time_from,
+            "time_to": time_to,
+            "pnl_method": pnl_method,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_PNL_CHART, **request)
+
+        return cast(dict, response)
+
+    def pnl_summary(
+        self,
+        *,
+        wallet: str,
+        duration: Optional[str] = None,
+        position_scope: Optional[str] = None,
+        pnl_method: Optional[str] = None,
+    ) -> dict:
+        """Get a wallet's overall PnL and trading statistics: trade counts, win rate, cash flow, realized and unrealized profit.
+
+        Chains: solana, ethereum, arbitrum, avalanche, bsc, optimism, polygon, base, zksync, monad, hyperevm, mantle, megaeth, robinhood.
+
+        :param wallet:          The address of the wallet.
+        :param duration:        Period to aggregate: ``all`` (the server default), ``90d``, ``30d``, ``7d`` or ``24h``.
+        :param position_scope:  ``duration_only`` (the server default) computes PnL for each time bucket alone. ``cumulative`` adds up realized PnL from the start time and bases unrealized PnL on the all-time open position.
+        :param pnl_method:      ``net_cash`` (the server default) or ``wac``. ``net_cash`` compares the average sell price with the average buy price over the whole trade history, so a later buy can change the reported PnL. ``wac`` (weighted average cost) prices each sell against the average cost of the position at the time, so later trades don't change PnL already realized.
+        """
+        params: dict[str, object] = {"wallet": wallet}
+        optional = {
+            "duration": duration,
+            "position_scope": position_scope,
+            "pnl_method": pnl_method,
+        }
+        params.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"params": params}
+        response = self.http.send(path=BirdEyeApiUrls.WALLET_PNL_SUMMARY, **request)
+
+        return cast(dict, response)
