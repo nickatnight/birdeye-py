@@ -21,6 +21,7 @@ Read this file before writing code. Do not weaken it to make a change pass.
 | Tests | All pass | `uv run pytest tests/` | before each PR, CI |
 | Coverage | 75% or more, the `fail_under` value in `pyproject.toml` | `uv run pytest --cov=birdeyepy/ tests/` | before each PR, CI |
 | Docs | Sphinx build succeeds | `make sphinx` | before each PR, CI |
+| Dependencies | No known vulnerabilities | `make audit` | before each PR, CI |
 
 ## Measured, not yet enforced
 

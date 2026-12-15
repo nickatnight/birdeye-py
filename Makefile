@@ -23,3 +23,11 @@ test:
 sphinx:
 	@echo "Building sphinx documentation"
 	uv run sphinx-build -M html docs/source/ docs/build/
+
+audit:
+	@echo "Auditing locked dependencies with pip-audit"
+	@# --disable-pip works because the export pins and hashes every package; the temp file lives outside the repo
+	@tmp="$$(mktemp)"; \
+	uv export --locked --all-groups --no-emit-project -q -o "$$tmp" && \
+	uvx pip-audit==2.10.1 -r "$$tmp" --disable-pip; \
+	status=$$?; rm -f "$$tmp"; exit $$status
