@@ -34,3 +34,21 @@ Updating BirdEye Python
 .. code-block:: bash
 
     pip install --upgrade birdeye-py
+
+Upgrading to 1.0.0
+~~~~~~~~~~~~~~~~~~
+
+1.0.0 removes four APIs that were deprecated in 0.0.x. Calls to them now fail,
+so update them before you upgrade.
+
+- ``client.trader.gainers_losers(time_frame=...)`` raises ``TypeError``. Pass
+  ``type_in_time=...`` instead. It takes the same values.
+- ``client.defi.ohlcv(...)`` is gone. Use ``client.defi.ohlcv_v3(...)``. Its
+  ``type_in_time`` is required; the old method defaulted to ``15m``.
+- ``client.defi.ohlcv_pair(...)`` is gone. Use ``client.defi.ohlcv_pair_v3(...)``.
+  Its ``type_in_time`` is required too.
+- ``client.wallet.portfolio(wallet)`` is gone. Use
+  ``client.wallet.current_net_worth(wallet=..., sort_type=...)``. ``wallet`` is
+  keyword-only and ``sort_type`` is required.
+
+To stay on the old APIs, pin ``birdeye-py<1.0.0``.
