@@ -405,6 +405,20 @@ APIs
         tag_type="sniper"
     )
 
+    # https://data.birdeye.so/docs/data-api/balance-transfer/post-token-v1-transfer
+    client.token.transfer_list(
+        token_address="So11111111111111111111111111111111111111112",
+        action="transfer",
+        limit=50,
+    )
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/post-token-v1-transfer-total
+    client.token.transfer_total(
+        token_address="So11111111111111111111111111111111111111112",
+        time_from=1782864000,
+        time_to=1785369600,
+    )
+
     # TRADER
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers
@@ -454,6 +468,58 @@ APIs
 
     # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-leaderboard
     client.wallet.leaderboard(sort_by="realized_pnl", interval="30d")
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple
+    client.wallet.pnl_multiple(
+        token_address="So11111111111111111111111111111111111111112",
+        wallets=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "2fgUSSpZFi8PjyhbrETSeLutJpFsuCfWsk2H6gb3Reye"],
+    )  # can also use a comma separated string
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-pnl-details
+    client.wallet.pnl_details(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        duration="30d",
+        limit=20,
+    )
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-chart
+    client.wallet.pnl_chart(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        time_from="2026-09-01 00:00:00",
+        time_to="2026-12-01 00:00:00",
+    )
+
+    # https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary
+    client.wallet.pnl_summary(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        duration="7d",
+    )
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/get-wallet-v2-balance-change
+    client.wallet.balance_change(
+        address="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        token_type="SPL",  # sent as type
+        change_type="increase",
+    )
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-token-balance
+    client.wallet.token_balance_multiple(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        token_addresses=["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+    )  # can also use a comma separated string
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-transfer
+    client.wallet.transfer_list(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        flow="in",
+        limit=50,
+    )
+
+    # https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-transfer-total
+    client.wallet.transfer_total(
+        wallet="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        flow="out",
+    )
 
     # PAIR
 
