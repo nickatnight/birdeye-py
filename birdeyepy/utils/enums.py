@@ -92,6 +92,7 @@ class BirdEyeApiUrls:
     WALLET_FUNDED_BY = "wallet/v2/funded-by"
     WALLET_LEADERBOARD = "wallet/v2/leaderboard"
     WALLET_PNL_MULTIPLE = "wallet/v2/pnl/multiple"
+    WALLET_PNL_DETAILS = "wallet/v2/pnl/details"
     WALLET_PNL_CHART = "wallet/v2/pnl/chart"
     WALLET_PNL_SUMMARY = "wallet/v2/pnl/summary"
 

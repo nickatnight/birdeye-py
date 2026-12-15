@@ -496,3 +496,52 @@ class Wallet:
         response = self.http.send(path=BirdEyeApiUrls.WALLET_PNL_SUMMARY, **request)
 
         return cast(dict, response)
+
+    def pnl_details(
+        self,
+        *,
+        wallet: str,
+        token_addresses: Optional[str | Sequence[str]] = None,
+        duration: Optional[str] = None,
+        position_scope: Optional[str] = None,
+        pnl_method: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        sort_by: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> dict:
+        """Get a wallet's overall PnL and trading statistics, plus PnL and trading details per token.
+
+        Chains: solana, ethereum, arbitrum, avalanche, bsc, optimism, polygon, base, zksync, monad, hyperevm, mantle, megaeth, robinhood.
+
+        :param wallet:          The address of the wallet.
+        :param token_addresses: Limit the result to these tokens, as a list or a comma-separated string. All tokens when omitted.
+        :param duration:        Period to aggregate: ``all`` (the server default), ``90d``, ``30d``, ``7d`` or ``24h``.
+        :param position_scope:  ``duration_only`` (the server default) computes PnL for each time bucket alone. ``cumulative`` adds up realized PnL from the start time and bases unrealized PnL on the all-time open position.
+        :param pnl_method:      ``net_cash`` (the server default) or ``wac``. ``net_cash`` compares the average sell price with the average buy price over the whole trade history, so a later buy can change the reported PnL. ``wac`` (weighted average cost) prices each sell against the average cost of the position at the time, so later trades don't change PnL already realized.
+        :param sort_type:       ``asc`` or ``desc`` (the server default).
+        :param sort_by:         ``last_trade``, the server default.
+        :param limit:           1 to 100. The server default is 10.
+        :param offset:          0 to 10000.
+        """
+        optional = {
+            "token_addresses": None
+            if token_addresses is None
+            else as_json_list(token_addresses),
+            "duration": duration,
+            "position_scope": position_scope,
+            "pnl_method": pnl_method,
+            "sort_type": sort_type,
+            "sort_by": sort_by,
+            "limit": limit,
+            "offset": offset,
+        }
+        body: dict[str, object] = {"wallet": wallet}
+        body.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"json": body}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.WALLET_PNL_DETAILS, **request
+        )
+
+        return cast(dict, response)

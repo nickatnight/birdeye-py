@@ -505,3 +505,58 @@ def test_wallet_pnl_summary_sends_every_optional_param() -> None:
             "pnl_method": "wac",
         },
     )
+
+
+def test_wallet_pnl_details_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/pnl/details",
+        json={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_details_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(
+        wallet="w",
+        token_addresses=["t1", "t2"],
+        duration="30d",
+        position_scope="cumulative",
+        pnl_method="wac",
+        sort_type="asc",
+        sort_by="last_trade",
+        limit=50,
+        offset=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/pnl/details",
+        json={
+            "wallet": "w",
+            "token_addresses": ["t1", "t2"],
+            "duration": "30d",
+            "position_scope": "cumulative",
+            "pnl_method": "wac",
+            "sort_type": "asc",
+            "sort_by": "last_trade",
+            "limit": 50,
+            "offset": 100,
+        },
+    )
+
+
+def test_wallet_pnl_details_splits_comma_separated_token_addresses() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(wallet="w", token_addresses="t1, t2,")
+
+    assert mock_http.send.call_args.kwargs["json"]["token_addresses"] == ["t1", "t2"]
