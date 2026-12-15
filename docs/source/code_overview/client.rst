@@ -19,7 +19,7 @@ BirdEye Client
 
     Methods whose docs start with "Solana only" always send ``x-chain: solana``, even if you built the client with another chain.
 
-    Methods whose docs list "Chains:" send the client's chain. Their endpoints accept only the chains in that list.
+    Methods whose docs have a "Chains:" line send the client's chain. Their endpoints accept only the chains in that line.
 
 
 .. autoclass:: birdeyepy.birdeye.BirdEye
