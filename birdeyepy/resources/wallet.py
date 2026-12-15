@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Optional, cast
 
 from birdeyepy.utils import (
@@ -283,7 +284,7 @@ class Wallet:
 
         return cast(dict, response)
 
-    def net_worth_summary_multiple(self, *, wallets: str | list[str]) -> dict:
+    def net_worth_summary_multiple(self, *, wallets: str | Sequence[str]) -> dict:
         """Solana only. Get the current net worth of each of a list of wallets.
 
         Always sends ``x-chain: solana``, whatever chain the client was built with.
@@ -303,7 +304,7 @@ class Wallet:
         return cast(dict, response)
 
     def first_funded(
-        self, *, wallets: str | list[str], token_address: Optional[str] = None
+        self, *, wallets: str | Sequence[str], token_address: Optional[str] = None
     ) -> dict:
         """Solana only. Get the first transaction that funded each of a list of wallets.
 

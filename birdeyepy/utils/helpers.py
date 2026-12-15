@@ -1,4 +1,5 @@
 import functools
+from collections.abc import Sequence
 from typing import Any, Callable
 
 
@@ -29,7 +30,7 @@ def as_api_args(func: Callable) -> Callable:
     return wrapper_as_api_args
 
 
-def as_json_list(value: str | list[str]) -> list[str]:
+def as_json_list(value: str | Sequence[str]) -> Sequence[str]:
     if not isinstance(value, str):
         return value
 

@@ -1030,7 +1030,7 @@ def test_token_holder_batch_sends_a_wallet_tuple_as_given() -> None:
     mock_http = MagicMock()
 
     client = Token(http=mock_http)
-    client.holder_batch(wallets=("w1", "w2"), token_address="tok")  # type: ignore[arg-type]
+    client.holder_batch(wallets=("w1", "w2"), token_address="tok")
 
     mock_http.send.assert_called_once_with(
         method="POST",

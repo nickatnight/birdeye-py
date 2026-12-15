@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Optional, cast
 
 from birdeyepy.utils import (
@@ -846,7 +847,7 @@ class Token:
     def holder_batch(
         self,
         *,
-        wallets: str | list[str],
+        wallets: str | Sequence[str],
         token_address: str,
         ui_amount_mode: Optional[str] = None,
     ) -> dict:
