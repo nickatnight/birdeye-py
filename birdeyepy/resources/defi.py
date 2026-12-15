@@ -977,3 +977,12 @@ class DeFi:
         response = self.http.send(path=BirdEyeApiUrls.DEFI_MINT_BURN_TXS, **request)
 
         return cast(dict, response)
+
+    def latest_block(self) -> dict:
+        """Get the latest block number of trades on a chain.
+
+        Chains: solana (the server default), ethereum, bsc, base, robinhood, arc, sui, mantle, hyperevm, arbitrum, avalanche, optimism, polygon, zksync, monad, aptos, fogo, megaeth.
+        """
+        response = self.http.send(path=BirdEyeApiUrls.DEFI_V3_TXS_LATEST_BLOCK)
+
+        return cast(dict, response)
