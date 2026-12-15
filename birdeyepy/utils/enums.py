@@ -75,6 +75,8 @@ class BirdEyeApiUrls:
     HOLDER_DISTRIBUTION = "holder/v1/distribution"
     TOKEN_HOLDER_CHART = "token/v1/holder/chart"
     TOKEN_TAG_HOLDINGS_CHART = "token/v1/chart/tag-holdings"
+    TOKEN_TRANSFER = "token/v1/transfer"
+    TOKEN_TRANSFER_TOTAL = "token/v1/transfer/total"
 
     # WALLET (Beta)
     WALLET_SUPPORTED_NETWORKS = "v1/wallet/list_supported_chain"
@@ -91,6 +93,14 @@ class BirdEyeApiUrls:
     WALLET_TX_FIRST_FUNDED = "wallet/v2/tx/first-funded"
     WALLET_FUNDED_BY = "wallet/v2/funded-by"
     WALLET_LEADERBOARD = "wallet/v2/leaderboard"
+    WALLET_PNL_MULTIPLE = "wallet/v2/pnl/multiple"
+    WALLET_PNL_DETAILS = "wallet/v2/pnl/details"
+    WALLET_PNL_CHART = "wallet/v2/pnl/chart"
+    WALLET_PNL_SUMMARY = "wallet/v2/pnl/summary"
+    WALLET_BALANCE_CHANGE = "wallet/v2/balance-change"
+    WALLET_TOKEN_BALANCE_MULTIPLE = "wallet/v2/token-balance"
+    WALLET_TRANSFER = "wallet/v2/transfer"
+    WALLET_TRANSFER_TOTAL = "wallet/v2/transfer/total"
 
     # PAIR
     PAIR_OVERVIEW_MULTIPLE = "defi/v3/pair/overview/multiple"

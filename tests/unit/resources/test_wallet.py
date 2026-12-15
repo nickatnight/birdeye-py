@@ -414,3 +414,331 @@ def test_wallet_leaderboard_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_wallet_pnl_multiple_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_multiple(token_address="tok", wallets=["w1", "w2"])
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/multiple",
+        params={"token_address": "tok", "wallets": "w1,w2"},
+    )
+
+
+def test_wallet_pnl_multiple_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_multiple(token_address="tok", wallets="w1,w2", pnl_method="wac")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/multiple",
+        params={"token_address": "tok", "wallets": "w1,w2", "pnl_method": "wac"},
+    )
+
+
+def test_wallet_pnl_chart_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_chart(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/chart",
+        params={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_chart_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_chart(
+        wallet="w",
+        position_scope="cumulative",
+        time_from="2026-09-01 00:00:00",
+        time_to="2026-12-01 00:00:00",
+        pnl_method="wac",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/chart",
+        params={
+            "wallet": "w",
+            "position_scope": "cumulative",
+            "time_from": "2026-09-01 00:00:00",
+            "time_to": "2026-12-01 00:00:00",
+            "pnl_method": "wac",
+        },
+    )
+
+
+def test_wallet_pnl_summary_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_summary(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/summary",
+        params={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_summary_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_summary(
+        wallet="w", duration="7d", position_scope="cumulative", pnl_method="wac"
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/pnl/summary",
+        params={
+            "wallet": "w",
+            "duration": "7d",
+            "position_scope": "cumulative",
+            "pnl_method": "wac",
+        },
+    )
+
+
+def test_wallet_pnl_details_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/pnl/details",
+        json={"wallet": "w"},
+    )
+
+
+def test_wallet_pnl_details_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(
+        wallet="w",
+        token_addresses=["t1", "t2"],
+        duration="30d",
+        position_scope="cumulative",
+        pnl_method="wac",
+        sort_type="asc",
+        sort_by="last_trade",
+        limit=50,
+        offset=100,
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/pnl/details",
+        json={
+            "wallet": "w",
+            "token_addresses": ["t1", "t2"],
+            "duration": "30d",
+            "position_scope": "cumulative",
+            "pnl_method": "wac",
+            "sort_type": "asc",
+            "sort_by": "last_trade",
+            "limit": 50,
+            "offset": 100,
+        },
+    )
+
+
+def test_wallet_pnl_details_splits_comma_separated_token_addresses() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.pnl_details(wallet="w", token_addresses="t1, t2,")
+
+    assert mock_http.send.call_args.kwargs["json"]["token_addresses"] == ["t1", "t2"]
+
+
+def test_wallet_balance_change_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.balance_change(address="w")
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/balance-change",
+        params={"address": "w"},
+    )
+
+
+def test_wallet_balance_change_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.balance_change(
+        address="w",
+        token_address="tok",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        token_type="SPL",
+        change_type="increase",
+        offset=100,
+        limit=50,
+        ui_amount_mode="raw",
+    )
+
+    mock_http.send.assert_called_once_with(
+        path="wallet/v2/balance-change",
+        params={
+            "address": "w",
+            "token_address": "tok",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "type": "SPL",
+            "change_type": "increase",
+            "offset": 100,
+            "limit": 50,
+            "ui_amount_mode": "raw",
+        },
+    )
+
+
+def test_wallet_token_balance_multiple_sends_token_list_as_given() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.token_balance_multiple(wallet="w", token_addresses=["t1", "t2"])
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/token-balance",
+        json={"wallet": "w", "token_addresses": ["t1", "t2"]},
+    )
+
+
+def test_wallet_token_balance_multiple_splits_comma_separated_token_addresses() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.token_balance_multiple(wallet="w", token_addresses="t1, t2,")
+
+    assert mock_http.send.call_args.kwargs["json"]["token_addresses"] == ["t1", "t2"]
+
+
+def test_wallet_transfer_list_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.transfer_list(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/transfer",
+        json={"wallet": "w"},
+    )
+
+
+def test_wallet_transfer_list_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.transfer_list(
+        wallet="w",
+        token_address="tok",
+        flow="in",
+        token_id="42",
+        action="mint",
+        sort_type="asc",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        from_amount=1.5,
+        to_amount=10.0,
+        from_value=2.5,
+        to_value=20.0,
+        from_wallet="a",
+        to_wallet="b",
+        cursor="next",
+        limit=50,
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/transfer",
+        json={
+            "wallet": "w",
+            "token_address": "tok",
+            "flow": "in",
+            "token_id": "42",
+            "action": "mint",
+            "sort_type": "asc",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "from_amount": 1.5,
+            "to_amount": 10.0,
+            "from_value": 2.5,
+            "to_value": 20.0,
+            "from_wallet": "a",
+            "to_wallet": "b",
+            "cursor": "next",
+            "limit": 50,
+        },
+    )
+
+
+def test_wallet_transfer_total_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.transfer_total(wallet="w")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/transfer/total",
+        json={"wallet": "w"},
+    )
+
+
+def test_wallet_transfer_total_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Wallet(http=mock_http)
+    client.transfer_total(
+        wallet="w",
+        token_address="tok",
+        flow="out",
+        token_id="42",
+        action="burn",
+        sort_type="desc",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        from_amount=1.5,
+        to_amount=10.0,
+        from_value=2.5,
+        to_value=20.0,
+        from_wallet="a",
+        to_wallet="b",
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="wallet/v2/transfer/total",
+        json={
+            "wallet": "w",
+            "token_address": "tok",
+            "flow": "out",
+            "token_id": "42",
+            "action": "burn",
+            "sort_type": "desc",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "from_amount": 1.5,
+            "to_amount": 10.0,
+            "from_value": 2.5,
+            "to_value": 20.0,
+            "from_wallet": "a",
+            "to_wallet": "b",
+        },
+    )

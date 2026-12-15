@@ -1369,3 +1369,111 @@ def test_token_tag_holdings_chart_sends_every_optional_param() -> None:
         },
         headers={"x-chain": "solana"},
     )
+
+
+def test_token_transfer_list_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.transfer_list(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/transfer",
+        json={"token_address": "tok"},
+    )
+
+
+def test_token_transfer_list_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.transfer_list(
+        token_address="tok",
+        token_id="42",
+        action="transfer",
+        sort_type="asc",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        from_amount=1.5,
+        to_amount=10.0,
+        from_value=2.5,
+        to_value=20.0,
+        from_wallet="a",
+        to_wallet="b",
+        cursor="next",
+        limit=50,
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/transfer",
+        json={
+            "token_address": "tok",
+            "token_id": "42",
+            "action": "transfer",
+            "sort_type": "asc",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "from_amount": 1.5,
+            "to_amount": 10.0,
+            "from_value": 2.5,
+            "to_value": 20.0,
+            "from_wallet": "a",
+            "to_wallet": "b",
+            "cursor": "next",
+            "limit": 50,
+        },
+    )
+
+
+def test_token_transfer_total_sends_required_params_only() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.transfer_total(token_address="tok")
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/transfer/total",
+        json={"token_address": "tok"},
+    )
+
+
+def test_token_transfer_total_sends_every_optional_param() -> None:
+    mock_http = MagicMock()
+
+    client = Token(http=mock_http)
+    client.transfer_total(
+        token_address="tok",
+        token_id="42",
+        action="burn",
+        sort_type="desc",
+        time_from=1_700_000_000,
+        time_to=1_700_086_400,
+        from_amount=1.5,
+        to_amount=10.0,
+        from_value=2.5,
+        to_value=20.0,
+        from_wallet="a",
+        to_wallet="b",
+    )
+
+    mock_http.send.assert_called_once_with(
+        method="POST",
+        path="token/v1/transfer/total",
+        json={
+            "token_address": "tok",
+            "token_id": "42",
+            "action": "burn",
+            "sort_type": "desc",
+            "time_from": 1_700_000_000,
+            "time_to": 1_700_086_400,
+            "from_amount": 1.5,
+            "to_amount": 10.0,
+            "from_value": 2.5,
+            "to_value": 20.0,
+            "from_wallet": "a",
+            "to_wallet": "b",
+        },
+    )

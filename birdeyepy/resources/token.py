@@ -1206,3 +1206,121 @@ class Token:
         )
 
         return cast(dict, response)
+
+    def transfer_list(
+        self,
+        *,
+        token_address: str,
+        token_id: Optional[str] = None,
+        action: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+        from_amount: Optional[float] = None,
+        to_amount: Optional[float] = None,
+        from_value: Optional[float] = None,
+        to_value: Optional[float] = None,
+        from_wallet: Optional[str] = None,
+        to_wallet: Optional[str] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> dict:
+        """Get the transfers of a token.
+
+        Chains: solana, robinhood. On Robinhood, page with ``cursor`` only: a page can hold fewer than ``limit`` items, or none, and still return ``next_cursor``, so keep paging until ``next_cursor`` is absent.
+
+        :param token_address:   The address of the token.
+        :param token_id:        Robinhood only. Token id of an ERC-721 or ERC-1155 token, as a decimal string. Needs a non-native ``token_address``.
+        :param action:          ``transfer``, ``mint``, ``burn`` or ``set_authority`` (Solana only).
+        :param sort_type:       Sort by time: ``asc`` or ``desc``.
+        :param time_from:       Start time, as a Unix timestamp in seconds. On Robinhood the default is genesis.
+        :param time_to:         End time, as a Unix timestamp in seconds. On Robinhood the default is now.
+        :param from_amount:     Minimum token amount.
+        :param to_amount:       Maximum token amount.
+        :param from_value:      Minimum value in USD.
+        :param to_value:        Maximum value in USD.
+        :param from_wallet:     Only transfers sent by this wallet.
+        :param to_wallet:       Only transfers received by this wallet.
+        :param cursor:          The ``next_cursor`` of the previous page.
+        :param limit:           Maximum number of results.
+        """
+        optional = {
+            "token_id": token_id,
+            "action": action,
+            "sort_type": sort_type,
+            "time_from": time_from,
+            "time_to": time_to,
+            "from_amount": from_amount,
+            "to_amount": to_amount,
+            "from_value": from_value,
+            "to_value": to_value,
+            "from_wallet": from_wallet,
+            "to_wallet": to_wallet,
+            "cursor": cursor,
+            "limit": limit,
+        }
+        body: dict[str, object] = {"token_address": token_address}
+        body.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"json": body}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_TRANSFER, **request
+        )
+
+        return cast(dict, response)
+
+    def transfer_total(
+        self,
+        *,
+        token_address: str,
+        token_id: Optional[str] = None,
+        action: Optional[str] = None,
+        sort_type: Optional[str] = None,
+        time_from: Optional[int] = None,
+        time_to: Optional[int] = None,
+        from_amount: Optional[float] = None,
+        to_amount: Optional[float] = None,
+        from_value: Optional[float] = None,
+        to_value: Optional[float] = None,
+        from_wallet: Optional[str] = None,
+        to_wallet: Optional[str] = None,
+    ) -> dict:
+        """Get the total number of transfers of a token.
+
+        Chains: solana, robinhood.
+
+        :param token_address:   The address of the token.
+        :param token_id:        Robinhood only. Token id of an ERC-721 or ERC-1155 token, as a decimal string. Needs a non-native ``token_address``.
+        :param action:          ``transfer``, ``mint``, ``burn`` or ``set_authority`` (Solana only).
+        :param sort_type:       Sort by time: ``asc`` or ``desc``.
+        :param time_from:       Start time, as a Unix timestamp in seconds. On Robinhood the default is genesis.
+        :param time_to:         End time, as a Unix timestamp in seconds. On Robinhood the default is now.
+        :param from_amount:     Minimum token amount.
+        :param to_amount:       Maximum token amount.
+        :param from_value:      Minimum value in USD.
+        :param to_value:        Maximum value in USD.
+        :param from_wallet:     Only transfers sent by this wallet.
+        :param to_wallet:       Only transfers received by this wallet.
+        """
+        optional = {
+            "token_id": token_id,
+            "action": action,
+            "sort_type": sort_type,
+            "time_from": time_from,
+            "time_to": time_to,
+            "from_amount": from_amount,
+            "to_amount": to_amount,
+            "from_value": from_value,
+            "to_value": to_value,
+            "from_wallet": from_wallet,
+            "to_wallet": to_wallet,
+        }
+        body: dict[str, object] = {"token_address": token_address}
+        body.update({k: v for k, v in optional.items() if v is not None})
+
+        request: BirdEyeRequestParams = {"json": body}
+        response = self.http.send(
+            method="POST", path=BirdEyeApiUrls.TOKEN_TRANSFER_TOTAL, **request
+        )
+
+        return cast(dict, response)
