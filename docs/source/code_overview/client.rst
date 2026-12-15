@@ -12,6 +12,7 @@ BirdEye Client
     resources/pair
     resources/search
     resources/utils
+    resources/identity
 
 
 .. note::

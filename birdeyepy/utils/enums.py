@@ -110,6 +110,11 @@ class BirdEyeApiUrls:
     # Search
     SEARCH_TOKEN_MARKET_DATA = "defi/v3/search"
 
+    # IDENTITY
+    IDENTITY_SINGLE = "identity/v1/single"
+    IDENTITY_MULTIPLE = "identity/v1/multiple"
+    IDENTITY_DOMAINS = "identity/v1/domains"
+
     # UTILS
     UTILS_CREDITS = "utils/v1/credits"
 
