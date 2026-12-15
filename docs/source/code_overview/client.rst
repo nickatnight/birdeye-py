@@ -63,6 +63,9 @@ APIs
     # https://data.birdeye.so/docs/data-api/blockchain/get-defi-networks
     client.defi.supported_networks()
 
+    # https://data.birdeye.so/docs/data-api/blockchain/get-defi-v3-txs-latest-block
+    client.defi.latest_block()
+
     # https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-multi-price
     client.defi.price_multiple(
         addresses=["Gr11mosZNZjwpqnemXNnWs9E2Bnv7R6vzaKwJTdjo8zQ", "AGQZRtz7hZtz3VJ1CoXRMNMyh2ZMZ1g6pv4aGMUSpump"],
@@ -544,3 +547,54 @@ APIs
         keyword="rizz",
         markets="Raydium"
     )
+
+    # SMART MONEY
+
+    # https://data.birdeye.so/docs/data-api/smart-money/get-smart-money-v1-token-list
+    client.smart_money.token_list(
+        interval="7d",
+        trader_style="risk_averse",
+        sort_by="net_flow",
+    )
+
+    # https://data.birdeye.so/docs/data-api/smart-money/post-defi-v3-token-money-flow
+    client.smart_money.money_flow(
+        token_address="So11111111111111111111111111111111111111112",
+        wallet_tags=["kol", "whales"],
+        frames=["1h", "24h"],
+    )  # list fields can also use a comma separated string
+
+    # MARKET
+
+    # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-blockchain-metrics
+    client.market.blockchain_metrics(count=7)
+
+    # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-protocol-coverage
+    client.market.protocol_coverage(
+        protocol_type="dex",  # sent as 'type'
+        chains=["solana", "base"],  # sent as the 'x-chains' header; can also use a comma separated string
+    )
+
+    # https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-stablecoin-list
+    client.market.stablecoin_list(min_circulating_supply=1000000)
+
+    # IDENTITY
+
+    # https://data.birdeye.so/docs/data-api/wallet-identity/get-identity-v1-single
+    client.identity.single(address="toly.sol")  # a wallet address or a .sol domain
+
+    # https://data.birdeye.so/docs/data-api/wallet-identity/post-identity-v1-multiple
+    client.identity.multiple(
+        addresses=["5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "toly.sol"]
+    )  # can also use a comma separated string
+
+    # https://data.birdeye.so/docs/data-api/wallet-identity/get-identity-v1-domains
+    client.identity.domains(
+        address="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        limit=100,
+    )
+
+    # UTILS
+
+    # https://data.birdeye.so/docs/data-api/search-utils/get-utils-v1-credits
+    client.utils.credits(time_from=1782864000, time_to=1785369600)
