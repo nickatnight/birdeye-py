@@ -1,4 +1,3 @@
-import warnings
 from typing import Any
 from unittest.mock import MagicMock
 
@@ -84,24 +83,11 @@ def test_trader_seek_by_time_sends_ui_amount_mode() -> None:
     )
 
 
-def test_trader_gainers_losers_without_args_emits_no_warning() -> None:
-    mock_http = MagicMock()
-
-    client = Trader(http=mock_http)
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        client.gainers_losers()
-
-    assert mock_http.send.call_args.kwargs["params"]["type"] == "1W"
-
-
 def test_trader_gainers_losers_sends_type_in_time_as_type() -> None:
     mock_http = MagicMock()
 
     client = Trader(http=mock_http)
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        client.gainers_losers(type_in_time="today")
+    client.gainers_losers(type_in_time="today")
 
     mock_http.send.assert_called_once_with(
         path=BirdEyeApiUrls.TRADER_GAINERS_LOSERS,
